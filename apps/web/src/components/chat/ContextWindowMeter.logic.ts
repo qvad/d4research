@@ -1,4 +1,4 @@
-import type { ModelSelection, ProviderInstanceId } from "@t3tools/contracts";
+import type { ModelSelection, ProviderInstanceId } from "@d4research/contracts";
 import { getTriggerDisplayModelName, type ModelEsque } from "./providerIconUtils";
 
 export function resolveContextWindowModelDisplayName(
