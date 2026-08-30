@@ -1673,11 +1673,11 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
   // client-side "The operation timed out." A research delegation legitimately
   // runs for many minutes (web-search verification, cold cloud models), so the
   // orchestrator must wait at least as long as the research handler's own
-  // delegate ceiling (30 min) plus margin. An explicit user value still wins.
+  // delegate ceiling (2 hours) plus margin. An explicit user value still wins.
   const claudeEnvironment: NodeJS.ProcessEnv = {
     ...claudeEnvironmentBase,
     ...(claudeEnvironmentBase.MCP_TOOL_TIMEOUT === undefined
-      ? { MCP_TOOL_TIMEOUT: "1860000" }
+      ? { MCP_TOOL_TIMEOUT: "7260000" }
       : {}),
   };
   const claudeSdkExecutablePath = yield* resolveClaudeSdkExecutablePath(

@@ -15,6 +15,7 @@ import {
   ProjectId,
   ProviderDriverKind,
   ProviderInstanceId,
+  type ProviderRuntimeEvent,
   RESEARCH_DELEGATION_BUDGET_PER_TURN,
   RESEARCH_STEP_VISIT_LIMIT,
   ThreadId,
@@ -41,11 +42,14 @@ import {
   listPipelinePromptFiles,
   isColdStartProne,
   isTimeoutCause,
+  makeDelegateActivityState,
   makeResearchDelegateHandler,
   parseDelegateTarget,
   runBoundedDelegation,
   resolveAuthoredPipelineFallbackTargets,
   resolveDelegateTarget,
+  recordDelegateActivity,
+  repeatedDelegateCyclePeriod,
   settleDelegateThread,
 } from "./handlers.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
@@ -265,7 +269,10 @@ describe("research delegate handler", () => {
       const failWarmup = yield* Ref.make(false);
       const failApprovalResponse = yield* Ref.make(false);
       const failUserInputResponse = yield* Ref.make(false);
+      const hangTurn = yield* Ref.make(false);
+      const cycleTurn = yield* Ref.make(false);
       const warmupBusyReads = yield* Ref.make(0);
+      const interrupted = yield* Ref.make<ReadonlyArray<string>>([]);
       const activeDelegateThreadId = yield* Ref.make<string | null>(null);
       const approvalDecision = yield* Deferred.make<string>();
       const userInputAnswers = yield* Deferred.make<Record<string, unknown>>();
@@ -330,6 +337,41 @@ describe("research delegate handler", () => {
               if (warmupStillBusy) return yield* Effect.die("real turn overlapped warm-up");
             }
             yield* Ref.update(sent, (all) => [...all, input.input ?? ""]);
+            if (yield* Ref.get(hangTurn)) {
+              yield* PubSub.publish(runtimeEvents, {
+                type: "turn.started",
+                provider,
+                threadId: input.threadId,
+                payload: { model: "gpt-5.6-sol" },
+              } as never);
+              return yield* Effect.never;
+            }
+            if (yield* Ref.get(cycleTurn)) {
+              yield* PubSub.publish(runtimeEvents, {
+                type: "turn.started",
+                provider,
+                threadId: input.threadId,
+                payload: { model: "gpt-5.6-sol" },
+              } as never);
+              yield* Effect.forEach(
+                [0, 1, 2],
+                (index) =>
+                  PubSub.publish(runtimeEvents, {
+                    type: "item.started",
+                    provider,
+                    threadId: input.threadId,
+                    itemId: `cycle-item-${index}`,
+                    payload: {
+                      itemType: "web_search",
+                      status: "inProgress",
+                      title: "Search",
+                      data: { query: "same query" },
+                    },
+                  } as never),
+                { discard: true },
+              );
+              return yield* Effect.never;
+            }
             yield* PubSub.publish(runtimeEvents, {
               type: "request.opened",
               provider,
@@ -378,7 +420,8 @@ describe("research delegate handler", () => {
             ),
           ),
         stopSession: (threadId: string) => Ref.update(stopped, (all) => [...all, String(threadId)]),
-        interruptTurn: () => Effect.void,
+        interruptTurn: (threadId: string) =>
+          Ref.update(interrupted, (all) => [...all, String(threadId)]),
         respondToRequest: (_threadId: string, _requestId: string, decision: string) =>
           Effect.gen(function* () {
             if (yield* Ref.get(failApprovalResponse)) {
@@ -788,6 +831,78 @@ describe("research delegate handler", () => {
         }
       }
       expect(yield* Ref.get(stopped)).toHaveLength(9);
+
+      yield* Ref.set(delegateAnswer, "review verdict: PASS");
+      const interruptsBeforeWatchdogs = (yield* Ref.get(interrupted)).length;
+      yield* Ref.set(hangTurn, true);
+      const inactive = yield* Effect.exit(
+        makeResearchDelegateHandler({
+          pollDelay: Effect.void,
+          inactivityTimeoutMillis: 20,
+          watchdogPollDelay: Effect.sleep("2 millis"),
+        })({
+          target: "codex:gpt-5.6-sol",
+          prompt: "Remain silent so the inactivity guard can stop this turn.",
+          pipelineKind: "dev",
+          scenario: "review",
+          step: "inactivity-watchdog",
+          visit: 1,
+        }).pipe(
+          Effect.provideService(McpInvocationContext.McpInvocationContext, invocation),
+          Effect.provide(layer),
+          Effect.timeout(2_000),
+        ),
+      );
+      expect(inactive._tag).toBe("Failure");
+      if (inactive._tag === "Failure") {
+        const failure = Cause.findErrorOption(inactive.cause);
+        expect(Option.isSome(failure)).toBe(true);
+        if (Option.isSome(failure)) {
+          expect(failure.value).toMatchObject({
+            _tag: "ResearchDelegateError",
+            failureKind: "timeout",
+            detail: expect.stringContaining("no meaningful activity"),
+          });
+        }
+      }
+      expect(yield* Ref.get(interrupted)).toHaveLength(interruptsBeforeWatchdogs + 1);
+      expect(yield* Ref.get(stopped)).toHaveLength(10);
+      yield* Ref.set(hangTurn, false);
+
+      yield* Ref.set(cycleTurn, true);
+      const cycled = yield* Effect.exit(
+        makeResearchDelegateHandler({
+          pollDelay: Effect.void,
+          inactivityTimeoutMillis: 1_000,
+          cycleRepeatLimit: 3,
+          watchdogPollDelay: Effect.sleep("2 millis"),
+        })({
+          target: "codex:gpt-5.6-sol",
+          prompt: "Repeat one structured action so the cycle guard can stop this turn.",
+          pipelineKind: "dev",
+          scenario: "review",
+          step: "cycle-watchdog",
+          visit: 1,
+        }).pipe(
+          Effect.provideService(McpInvocationContext.McpInvocationContext, invocation),
+          Effect.provide(layer),
+          Effect.timeout(2_000),
+        ),
+      );
+      expect(cycled._tag).toBe("Failure");
+      if (cycled._tag === "Failure") {
+        const failure = Cause.findErrorOption(cycled.cause);
+        expect(Option.isSome(failure)).toBe(true);
+        if (Option.isSome(failure)) {
+          expect(failure.value).toMatchObject({
+            _tag: "ResearchDelegateError",
+            failureKind: "error",
+            detail: expect.stringContaining("activity cycle"),
+          });
+        }
+      }
+      expect(yield* Ref.get(interrupted)).toHaveLength(interruptsBeforeWatchdogs + 2);
+      expect(yield* Ref.get(stopped)).toHaveLength(11);
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer), Effect.runPromise);
   });
 });
@@ -1363,6 +1478,76 @@ describe("isTimeoutCause", () => {
   it("does not classify ordinary crashes as timeouts", () => {
     expect(isTimeoutCause(Cause.fail(new Error("spawn E2BIG")))).toBe(false);
     expect(isTimeoutCause(Cause.die(new Error("boom")))).toBe(false);
+  });
+});
+
+describe("research delegate activity tracking", () => {
+  const event = (input: {
+    readonly type: string;
+    readonly eventId: string;
+    readonly payload: unknown;
+    readonly itemId?: string;
+  }): ProviderRuntimeEvent =>
+    ({
+      ...input,
+      provider: "codex",
+      threadId: "research-delegate-test",
+      createdAt: "2026-08-29T00:00:00.000Z",
+    }) as unknown as ProviderRuntimeEvent;
+
+  it("refreshes the sliding deadline only for meaningful provider work", () => {
+    const initial = makeDelegateActivityState(1_000);
+    const noise = recordDelegateActivity(
+      initial,
+      event({ type: "account.updated", eventId: "noise", payload: { account: {} } }),
+      2_000,
+      6,
+    );
+    expect(noise.state).toEqual(initial);
+
+    const progress = recordDelegateActivity(
+      noise.state,
+      event({
+        type: "content.delta",
+        eventId: "progress",
+        payload: { streamKind: "assistant_text", delta: "verified another source" },
+      }),
+      3_000,
+      6,
+    );
+    expect(progress.state).toMatchObject({
+      lastActivityAtMillis: 3_000,
+      observedEvents: 1,
+      lastEventType: "content.delta",
+    });
+    expect(progress.cyclePeriod).toBeNull();
+  });
+
+  it("detects repeated structured actions but not ordinary progress events", () => {
+    let state = makeDelegateActivityState(0);
+    let cyclePeriod: number | null = null;
+    for (let index = 0; index < 6; index += 1) {
+      const recorded = recordDelegateActivity(
+        state,
+        event({
+          type: "item.started",
+          eventId: `event-${index}`,
+          itemId: `item-${index}`,
+          payload: {
+            itemType: "web_search",
+            status: "inProgress",
+            title: "Search",
+            data: { query: "the same query" },
+          },
+        }),
+        index + 1,
+        6,
+      );
+      state = recorded.state;
+      cyclePeriod = recorded.cyclePeriod;
+    }
+    expect(cyclePeriod).toBe(1);
+    expect(repeatedDelegateCyclePeriod(["a", "b", "a", "b", "a", "b"], 3)).toBe(2);
   });
 });
 

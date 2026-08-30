@@ -5,6 +5,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
+import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import {
@@ -14,6 +15,7 @@ import {
   type ChatAttachment,
   type PipelineTargetPolicy,
   ProviderInstanceId,
+  type ProviderRuntimeEvent,
   ThreadId,
   type ResearchPromptFile,
   type RuntimeMode,
@@ -22,7 +24,11 @@ import {
 } from "@d4research/contracts";
 
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import { resolveResearchDelegateTimeoutMillis } from "../../researchDelegateTiming.ts";
+import {
+  resolveResearchDelegateCycleRepeatLimit,
+  resolveResearchDelegateInactivityTimeoutMillis,
+  resolveResearchDelegateTimeoutMillis,
+} from "../../researchDelegateTiming.ts";
 import { ServerSettingsService } from "../../../serverSettings.ts";
 import { ProjectionSnapshotQuery } from "../../../orchestration/Services/ProjectionSnapshotQuery.ts";
 import { ProviderAdapterRegistry } from "../../../provider/Services/ProviderAdapterRegistry.ts";
@@ -78,9 +84,13 @@ export function isTimeoutCause(cause: Cause.Cause<unknown>): boolean {
  * deliberately generous — a genuinely stuck delegate is still bounded, but real
  * search work is not. Override without a rebuild via the env var below.
  */
-const DELEGATE_TURN_TIMEOUT_MILLIS = resolveResearchDelegateTimeoutMillis(); // 30 min by default
+const DELEGATE_TURN_TIMEOUT_MILLIS = resolveResearchDelegateTimeoutMillis(); // 2 hours by default
+const DELEGATE_INACTIVITY_TIMEOUT_MILLIS = resolveResearchDelegateInactivityTimeoutMillis(); // 15 min by default
+const DELEGATE_CYCLE_REPEAT_LIMIT = resolveResearchDelegateCycleRepeatLimit();
+const DELEGATE_WATCHDOG_POLL_DELAY = "5 seconds";
 /** Starting a session can lag on a cold cloud endpoint; give it real room. */
 const DELEGATE_START_TIMEOUT_MILLIS = 180_000;
+const DELEGATE_INTERRUPT_TIMEOUT_MILLIS = 10_000;
 const SESSION_STOP_TIMEOUT_MILLIS = 10_000;
 /**
  * A cold cloud model loads on its first inference and can blow the turn
@@ -167,6 +177,154 @@ const DELEGATE_WARMUP_POLL_ATTEMPTS =
 // Streaming providers emit an intent preamble first, so returning on the first
 // non-empty read hands that preamble back as the result.
 const DELEGATE_SETTLE_READS = 3;
+const DELEGATE_CYCLE_MAX_PERIOD = 4;
+
+const MEANINGFUL_DELEGATE_ACTIVITY_TYPES: ReadonlySet<ProviderRuntimeEvent["type"]> = new Set([
+  "thread.token-usage.updated",
+  "turn.started",
+  "turn.plan.updated",
+  "turn.proposed.delta",
+  "turn.proposed.completed",
+  "turn.diff.updated",
+  "item.started",
+  "item.updated",
+  "item.completed",
+  "content.delta",
+  "request.opened",
+  "request.resolved",
+  "user-input.requested",
+  "user-input.resolved",
+  "task.started",
+  "task.progress",
+  "task.updated",
+  "task.completed",
+  "hook.started",
+  "hook.progress",
+  "hook.completed",
+  "tool.progress",
+  "tool.summary",
+  "model.rerouted",
+  "files.persisted",
+  "runtime.warning",
+  "runtime.error",
+]);
+
+export interface DelegateActivityState {
+  readonly lastActivityAtMillis: number;
+  readonly observedEvents: number;
+  readonly lastEventType: ProviderRuntimeEvent["type"] | null;
+  readonly cycleActionIds: ReadonlyArray<string>;
+  readonly cycleKeys: ReadonlyArray<string>;
+}
+
+export function makeDelegateActivityState(nowMillis: number): DelegateActivityState {
+  return {
+    lastActivityAtMillis: nowMillis,
+    observedEvents: 0,
+    lastEventType: null,
+    cycleActionIds: [],
+    cycleKeys: [],
+  };
+}
+
+function cyclePayloadKey(payload: unknown): string {
+  try {
+    const encoded = JSON.stringify(payload, (key, value: unknown) => {
+      if (
+        /^(?:id|.*Id|eventId|createdAt|updatedAt|startedAt|endedAt|durationMs|elapsedSeconds|usage|typedUsage)$/i.test(
+          key,
+        )
+      ) {
+        return undefined;
+      }
+      return typeof value === "string" && value.length > 2_000 ? value.slice(0, 2_000) : value;
+    });
+    return (encoded ?? "").slice(0, 4_000);
+  } catch {
+    return String(payload).slice(0, 4_000);
+  }
+}
+
+function cycleObservation(
+  event: ProviderRuntimeEvent,
+): { readonly actionId: string; readonly key: string } | null {
+  switch (event.type) {
+    case "item.started":
+      return {
+        actionId: `item:${String(event.itemId ?? event.eventId)}`,
+        key: `${event.type}:${cyclePayloadKey(event.payload)}`,
+      };
+    case "request.opened":
+      return {
+        actionId: `request:${String(event.requestId ?? event.eventId)}`,
+        key: `${event.type}:${cyclePayloadKey(event.payload)}`,
+      };
+    case "task.started":
+      return {
+        actionId: `task:${String(event.payload.taskId)}`,
+        key: `${event.type}:${cyclePayloadKey(event.payload)}`,
+      };
+    case "hook.started":
+      return {
+        actionId: `hook:${event.payload.hookId}`,
+        key: `${event.type}:${cyclePayloadKey(event.payload)}`,
+      };
+    default:
+      return null;
+  }
+}
+
+export function repeatedDelegateCyclePeriod(
+  keys: ReadonlyArray<string>,
+  repeatLimit: number,
+  maxPeriod = DELEGATE_CYCLE_MAX_PERIOD,
+): number | null {
+  for (let period = 1; period <= maxPeriod; period += 1) {
+    const required = period * repeatLimit;
+    if (keys.length < required) continue;
+    const start = keys.length - required;
+    let repeated = true;
+    for (let index = start + period; index < keys.length; index += 1) {
+      if (keys[index] !== keys[start + ((index - start) % period)]) {
+        repeated = false;
+        break;
+      }
+    }
+    if (repeated) return period;
+  }
+  return null;
+}
+
+export function recordDelegateActivity(
+  state: DelegateActivityState,
+  event: ProviderRuntimeEvent,
+  nowMillis: number,
+  cycleRepeatLimit: number,
+): { readonly state: DelegateActivityState; readonly cyclePeriod: number | null } {
+  if (!MEANINGFUL_DELEGATE_ACTIVITY_TYPES.has(event.type)) {
+    return { state, cyclePeriod: null };
+  }
+
+  const observation = cycleObservation(event);
+  let cycleActionIds = state.cycleActionIds;
+  let cycleKeys = state.cycleKeys;
+  if (observation !== null && !cycleActionIds.includes(observation.actionId)) {
+    const retained = cycleRepeatLimit * DELEGATE_CYCLE_MAX_PERIOD;
+    cycleActionIds = [...cycleActionIds, observation.actionId].slice(-retained);
+    cycleKeys = [...cycleKeys, observation.key].slice(-retained);
+  }
+  const cyclePeriod = repeatedDelegateCyclePeriod(cycleKeys, cycleRepeatLimit);
+  return {
+    state: {
+      lastActivityAtMillis: nowMillis,
+      observedEvents: state.observedEvents + 1,
+      lastEventType: event.type,
+      cycleActionIds,
+      cycleKeys,
+    },
+    cyclePeriod,
+  };
+}
 
 /** Minimal thread shape the settle loop needs; every adapter's snapshot fits. */
 export interface DelegateThreadSnapshot {
@@ -456,11 +614,18 @@ export interface BoundedDelegationRequest {
   readonly step: string;
   readonly visit: number;
   readonly pollDelay?: Effect.Effect<void>;
+  readonly inactivityTimeoutMillis?: number;
+  readonly cycleRepeatLimit?: number;
+  readonly watchdogPollDelay?: Effect.Effect<void>;
 }
 
 export const runBoundedDelegation = (input: BoundedDelegationRequest) =>
   Effect.gen(function* () {
     const delegatePollDelay = input.pollDelay ?? Effect.sleep(DELEGATE_POLL_DELAY);
+    const watchdogPollDelay = input.watchdogPollDelay ?? Effect.sleep(DELEGATE_WATCHDOG_POLL_DELAY);
+    const inactivityTimeoutMillis =
+      input.inactivityTimeoutMillis ?? DELEGATE_INACTIVITY_TIMEOUT_MILLIS;
+    const cycleRepeatLimit = input.cycleRepeatLimit ?? DELEGATE_CYCLE_REPEAT_LIMIT;
     const crypto = yield* Crypto.Crypto;
     const parsedTarget = input.parsedTarget;
     const targetLabel = input.substituted
@@ -564,53 +729,80 @@ export const runBoundedDelegation = (input: BoundedDelegationRequest) =>
     const providerEvents = yield* providerService.subscribeEvents.pipe(
       Effect.provideService(Scope.Scope, interactionScope),
     );
+    const delegateActivity = yield* Ref.make(makeDelegateActivityState(nowMs));
     const delegateInteractionFiber = yield* Effect.gen(function* () {
-      yield* Stream.runForEach(providerEvents, (event) => {
-        if (String(event.threadId) !== String(threadId)) return Effect.void;
-        if (event.type === "request.opened") {
-          if (event.requestId === undefined) return Effect.void;
-          return adapter
-            .respondToRequest(
-              threadId,
-              ApprovalRequestId.make(String(event.requestId)),
-              delegateApprovalDecision(event.payload.requestType),
-            )
-            .pipe(
-              Effect.catchCause((cause) =>
-                Cause.hasInterruptsOnly(cause)
-                  ? Effect.failCause(cause as Cause.Cause<never>)
-                  : Effect.fail(
-                      new ResearchDelegateError({
-                        detail: `Failed to answer an approval request from ${targetLabel}: ${describeCause(cause)}`,
-                        failureKind: "error",
-                      }),
-                    ),
-              ),
-            );
-        }
-        if (event.type === "user-input.requested") {
-          if (event.requestId === undefined) return Effect.void;
-          return adapter
-            .respondToUserInput(threadId, ApprovalRequestId.make(String(event.requestId)), {})
-            .pipe(
-              Effect.catchCause((cause) =>
-                Cause.hasInterruptsOnly(cause)
-                  ? Effect.failCause(cause as Cause.Cause<never>)
-                  : Effect.fail(
-                      new ResearchDelegateError({
-                        detail: `Failed to answer a user-input request from ${targetLabel}: ${describeCause(cause)}`,
-                        failureKind: "error",
-                      }),
-                    ),
-              ),
-            );
-        }
-        return Effect.void;
-      });
+      yield* Stream.runForEach(providerEvents, (event) =>
+        Effect.gen(function* () {
+          if (String(event.threadId) !== String(threadId)) return;
+          const eventAtMillis = yield* Clock.currentTimeMillis;
+          const cyclePeriod = yield* Ref.modify(delegateActivity, (state) => {
+            const recorded = recordDelegateActivity(state, event, eventAtMillis, cycleRepeatLimit);
+            return [recorded.cyclePeriod, recorded.state] as const;
+          });
+          if (cyclePeriod !== null) {
+            return yield* new ResearchDelegateError({
+              detail: `Delegate ${targetLabel} repeated a ${cyclePeriod}-action activity cycle ${cycleRepeatLimit} times. The session was interrupted instead of burning the research budget indefinitely.`,
+              failureKind: "error",
+            });
+          }
+          if (event.type === "request.opened") {
+            if (event.requestId === undefined) return;
+            yield* adapter
+              .respondToRequest(
+                threadId,
+                ApprovalRequestId.make(String(event.requestId)),
+                delegateApprovalDecision(event.payload.requestType),
+              )
+              .pipe(
+                Effect.catchCause((cause) =>
+                  Cause.hasInterruptsOnly(cause)
+                    ? Effect.failCause(cause as Cause.Cause<never>)
+                    : Effect.fail(
+                        new ResearchDelegateError({
+                          detail: `Failed to answer an approval request from ${targetLabel}: ${describeCause(cause)}`,
+                          failureKind: "error",
+                        }),
+                      ),
+                ),
+              );
+          }
+          if (event.type === "user-input.requested") {
+            if (event.requestId === undefined) return;
+            yield* adapter
+              .respondToUserInput(threadId, ApprovalRequestId.make(String(event.requestId)), {})
+              .pipe(
+                Effect.catchCause((cause) =>
+                  Cause.hasInterruptsOnly(cause)
+                    ? Effect.failCause(cause as Cause.Cause<never>)
+                    : Effect.fail(
+                        new ResearchDelegateError({
+                          detail: `Failed to answer a user-input request from ${targetLabel}: ${describeCause(cause)}`,
+                          failureKind: "error",
+                        }),
+                      ),
+                ),
+              );
+          }
+        }),
+      );
       return yield* new ResearchDelegateError({
         detail: `The interaction event stream for ${targetLabel} ended before the delegate completed.`,
         failureKind: "error",
       });
+    }).pipe(Effect.forkChild);
+    const delegateWatchdogFiber = yield* Effect.gen(function* () {
+      while (true) {
+        yield* watchdogPollDelay;
+        const checkedAtMillis = yield* Clock.currentTimeMillis;
+        const activity = yield* Ref.get(delegateActivity);
+        const inactiveMillis = checkedAtMillis - activity.lastActivityAtMillis;
+        if (inactiveMillis >= inactivityTimeoutMillis) {
+          return yield* new ResearchDelegateError({
+            detail: `Delegate ${targetLabel} produced no meaningful activity for ${Math.round(inactiveMillis / 1_000)} seconds after ${activity.observedEvents} tracked events (last: ${activity.lastEventType ?? "none"}). The session was interrupted instead of waiting for the absolute deadline.`,
+            failureKind: "timeout",
+          });
+        }
+      }
     }).pipe(Effect.forkChild);
 
     const finalThread = yield* Effect.gen(function* () {
@@ -751,6 +943,12 @@ export const runBoundedDelegation = (input: BoundedDelegationRequest) =>
       // blocked forever. Observe the interaction fiber as part of the same
       // lifecycle so its typed failure interrupts the turn immediately.
       Effect.raceFirst(Fiber.join(delegateInteractionFiber)),
+      Effect.raceFirst(Fiber.join(delegateWatchdogFiber)),
+      Effect.onError(() =>
+        adapter
+          .interruptTurn(threadId)
+          .pipe(Effect.timeout(DELEGATE_INTERRUPT_TIMEOUT_MILLIS), Effect.ignore),
+      ),
       // Cleanup wraps the race rather than either competitor. Interrupting
       // the interaction fiber from inside the delegate competitor would make
       // that competitor wait on the very fiber raceFirst is also stopping.
@@ -763,6 +961,7 @@ export const runBoundedDelegation = (input: BoundedDelegationRequest) =>
             Fiber.interrupt(delegateInteractionFiber).pipe(
               Effect.andThen(Scope.close(interactionScope, Exit.void)),
             ),
+            Fiber.interrupt(delegateWatchdogFiber),
           ],
           { concurrency: "unbounded", discard: true },
         ),
@@ -788,6 +987,7 @@ export const runBoundedDelegation = (input: BoundedDelegationRequest) =>
     }
 
     const completedMs = yield* Clock.currentTimeMillis;
+    const activity = yield* Ref.get(delegateActivity);
     return {
       requestedTarget: input.requestedTarget,
       resolvedTarget: input.resolvedTarget,
@@ -797,13 +997,21 @@ export const runBoundedDelegation = (input: BoundedDelegationRequest) =>
       visit: input.visit,
       remainingBudget: charge.remaining,
       durationMs: Math.max(0, completedMs - nowMs),
+      activityEvents: activity.observedEvents,
+      lastActivityType: activity.lastEventType,
       truncated: false,
       text,
     };
   });
 
 export const makeResearchDelegateHandler =
-  (options?: { readonly pollDelay?: Effect.Effect<void> }) => (input: ResearchDelegateInput) =>
+  (options?: {
+    readonly pollDelay?: Effect.Effect<void>;
+    readonly inactivityTimeoutMillis?: number;
+    readonly cycleRepeatLimit?: number;
+    readonly watchdogPollDelay?: Effect.Effect<void>;
+  }) =>
+  (input: ResearchDelegateInput) =>
     Effect.gen(function* () {
       const invocation = yield* McpInvocationContext.McpInvocationContext;
       if (!invocation.capabilities.has("research")) {
@@ -903,6 +1111,15 @@ export const makeResearchDelegateHandler =
         step: input.step,
         visit: input.visit,
         ...(options?.pollDelay === undefined ? {} : { pollDelay: options.pollDelay }),
+        ...(options?.inactivityTimeoutMillis === undefined
+          ? {}
+          : { inactivityTimeoutMillis: options.inactivityTimeoutMillis }),
+        ...(options?.cycleRepeatLimit === undefined
+          ? {}
+          : { cycleRepeatLimit: options.cycleRepeatLimit }),
+        ...(options?.watchdogPollDelay === undefined
+          ? {}
+          : { watchdogPollDelay: options.watchdogPollDelay }),
       });
     });
 

@@ -102,9 +102,12 @@ export interface AgyAdapterLiveOptions {
   readonly turnTimeout?: Duration.Input;
 }
 
-// A hard net for agy wedging on its pipe, not a limit on real work: kept well
-// above legitimate drafting time and below the research delegate's own ceiling.
-const DEFAULT_TURN_TIMEOUT: Duration.Input = "20 minutes";
+// A hard net for agy wedging on its pipe, not a limit on real work. The
+// research delegate's activity watchdog normally interrupts first; this stays
+// above its two-hour absolute ceiling so an active research turn is not cut by
+// an adapter-local legacy limit.
+const DEFAULT_TURN_TIMEOUT: Duration.Input = "135 minutes";
+const AGY_PRINT_TIMEOUT = "130m";
 
 export const makeAgyAdapter = (settings: AgySettings, options?: AgyAdapterLiveOptions) =>
   Effect.gen(function* () {
@@ -296,7 +299,7 @@ export const makeAgyAdapter = (settings: AgySettings, options?: AgyAdapterLiveOp
           "--output-format",
           "stream-json",
           "--print-timeout",
-          "5m",
+          AGY_PRINT_TIMEOUT,
           "--model",
           model,
           ...(context.conversationId
@@ -403,7 +406,29 @@ export const makeAgyAdapter = (settings: AgySettings, options?: AgyAdapterLiveOp
             return;
           }
           const update = event.step_update;
-          if (update.step_type !== "agent_response" || !update.text_delta) return;
+          if (update.step_type !== "agent_response") {
+            const toolName = update.step_type.trim() || "agy-step";
+            const summary =
+              [update.state, update.text_delta]
+                .map((part) => part?.trim())
+                .filter((part): part is string => Boolean(part))
+                .join(": ")
+                .slice(0, 2_000) || "Agy step updated";
+            yield* offer({
+              type: "tool.progress",
+              ...(yield* stamp),
+              provider: PROVIDER,
+              threadId: input.threadId,
+              turnId,
+              payload: {
+                toolUseId: `agy-step-${update.step_index}`,
+                toolName,
+                summary,
+              },
+            });
+            return;
+          }
+          if (!update.text_delta) return;
           responseText += update.text_delta;
           yield* offer({
             type: "content.delta",
@@ -465,7 +490,7 @@ export const makeAgyAdapter = (settings: AgySettings, options?: AgyAdapterLiveOp
             yield* Fiber.join(stderrFiber);
             return code;
           }).pipe(
-            // `--print-timeout 5m` is only a hint to the CLI; agy is known to
+            // The CLI timeout is only a hint; agy is known to
             // wedge on either process exit or inherited pipes, so enforce one
             // hard server-side deadline around both exit and stream drains.
             Effect.timeoutOrElse({

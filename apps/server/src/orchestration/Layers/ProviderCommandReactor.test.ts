@@ -1019,6 +1019,8 @@ describe("ProviderCommandReactor", () => {
     visit: 1,
     remainingBudget: 23,
     durationMs: 1_234,
+    activityEvents: 12,
+    lastActivityType: "content.delta",
     truncated: false,
     text: "The stack trace points at a null adapter.",
     ...overrides,
