@@ -714,6 +714,7 @@ export function expandResearchPipelinePrompt(
     `4. LOOP GUARD — A step may run at most ${RESEARCH_STEP_VISIT_LIMIT} visits and the whole turn has a hard budget of ${RESEARCH_DELEGATION_BUDGET_PER_TURN} delegations, enforced by the server. When a guard trips, stop looping, synthesize from what you have, and state plainly which loop was cut and why.`,
     "5. HONESTY — Preserve links, file paths, commands, disagreements, and uncertainty when summarizing delegate answers. A delegate that failed or timed out is reported as failed, not paraphrased into a result. When delegates disagree, record both positions as competing claims; never let a later answer silently overwrite an earlier one.",
     "6. RUN STATE — End the run with a `RUN STATE` section listing every step: requested target, actual resolved target, whether a labeled fallback was used, visits, and outcome (`SUCCESS`, or the failure the tool reported: refusal, timeout, error, empty). The synthesis must state which conclusions rest on failed or missing steps. A run report that hides a failure is a failed run.",
+    "7. OUTPUT INTEGRITY — A delegation that exceeds the transfer cap fails and returns no partial answer. Retry that same step as smaller named parts, then concatenate only complete returned parts. Never reconstruct a missing continuation yourself. Do not mark a step or run successful until every required section, closing section, and artifact is present and checked for truncation markers.",
     "",
     "Delegation targets referenced by the pipeline:",
     ...(targetLines.length > 0

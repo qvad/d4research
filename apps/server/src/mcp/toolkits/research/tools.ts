@@ -112,7 +112,7 @@ export const ResearchDelegateOutput = Schema.Struct({
   remainingBudget: Schema.Int,
   /** Wall-clock cost of the delegation, for the run's resource ledger. */
   durationMs: Schema.Int,
-  /** True when the delegate's answer was cut at the output cap. */
+  /** Always false on success. Output-cap overflow fails without returning partial text. */
   truncated: Schema.Boolean,
   text: Schema.String,
 });
@@ -120,7 +120,7 @@ export type ResearchDelegateOutput = typeof ResearchDelegateOutput.Type;
 
 export const ResearchDelegateTool = Tool.make("research_delegate", {
   description:
-    "Send one bounded request to another provider/model named by the research or development pipeline and return its answer. Explicit fallbacks may be used only under the shared labeled-fallback policy. The result always identifies the requested and actual model.",
+    "Send one bounded request to another provider/model named by the research or development pipeline and return its complete answer. Output-cap overflow fails without returning partial text. Explicit fallbacks may be used only under the shared labeled-fallback policy. The result always identifies the requested and actual model.",
   parameters: ResearchDelegateInput,
   success: ResearchDelegateOutput,
   failure: ResearchDelegateError,

@@ -332,6 +332,14 @@ describe("expandResearchPipelinePrompt", () => {
     expect(expanded).not.toContain("equivalent model");
   });
 
+  it("fails closed on oversized delegate output and requires chunked retry", () => {
+    const expanded = expandResearchPipelinePrompt("!research:blog go", pipeline, CANDIDATES);
+    expect(expanded).toContain("OUTPUT INTEGRITY");
+    expect(expanded).toContain("returns no partial answer");
+    expect(expanded).toContain("smaller named parts");
+    expect(expanded).toContain("Do not mark a step or run successful");
+  });
+
   it("shares the exact-target policy with development pipelines", () => {
     const expanded = expandResearchPipelinePrompt(
       "!research:blog go",

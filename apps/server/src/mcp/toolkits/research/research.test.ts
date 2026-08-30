@@ -33,6 +33,7 @@ import {
   type DelegateThreadSnapshot,
   buildResearchSharedMemoContext,
   buildDelegateThreadId,
+  DELEGATE_MAX_OUTPUT_CHARS,
   DELEGATE_RUNTIME_MODE,
   delegateApprovalDecision,
   extractAssistantText,
@@ -270,6 +271,7 @@ describe("research delegate handler", () => {
       const userInputAnswers = yield* Deferred.make<Record<string, unknown>>();
       const runtimeEvents = yield* PubSub.unbounded<never>();
       const delegateTurns = yield* Ref.make<ReadonlyArray<{ id: TurnId; items: unknown[] }>>([]);
+      const delegateAnswer = yield* Ref.make("review verdict: PASS");
       const instanceId = ProviderInstanceId.make("codex");
       const provider = ProviderDriverKind.make("codex");
       const providerSnapshot = {
@@ -347,9 +349,10 @@ describe("research delegate handler", () => {
             if (yield* Ref.get(failUserInputResponse)) return yield* Effect.never;
             yield* Deferred.await(userInputAnswers);
             const id = TurnId.make(`delegate-turn-${(yield* Ref.get(delegateTurns)).length}`);
+            const answer = yield* Ref.get(delegateAnswer);
             yield* Ref.update(delegateTurns, (turns) => [
               ...turns,
-              { id, items: [{ text: "review verdict: PASS" }] },
+              { id, items: [{ text: answer }] },
             ]);
             if (input.input === "Reply with the single word: OK") {
               yield* Ref.set(warmupBusyReads, 2);
@@ -756,6 +759,35 @@ describe("research delegate handler", () => {
         }
       }
       expect(yield* Ref.get(stopped)).toHaveLength(8);
+
+      yield* Ref.set(failUserInputResponse, false);
+      yield* Ref.set(delegateAnswer, "x".repeat(DELEGATE_MAX_OUTPUT_CHARS + 1));
+      const oversized = yield* Effect.exit(
+        makeResearchDelegateHandler({ pollDelay: Effect.void })({
+          target: "codex:gpt-5.6-sol",
+          prompt: "Return an answer beyond the safe transfer cap.",
+          pipelineKind: "dev",
+          scenario: "review",
+          step: "output-integrity",
+          visit: 1,
+        }).pipe(
+          Effect.provideService(McpInvocationContext.McpInvocationContext, invocation),
+          Effect.provide(layer),
+        ),
+      );
+      expect(oversized._tag).toBe("Failure");
+      if (oversized._tag === "Failure") {
+        const failure = Cause.findErrorOption(oversized.cause);
+        expect(Option.isSome(failure)).toBe(true);
+        if (Option.isSome(failure)) {
+          expect(failure.value).toMatchObject({
+            _tag: "ResearchDelegateError",
+            failureKind: "error",
+            detail: expect.stringContaining("No partial answer was returned"),
+          });
+        }
+      }
+      expect(yield* Ref.get(stopped)).toHaveLength(9);
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer), Effect.runPromise);
   });
 });

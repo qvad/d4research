@@ -90,8 +90,16 @@ const SESSION_STOP_TIMEOUT_MILLIS = 10_000;
  * the real prompt into a session that may still be running the warm-up.
  */
 const DELEGATE_WARMUP_TIMEOUT_MILLIS = 360_000;
-/** Cap what flows back into the orchestrator context per delegation. */
-export const DELEGATE_MAX_OUTPUT_CHARS = 24_000;
+/**
+ * Cap what flows back into the orchestrator context per delegation.
+ *
+ * Long-form research routinely exceeds the old 24k cap: one complete article
+ * is larger than that before its ledger and metadata are added. Keep a finite
+ * context guard, but leave enough room for a publication-sized artifact. A
+ * response beyond this limit fails closed below; partial prose is never
+ * returned through the success channel.
+ */
+export const DELEGATE_MAX_OUTPUT_CHARS = 96_000;
 /** Keep automatic shared memory smaller than one full composer attachment chunk set. */
 export const RESEARCH_SHARED_MEMO_MAX_CHARS = 24_000;
 /** Delegates advise only; write operations must remain provider-gated. */
@@ -770,7 +778,15 @@ export const runBoundedDelegation = (input: BoundedDelegationRequest) =>
       });
     }
 
-    const truncated = text.length > DELEGATE_MAX_OUTPUT_CHARS;
+    if (text.length > DELEGATE_MAX_OUTPUT_CHARS) {
+      return yield* new ResearchDelegateError({
+        detail:
+          `Delegate ${targetLabel} returned more than ${DELEGATE_MAX_OUTPUT_CHARS.toLocaleString()} characters. ` +
+          "No partial answer was returned. Retry this step as smaller named parts and concatenate only complete delegate outputs.",
+        failureKind: "error",
+      });
+    }
+
     const completedMs = yield* Clock.currentTimeMillis;
     return {
       requestedTarget: input.requestedTarget,
@@ -781,8 +797,8 @@ export const runBoundedDelegation = (input: BoundedDelegationRequest) =>
       visit: input.visit,
       remainingBudget: charge.remaining,
       durationMs: Math.max(0, completedMs - nowMs),
-      truncated,
-      text: truncated ? text.slice(0, DELEGATE_MAX_OUTPUT_CHARS) : text,
+      truncated: false,
+      text,
     };
   });
 
