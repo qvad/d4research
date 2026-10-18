@@ -15,10 +15,14 @@ import * as EffectAcpErrors from "effect-acp/errors";
 
 import * as AcpSessionRuntime from "@d4research/provider-acp/server/AcpSessionRuntime";
 import type { ProviderReplayGate } from "@d4research/provider-testing/replayGate";
+<<<<<<< a40d32fdc0
 import {
   ACP_PROTOCOL,
   type AcpAdapterV2RuntimeInput,
 } from "@d4research/provider-acp/server/adapter";
+=======
+import { ACP_PROTOCOL, type AcpAdapterV2RuntimeInput } from "@d4research/provider-acp/server/adapter";
+>>>>>>> 0bf265e2ba
 
 export const AcpReplayTranscript = Schema.Struct({
   provider: ProviderDriverKind,
@@ -156,12 +160,6 @@ function acpReplayAgentArgs(scriptPath: string): ReadonlyArray<string> {
   return ["--experimental-strip-types", scriptPath];
 }
 
-/**
- * Holds the replay agent's inbound lines at a gate the scenario releases.
- * The agent writes one line per `emit_inbound` entry in transcript order, so
- * the Nth line it writes belongs to the Nth inbound entry and carries its
- * label. Lines after a held one wait with it, which keeps wire order.
- */
 function holdGatedReplayLines(
   transcript: AcpReplayTranscript,
   replayGate: ProviderReplayGate,

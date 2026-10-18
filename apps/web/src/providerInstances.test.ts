@@ -1,4 +1,7 @@
+<<<<<<< a40d32fdc0
 import { deriveProviderEntriesByEnvironment } from "./providerInstances";
+=======
+>>>>>>> 0bf265e2ba
 import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@d4research/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
@@ -407,7 +410,6 @@ describe("applyProviderInstanceSettings", () => {
       null,
     );
 
-    // Settings decide over a stale probe: Codex starts on, Grok starts off.
     expect(codex?.enabled).toBe(true);
     expect(grok?.enabled).toBe(false);
   });
@@ -498,8 +500,6 @@ describe("deriveProviderEntriesByEnvironment", () => {
     ]);
 
     expect(byEnvironment.get("empty")?.get("codex")).toBeUndefined();
-    // Every environment gets its own bucket, so an absent lookup is a real
-    // "this environment has no such instance", not a missing key.
     expect(byEnvironment.get("empty")?.size).toBe(0);
   });
 });

@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * Pins `./GitCafeCredentials.ts`, a service module pass 2 creates:
  *
@@ -13,6 +14,8 @@
  * - `make` / `layer`, yielding `SourceControlHost` (for `process.run`) and
  *   `HostProcess.Environment` / `HostProcess.WorkingDirectory` from `@d4research/shared/HostProcess`.
  */
+=======
+>>>>>>> 0bf265e2ba
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -103,14 +106,12 @@ describe("GitCafeCredentials", () => {
       assert.strictEqual(Redacted.value(saved.token), "saved-token");
       assert.strictEqual(saved.source, "settings");
       assert.deepStrictEqual(yield* credentials.cliEnv("git.cafe"), { CAFE_TOKEN: "saved-token" });
-      // Staging never receives the production token saved in Settings.
       assert.deepStrictEqual(yield* credentials.cliEnv("staging.git.cafe"), {});
       assert.strictEqual(
         Redacted.value((yield* credentials.get("staging.git.cafe")).token),
         "gct_staging",
       );
 
-      // Removing it applies at once: the environment token takes over again.
       yield* settings.update({ sourceControlHosts: { gitcafe: { token: "" } } });
       assert.strictEqual((yield* credentials.get("git.cafe")).source, "env");
     }).pipe(Effect.provide(layer));
@@ -124,7 +125,6 @@ describe("GitCafeCredentials", () => {
     );
     return Effect.gen(function* () {
       const credentials = yield* GitCafeCredentials.GitCafeCredentials;
-      // A token for staging is never taken from an environment that targets production.
       const credential = yield* credentials.get("Staging.Git.Cafe");
       assert.strictEqual(Redacted.value(credential.token), "gct_1");
       assert.strictEqual(credential.source, "cafe");
@@ -140,7 +140,6 @@ describe("GitCafeCredentials", () => {
         "get",
       ]);
       assert.strictEqual(calls[0]?.stdin, "protocol=https\nhost=staging.git.cafe\n\n");
-      // A refused token is asked for again rather than reused.
       yield* credentials.invalidate("staging.git.cafe");
       yield* credentials.get("staging.git.cafe");
       assert.strictEqual(calls.length, 2);

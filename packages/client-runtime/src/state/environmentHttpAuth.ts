@@ -52,6 +52,7 @@ const withEnvironmentCredentials = <A, E, R>(
     ? request.pipe(Effect.provideService(FetchHttpClient.RequestInit, { credentials: "include" }))
     : request;
 
+<<<<<<< a40d32fdc0
 /**
  * Build request-bound headers from the current environment credential:
  * - primary/local connections carry no credential,
@@ -64,6 +65,9 @@ const withEnvironmentCredentials = <A, E, R>(
  * signer is available.
  */
 export const buildEnvironmentAuthHeaders = (
+=======
+const buildEnvironmentAuthHeaders = (
+>>>>>>> 0bf265e2ba
   authorization: PreparedHttpAuthorization | null,
   method: HttpMethod.HttpMethod,
   url: string,
@@ -97,10 +101,6 @@ export const buildEnvironmentAuthHeaders = (
   });
 
 /**
- * Resolve relay credentials at request time without replacing the live socket.
- * A rejected credential gets one refresh and retry, with a new request-bound
- * proof. Cookie and bearer requests keep their existing authentication behavior.
- *
  * A DPoP request is T3 Connect work, so its span starts an exported trace that
  * the environment continues; its local caller's span would leave that trace
  * without a root.

@@ -1,8 +1,12 @@
+<<<<<<< a40d32fdc0
 import type {
   PullRequestRef,
   PullRequestStack,
   ThreadPullRequestLink,
 } from "@d4research/contracts";
+=======
+import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 
 /** Saved native membership is enough for navigation, but never supplies action head SHAs. */
 export function savedPullRequestStack(
@@ -51,11 +55,6 @@ export function savedPullRequestStack(
   };
 }
 
-/**
- * A fresh absence overrides saved membership; failed refreshes preserve available navigation.
- * A background refresh keeps the last successful lookup fresh, so stack-dependent actions do
- * not blink out every time the detail revalidates.
- */
 export function pullRequestStackView(
   query: {
     data: PullRequestStack | null;

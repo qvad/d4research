@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * AntigravityUsage - Antigravity's usage history as a usage source.
  *
@@ -9,6 +10,8 @@
  * @module provider/Drivers/AntigravityUsage
  */
 
+=======
+>>>>>>> 0bf265e2ba
 import { type AntigravitySettings, UsageReadError } from "@d4research/contracts";
 import { expandHomePath } from "@d4research/provider-core/server/pathExpansion";
 import * as ProviderHost from "@d4research/provider-core/server/ProviderHost";
@@ -31,7 +34,6 @@ import { makeAntigravityUsageCache, readAntigravityUsage } from "./antigravityUs
 export class AntigravityUsage extends Context.Service<
   AntigravityUsage,
   {
-    /** Every Antigravity store: the data directories and each configured instance's profile. */
     readonly scan: (input: {
       readonly instances: ReadonlyArray<ProviderUsageInstance<AntigravitySettings>>;
       readonly windowStartMs: number;
@@ -47,7 +49,6 @@ const make = Effect.gen(function* () {
   const hostEnvironment = yield* HostProcess.Environment;
   const cache = makeAntigravityUsageCache();
 
-  /** `ANTIGRAVITY_DATA_DIR` (comma-separated) or the defaults, canonicalized. */
   const dataRoots = Effect.gen(function* () {
     const home = yield* HostProcess.HomeDirectory;
     const configured = hostEnvironment["ANTIGRAVITY_DATA_DIR"]
@@ -75,7 +76,6 @@ const make = Effect.gen(function* () {
     windowStartMs,
   }) {
     const roots = yield* dataRoots;
-    // Only configured instances have a profile; the implicit default never ran.
     for (const { instanceId } of instances.filter((instance) => instance.configured)) {
       const directories = yield* resolveAntigravityInstanceDirectories(
         host.paths.stateDir,

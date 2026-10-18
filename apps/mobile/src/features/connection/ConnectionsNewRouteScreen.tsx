@@ -1,4 +1,10 @@
+<<<<<<< a40d32fdc0
 import { ScreenScrollView as ScrollView } from "../../components/ScreenScrollView";
+=======
+import * as Dialog from "../../components/ui/Dialog";
+import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
+import { useAuth } from "@clerk/expo";
+>>>>>>> 0bf265e2ba
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Haptics from "expo-haptics";
 import {
@@ -10,28 +16,39 @@ import {
 } from "@react-navigation/native";
 import type { EnvironmentId } from "@d4research/contracts";
 import { AsyncResult } from "effect/reactivity";
+<<<<<<< a40d32fdc0
 import { useCallback, useEffect, useState } from "react";
 import { Alert, Linking, Pressable, StyleSheet, View } from "react-native";
+=======
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Linking, Pressable, StyleSheet, View } from "react-native";
+>>>>>>> 0bf265e2ba
 import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cn } from "../../lib/cn";
 import { useUniwindTheme } from "../../lib/useUniwindTheme";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { SettingsScreen } from "../settings/components/SettingsScreen";
-import { AppText as Text, AppTextInput, type AppTextInputProps } from "../../components/AppText";
-import { FrostedCutout } from "../../components/FrostedCutout";
+import { AppText as Text, AppTextInput, type AppTextInputProps } from "../../components/ui/AppText";
+import { FrostedCutout } from "../../components/ui/FrostedCutout";
 import { buildPairingUrl, extractPairingUrlFromQrPayload, parsePairingUrl } from "./pairing";
 import {
   setPendingConnectionError,
   useRemoteConnections,
 } from "../../state/use-remote-environment-registry";
+<<<<<<< a40d32fdc0
 import { SymbolView } from "../../components/AppSymbol";
+=======
+import { SymbolView } from "../../components/ui/AppSymbol";
+import { hasCloudPublicConfig } from "../cloud/publicConfig";
+import { CloudEnvironmentRows } from "./CloudEnvironmentRows";
+import { splitEnvironmentSections } from "./environmentSections";
+>>>>>>> 0bf265e2ba
 
 type ConnectionsNewRouteParams = {
   readonly mode?: string;
   readonly pairingUrl?: string;
   readonly autoConnect?: string;
-  /** Adds a route to this saved machine instead of a new environment. */
   readonly routeFor?: EnvironmentId;
 };
 
@@ -83,10 +100,8 @@ export function ConnectionsNewRouteScreen({
     setPendingConnectionError(null);
   }, []);
 
-  // The error is shared app state; a stale failure must not greet the next visit.
   useEffect(() => () => setPendingConnectionError(null), []);
 
-  // Opening the sheet never prompts; a tap on the scan card asks for the camera.
   const handleScanPress = useCallback(async () => {
     const permission = await requestCameraPermission();
     if (permission.granted) {
@@ -94,7 +109,7 @@ export function ConnectionsNewRouteScreen({
       return;
     }
     if (permission.canAskAgain) return;
-    Alert.alert(
+    Dialog.alert(
       "Camera access needed",
       "Camera access was denied for this app. Open Settings to enable it.",
       [
@@ -122,7 +137,7 @@ export function ConnectionsNewRouteScreen({
         setScannerLocked(false);
       } catch (error) {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-        Alert.alert(
+        Dialog.alert(
           "Invalid QR code",
           error instanceof Error ? error.message : "Scanned QR code was not recognized.",
         );
@@ -146,7 +161,15 @@ export function ConnectionsNewRouteScreen({
             : Haptics.NotificationFeedbackType.Error,
         );
         if (AsyncResult.isSuccess(result)) {
+<<<<<<< a40d32fdc0
           if (navigation.canGoBack()) {
+=======
+          // Return to whatever opened the sheet. Replacing it with Home would
+          // nest Home inside any sheet still below it.
+          if (!navigation.canGoBack()) {
+            navigation.dispatch(StackActions.replace("Home"));
+          } else {
+>>>>>>> 0bf265e2ba
             navigation.goBack();
           } else {
             navigation.dispatch(StackActions.replace("Home"));
@@ -163,6 +186,18 @@ export function ConnectionsNewRouteScreen({
     await connectAndClose(buildPairingUrl(hostInput, codeInput));
   }, [codeInput, connectAndClose, hostInput]);
 
+<<<<<<< a40d32fdc0
+=======
+  useEffect(() => {
+    if (!shouldAutoConnect || attemptedAutoConnectRef.current === routePairingUrl) {
+      return;
+    }
+
+    attemptedAutoConnectRef.current = routePairingUrl;
+    void connectAndClose(routePairingUrl);
+  }, [connectAndClose, routePairingUrl, shouldAutoConnect]);
+
+>>>>>>> 0bf265e2ba
   return (
     <SettingsScreen
       formSheet={routeName === "ConnectionsNew"}
@@ -251,11 +286,6 @@ const SCAN_RETICLE_SIZE = 150;
 const SCAN_RETICLE_TOP = 36;
 const SCAN_RETICLE_RADIUS = 28;
 
-/**
- * Live QR scanner: the camera fills the card, blurred everywhere except the
- * reticle so the code being aimed at stays sharp. Without a camera it shows the
- * same frame over a dark gradient.
- */
 function PairingScanCard(props: {
   readonly cameraActive: boolean;
   readonly onScan: (result: { readonly data: string }) => void;
@@ -343,7 +373,58 @@ function PairingScanCard(props: {
   );
 }
 
+<<<<<<< a40d32fdc0
 /** Inline grouped-list field: fixed label column, input filling the rest. */
+=======
+function T3ConnectSection() {
+  const { isLoaded, isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
+  const navigation = useNavigation();
+  const { connectedEnvironments, onSetEnvironmentEnabled, onRemoveEnvironmentPress } =
+    useRemoteConnections();
+  const { connectedCloudEnvironments } = splitEnvironmentSections({
+    connectedEnvironments,
+    cloudEnvironments: null,
+  });
+
+  return (
+    <View collapsable={false} className="gap-2">
+      <Text className="px-4 text-sm font-t3-medium text-foreground-muted">
+        Or use the managed relay
+      </Text>
+      {isSignedIn ? (
+        <CloudEnvironmentRows
+          connectedCloudEnvironments={connectedCloudEnvironments}
+          onSetEnvironmentEnabled={onSetEnvironmentEnabled}
+          onRemoveEnvironment={onRemoveEnvironmentPress}
+          showHeader={false}
+        />
+      ) : (
+        <Pressable
+          accessibilityRole="button"
+          disabled={!isLoaded}
+          onPress={() => navigation.navigate("SettingsSheet", { screen: "SettingsAuth" })}
+          className="min-h-13 flex-row items-center gap-3 rounded-[26px] border-continuous bg-grouped-card px-4 active:opacity-70"
+        >
+          <View className="min-w-0 flex-1 py-3">
+            <Text className="text-base text-foreground">Sign in to T3 Connect</Text>
+            <Text className="text-sm text-foreground-muted">
+              Reach your machines from anywhere, no network setup.
+            </Text>
+          </View>
+          <SymbolView
+            name="chevron.right"
+            size={14}
+            tintColorClassName="accent-chevron"
+            type="monochrome"
+            weight="semibold"
+          />
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+>>>>>>> 0bf265e2ba
 function PairingInputRow({
   label,
   ...inputProps

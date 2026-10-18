@@ -7,10 +7,14 @@ import {
   type ThreadId,
   WS_METHODS,
 } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 import {
   normalizeProjectPathForComparison,
   resolveWorkspaceFilePath,
 } from "@d4research/shared/path";
+=======
+import { normalizeProjectPathForComparison, resolveWorkspaceFilePath } from "@d4research/shared/path";
+>>>>>>> 0bf265e2ba
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -58,8 +62,6 @@ class FileMetadataRequest extends Request.Class<
   | EnvironmentRpcTimeoutError
 > {}
 
-/** Shared by file chips, search results, and the file tree in one client. Cache
- * entries belong to an RPC session so reconnects and grant changes recheck them. */
 export function createFileMetadataAtoms<R, E>(
   runtime: Atom.AtomRuntime<EnvironmentRegistry | R, E>,
 ) {
@@ -256,7 +258,6 @@ export function createFileMetadataAtoms<R, E>(
       const path = resolveWorkspaceFilePath(entry.path, cwd);
       const previous = knownEntry(session.value, path, now);
       if (previous?.value?.kind === entry.kind) continue;
-      // Listing kinds avoid another request; size and MIME hints are optional.
       remember(session.value, path, { kind: entry.kind }, now, true);
     }
   });

@@ -22,6 +22,7 @@ export function resolveProviderOptionDescriptors(input: {
   });
 }
 
+<<<<<<< a40d32fdc0
 /**
  * Applies one option change (by descriptor id) and returns the full selection
  * list to store on the model selection, or null when the change doesn't match
@@ -37,6 +38,8 @@ export function providerOptionValueLabels(
   });
 }
 
+=======
+>>>>>>> 0bf265e2ba
 export function applyProviderOptionSelection(
   descriptors: ReadonlyArray<ProviderOptionDescriptor>,
   change: ProviderOptionSelection,

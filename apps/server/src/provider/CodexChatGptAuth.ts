@@ -178,8 +178,6 @@ export const makeCodexChatGptAuth = Effect.fn("makeCodexChatGptAuth")(function* 
       Effect.flatMap((json) => store.set(new TextEncoder().encode(json))),
       Effect.mapError(() => failure("save", "Could not save the ChatGPT connection.")),
     );
-  // Registration profiles outlive tokens, but belong only to this environment/instance.
-  // Accept the original single-registration record until it is next saved.
   const readRegistrations = registrationStore.get.pipe(
     Effect.mapError(() =>
       failure("registration", "Could not read the ChatGPT sign-in registration. Try again."),
@@ -214,6 +212,56 @@ export const makeCodexChatGptAuth = Effect.fn("makeCodexChatGptAuth")(function* 
           ),
     ),
   );
+<<<<<<< a40d32fdc0
+=======
+  const accountCounts = Effect.gen(function* () {
+    const instanceIds = new Set<string>([options.instanceId]);
+    if (Option.isSome(settings)) {
+      const current = yield* settings.value.getSettings;
+      instanceIds.add("codex");
+      for (const [id, instance] of Object.entries(current.providerInstances)) {
+        if (instance.driver === "codex") instanceIds.add(id);
+      }
+    }
+    const accounts = new Set<string>();
+    const connections = new Set<string>();
+    const savedConnections = new Set<string>();
+    let unidentifiedConnectedConnectionCount = 0;
+    for (const id of instanceIds) {
+      const registrations = yield* ProviderCredentialStore.make("codex-chatgpt-registration", id);
+      const registrationBytes = yield* registrations.get;
+      if (Option.isSome(registrationBytes)) {
+        const saved = yield* decodeRegistration(new TextDecoder().decode(registrationBytes.value));
+        for (const profile of "profiles" in saved ? saved.profiles : [saved]) {
+          savedConnections.add(profile.clientId);
+        }
+      }
+      const credentials = yield* ProviderCredentialStore.make("codex-chatgpt", id);
+      const credentialBytes = yield* credentials.get;
+      if (Option.isNone(credentialBytes)) continue;
+      const saved = yield* decodeSessions(new TextDecoder().decode(credentialBytes.value));
+      for (const session of "sessions" in saved ? saved.sessions : [saved]) {
+        if (!session.scopes.includes(REQUIRED_SCOPE) || connections.has(session.clientId)) continue;
+        connections.add(session.clientId);
+        // Subjects are client-scoped. Use verified email only for counting locally,
+        // never export it or merge the underlying profiles.
+        const email = session.email?.trim().toLowerCase();
+        if (email) accounts.add(email);
+        else unidentifiedConnectedConnectionCount++;
+      }
+    }
+    return {
+      accountCountScope: Option.isSome(settings) ? "environment" : "provider_instance",
+      connectedAccountCount: accounts.size,
+      connectedConnectionCount: connections.size,
+      savedConnectionCount: savedConnections.size,
+      unidentifiedConnectedConnectionCount,
+    };
+  }).pipe(
+    Effect.provideService(ServerSecretStore.ServerSecretStore, secrets),
+    Effect.provideService(Crypto.Crypto, crypto),
+  );
+>>>>>>> 0bf265e2ba
   const saveRegistration = Effect.fnUntraced(function* (profile: typeof Registration.Type) {
     const saved = yield* readRegistrations;
     profile = {
@@ -233,7 +281,6 @@ export const makeCodexChatGptAuth = Effect.fn("makeCodexChatGptAuth")(function* 
       ),
     );
   });
-  // The active pointer and all profile token sets change in one protected atomic write.
   const save = Effect.fnUntraced(function* (record: CodexChatGptCredentials, activate = true) {
     const saved = yield* readSessions;
     yield* writeSessions({
@@ -256,7 +303,6 @@ export const makeCodexChatGptAuth = Effect.fn("makeCodexChatGptAuth")(function* 
       );
   });
   const remove = Effect.gen(function* () {
-    // Promote legacy identity into the retained profile before deleting credentials.
     const credentials = yield* read;
     if (Option.isSome(credentials)) {
       const { clientId, subject, email } = credentials.value;
@@ -753,7 +799,6 @@ export const makeCodexChatGptAuth = Effect.fn("makeCodexChatGptAuth")(function* 
           description: "Register a connection for another ChatGPT account.",
           type: "agent" as const,
         },
-        // The wire contract allows 32 methods; advertise the 30 most recent profiles.
         ...profiles.slice(0, 30).map((profile) => ({
           id: profileMethodId(profile.clientId),
           name: `${profile.email ?? "ChatGPT account"} · ${profile.connectionLabel}`,

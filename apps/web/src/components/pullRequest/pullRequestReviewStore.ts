@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * A review being written, held until it is sent.
  *
@@ -11,6 +12,9 @@ import type {
   PullRequestRef,
   PullRequestReviewCommentDraft,
 } from "@d4research/contracts";
+=======
+import type { PullRequestRef, PullRequestReviewCommentDraft } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 import { create } from "zustand";
 
 export type PendingReviewComment = PullRequestReviewCommentDraft & { readonly id: string };
@@ -28,7 +32,6 @@ export function nextPendingReviewCommentId(): string {
   return `pending-review-comment-${pendingCommentSequence}`;
 }
 
-/** A project's thread can review the same repository path and number on different hosts. */
 export function pullRequestReviewKey(reference: PullRequestRef): string {
   return JSON.stringify([
     reference.projectId,
@@ -89,7 +92,6 @@ export const usePullRequestReviewStore = create<PullRequestReviewStoreState>()((
     }),
 }));
 
-/** The comments a pull request's draft holds, stable across renders while it is empty. */
 export function usePendingReviewComments(
   reference: PullRequestRef,
 ): ReadonlyArray<PendingReviewComment> {

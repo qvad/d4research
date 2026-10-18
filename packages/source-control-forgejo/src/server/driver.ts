@@ -1,10 +1,13 @@
 import { SourceControlProviderKind } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 /**
  * The Forgejo / Gitea driver: repository operations, discovery, and pull requests through
  * `fj` or `tea`.
  *
  * @module source-control-forgejo/server/driver
  */
+=======
+>>>>>>> 0bf265e2ba
 import { defineSourceControlDriver } from "@d4research/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 

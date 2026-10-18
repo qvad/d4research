@@ -1,10 +1,14 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
+<<<<<<< a40d32fdc0
 import {
   ProviderInstanceId,
   ProviderSetupError,
   type ProviderAuthState,
 } from "@d4research/contracts";
+=======
+import { ProviderInstanceId, ProviderSetupError, type ProviderAuthState } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -326,7 +330,6 @@ it.layer(NodeServices.layer)("AntigravityAuth", (it) => {
       });
       const state = yield* harness.auth.controller.start(owner);
       yield* phase(harness.auth, "waiting");
-      // The client sends the callback, then its socket drops before Google answers.
       const request = yield* harness.auth.controller
         .complete(owner, { flowId: state.flowId!, callbackUrl })
         .pipe(Effect.forkScoped);

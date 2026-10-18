@@ -1,4 +1,5 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
+<<<<<<< a40d32fdc0
 import {
   executeAtomQuery,
   squashAtomCommandFailure,
@@ -8,6 +9,10 @@ import type {
   PullRequestDiffStat,
   PullRequestListInput,
 } from "@d4research/contracts";
+=======
+import { executeAtomQuery, squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
+import type { EnvironmentId, PullRequestDiffStat, PullRequestListInput } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -24,7 +29,6 @@ import {
   type PullRequestListPages,
 } from "./pullRequestList";
 
-// Retain each environment's pages when moving between tabs or changing list scope.
 const pagesFamily = Atom.family((_key: string) =>
   Atom.make<PullRequestListPages | null>(null).pipe(Atom.setIdleTTL(5 * 60_000)),
 );

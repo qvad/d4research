@@ -1,7 +1,12 @@
+<<<<<<< a40d32fdc0
 import { SymbolView } from "../../components/AppSymbol";
 import { Pressable, StyleSheet, useColorScheme } from "react-native";
 
 import { useThemeColor } from "../../lib/useThemeColor";
+=======
+import { SymbolView } from "../../components/ui/AppSymbol";
+import { Pressable } from "react-native";
+>>>>>>> 0bf265e2ba
 
 export type SidebarFilterButtonIcon =
   | "line.3.horizontal.decrease.circle"

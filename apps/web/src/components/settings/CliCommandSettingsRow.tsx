@@ -1,15 +1,22 @@
 import type { DesktopCliCommandState } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 import { useCallback, useEffect, useState } from "react";
+=======
+import { useEffect, useState } from "react";
+>>>>>>> 0bf265e2ba
 
 import { Button } from "../ui/button";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { SettingsRow } from "./settingsLayout";
 import { searchableSetting } from "./settingsSearch";
 
+<<<<<<< a40d32fdc0
 /**
  * Settings → `d4research` command: puts the desktop app's bundled CLI on PATH, or takes
  * it off again. Hidden where the desktop build has no launcher to install.
  */
+=======
+>>>>>>> 0bf265e2ba
 export function CliCommandSettingsRow() {
   const bridge = typeof window === "undefined" ? undefined : window.desktopBridge?.cliCommand;
   const [state, setState] = useState<DesktopCliCommandState | null>(null);
@@ -29,6 +36,7 @@ export function CliCommandSettingsRow() {
     };
   }, [bridge]);
 
+<<<<<<< a40d32fdc0
   const change = useCallback(
     (action: "install" | "uninstall") => {
       if (!bridge || pending) return;
@@ -51,6 +59,24 @@ export function CliCommandSettingsRow() {
     },
     [bridge, pending],
   );
+=======
+  const change = (action: "install" | "uninstall") => {
+    if (!bridge || pending) return;
+    setPending(true);
+    void bridge[action]()
+      .then(setState)
+      .catch((error: unknown) => {
+        toastManager.add(
+          stackedThreadToast({
+            type: "error",
+            title: action === "install" ? "Could not install t3" : "Could not remove t3",
+            description: error instanceof Error ? error.message : "Something went wrong.",
+          }),
+        );
+      })
+      .finally(() => setPending(false));
+  };
+>>>>>>> 0bf265e2ba
 
   if (!bridge || !state?.supported) return null;
   const installed = state.installedPath !== null;

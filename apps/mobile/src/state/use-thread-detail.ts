@@ -1,11 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { PendingThreadRequests } from "@d4research/client-runtime/state/thread-requests";
 import type { EnvironmentThread } from "@d4research/client-runtime/state/shell";
+<<<<<<< a40d32fdc0
 import type {
   EnvironmentId,
   OrchestrationV2ThreadProjection,
   ThreadId,
 } from "@d4research/contracts";
+=======
+import type { EnvironmentId, OrchestrationV2ThreadProjection, ThreadId } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 import { Atom } from "effect/reactivity";
 
 import { environmentThreadDetails, useEnvironmentThread } from "./threads";
@@ -27,10 +31,6 @@ export function useThreadDetail(target: ThreadDetailTarget) {
   return useEnvironmentThread(target.environmentId, target.threadId);
 }
 
-/**
- * The selection owns the subscription so it can hold it back while a queued
- * creation has not reached the server yet.
- */
 export function useSelectedThreadDetailState() {
   const { selectedThreadDetailRef } = useThreadSelection();
   return useEnvironmentThread(

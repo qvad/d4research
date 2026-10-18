@@ -317,7 +317,6 @@ describe("DesktopServerExposure", () => {
           const settings = yield* DesktopAppSettings.DesktopAppSettings;
           return DesktopAppSettings.DesktopAppSettings.of({
             ...settings,
-            // Hold the mode write the way a slow disk would.
             setServerExposureMode: (mode) =>
               Deferred.succeed(modeWriteStarted, undefined).pipe(
                 Effect.andThen(Deferred.await(releaseModeWrite)),
@@ -405,11 +404,13 @@ describe("DesktopServerExposure", () => {
       Effect.gen(function* () {
         const serverExposure = yield* DesktopServerExposure.DesktopServerExposure;
         yield* serverExposure.configureFromSettings({ port: 4173 });
-        // mode stays at default "local-only", tailscaleServeEnabled stays false.
 
         const endpoints = yield* serverExposure.getAdvertisedEndpoints;
+<<<<<<< a40d32fdc0
         // Only the loopback endpoint; no tailscale spawn means the layerDieOnSpawn
         // would have crashed the test if the gate was missing.
+=======
+>>>>>>> 0bf265e2ba
         assert.deepEqual(
           endpoints.map((endpoint) => endpoint.httpBaseUrl),
           ["http://127.0.0.1:4173/"],

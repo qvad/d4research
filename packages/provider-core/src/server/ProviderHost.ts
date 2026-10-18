@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * ProviderHost — what a provider package may ask of the server it runs in.
  *
@@ -9,6 +10,8 @@
  *
  * @module provider-core/server/host
  */
+=======
+>>>>>>> 0bf265e2ba
 import type {
   BackgroundScope,
   ChatAttachment,
@@ -24,19 +27,14 @@ import type * as Stream from "effect/Stream";
 import type { ProviderCredentialError } from "./errors.ts";
 
 export interface ProviderHostPaths {
-  /** Directory the server was started in; the fallback cwd for sessions without a project. */
   readonly cwd: string;
-  /** T3 home. */
   readonly baseDir: string;
-  /** Server-owned state directory under the T3 home. */
   readonly stateDir: string;
-  /** Scratch space for provider probes and generated helper files. */
   readonly providerStatusCacheDir: string;
   /** Where chat attachments are stored; agents that sandbox file reads must be granted it. */
   readonly attachmentsDir: string;
 }
 
-/** One opaque credential blob in the server's secret store. Only the provider decodes it. */
 export interface ProviderCredentials {
   /** Instances whose bindings are equal share these credentials. */
   readonly binding: { readonly owner: "t3"; readonly key: string };
@@ -55,19 +53,16 @@ export class ProviderHost extends Context.Service<
       readonly withSnapshot: <A, E, R>(
         use: (settings: ServerSettings) => Effect.Effect<A, E, R>,
       ) => Effect.Effect<A, E | ServerSettingsError, R>;
-      /** Every settings change after subscription, starting with the next one. */
       readonly changes: Stream.Stream<ServerSettings>;
       /** Changes buffered from the moment the scoped subscription is acquired. */
       readonly subscribe: Effect.Effect<Stream.Stream<ServerSettings>, never, Scope.Scope>;
     };
-    /** Whether background work for `scope` should run now (client demand and host power). */
     readonly shouldRunBackgroundWork: (scope: BackgroundScope) => Effect.Effect<boolean>;
     /**
      * Absolute path of a stored chat attachment, or `null` when its id does not
      * resolve inside the attachments directory.
      */
     readonly resolveAttachmentPath: (attachment: ChatAttachment) => string | null;
-    /** The credentials stored for `bindingId`, usually an instance id, under a provider-chosen namespace. */
     readonly credentials: (
       namespace: string,
       bindingId: string,

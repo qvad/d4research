@@ -5,6 +5,11 @@ import type {
   ServerInstallation,
   ServerSelfUpdateCapability,
 } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
+=======
+import type { ServerUpdateState } from "@d4research/client-runtime/state/server";
+import { compareSemverVersions, parseSemver } from "@d4research/shared/semver";
+>>>>>>> 0bf265e2ba
 import * as Schema from "effect/Schema";
 import type { ServerUpdateState } from "@d4research/client-runtime/state/server";
 
@@ -19,7 +24,10 @@ export interface VersionMismatch {
 
 const VERSION_MISMATCH_DISMISSALS_STORAGE_KEY = "t3code:version-mismatch-dismissals:v1";
 
+<<<<<<< a40d32fdc0
 // Dismiss one failed attempt without hiding a retry or clearing Settings errors.
+=======
+>>>>>>> 0bf265e2ba
 const dismissedServerUpdateFailures = new WeakSet<ServerUpdateState>();
 
 export function isServerUpdateFailureDismissed(state: ServerUpdateState): boolean {
@@ -41,11 +49,11 @@ function normalizeVersion(version: string | null | undefined): string | null {
   return trimmed && trimmed.length > 0 ? trimmed : null;
 }
 
-/** Core `major.minor.patch`, dropping any prerelease or build suffix. */
 function versionCore(version: string): string {
   return version.replace(/[-+].*$/, "");
 }
 
+<<<<<<< a40d32fdc0
 /**
  * The skew a user can act on: the connected server runs an older d4research than
  * this client (or than `clientVersion`, the version this client is about to
@@ -57,6 +65,8 @@ function versionCore(version: string): string {
  * A server ahead of the client does not need an update. Versions that do not
  * parse as semver fall back to plain string inequality.
  */
+=======
+>>>>>>> 0bf265e2ba
 export function resolveVersionMismatch(
   serverVersion: string | null | undefined,
   clientVersion: string = APP_VERSION,
@@ -96,8 +106,6 @@ export function resolveServerConfigVersionMismatch(
   return resolveVersionMismatch(serverConfig?.environment.serverVersion);
 }
 
-/** The update path the connected server offers, or null when it only
-    supports a manual relaunch (older servers, dev checkouts, Windows). */
 export function resolveServerSelfUpdateCapability(
   serverConfig: Pick<ServerConfig, "environment"> | null | undefined,
 ): ServerSelfUpdateCapability | null {
@@ -116,7 +124,6 @@ export function supportsServerUpdateThreadContinuation(
   return serverConfig?.environment.capabilities.serverUpdateThreadContinuation === true;
 }
 
-/** The command to hand users whose server cannot update itself. */
 export function manualServerUpdateCommand(
   targetVersion: string,
   installation?: ServerInstallation,

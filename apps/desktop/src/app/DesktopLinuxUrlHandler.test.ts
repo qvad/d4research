@@ -167,10 +167,14 @@ describe("DesktopLinuxUrlHandler", () => {
     });
 
     assert.include(entry, "[Desktop Entry]");
+<<<<<<< a40d32fdc0
     assert.include(entry, "Name=d4research (Nightly)");
     // Exec composes both escaping layers: a literal backslash becomes four
     // backslashes in the file, a quote three characters, a dollar sign two
     // backslashes plus the sign.
+=======
+    assert.include(entry, "Name=T3 Code (Nightly)");
+>>>>>>> 0bf265e2ba
     assert.include(
       entry,
       'Exec="/home/al ice/Apps/T3 \\\\"100%%\\\\" \\\\$HOME\\\\\\\\x.AppImage" %U',

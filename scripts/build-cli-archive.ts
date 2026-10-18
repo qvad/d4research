@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /**
+<<<<<<< a40d32fdc0
  * Packages the server single-executable into a self-contained per-platform
  * archive: the `d4research` binary, the web client, the resource monitor, and a
  * production install of the native packages the bundle keeps external. The
@@ -13,6 +14,10 @@
  *   client/              web app served by the server
  *   resource-monitor/    per-platform Rust helper, same paths as the npm package
  *   node_modules/        runtime externals (node-pty, msgpackr-extract, fff)
+=======
+ * The archive is the unit every runtime installer downloads, so nothing in it
+ * may require Node, npm, or a compiler on the machine that unpacks it.
+>>>>>>> 0bf265e2ba
  */
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -91,7 +96,6 @@ export class CliArchiveInputMissingError extends Schema.TaggedError<CliArchiveIn
   }
 }
 
-/** Platform/arch pair as it appears in archive names and `process.platform`/`process.arch`. */
 export function cliArchivePlatformKey(platform: BuildPlatform, arch: BuildArch): string {
   const nodePlatform = platform === "mac" ? "darwin" : platform === "win" ? "win32" : "linux";
   return `${nodePlatform}-${arch}`;
@@ -107,7 +111,6 @@ export function cliArchiveFileName(version: string, platform: BuildPlatform, arc
   return `${cliArchiveStem(version, platform, arch)}.${platform === "win" ? "zip" : "tar.gz"}`;
 }
 
-/** The bsdtar Windows ships in System32; resolves regardless of which tar is first on PATH. */
 export function windowsSystemTar(): string {
   const systemRoot = process.env.SystemRoot ?? process.env.windir ?? "C:\\Windows";
   return `${systemRoot}\\System32\\tar.exe`;
@@ -118,8 +121,6 @@ const runCommand = Effect.fn("runCommand")(function* (
   label: string,
 ) {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  // Output is inherited so the build log shows what each tool did; a failing
-  // signing or packaging step is otherwise a bare exit code.
   const child = yield* spawner.spawn(
     ChildProcess.isStandardCommand(command)
       ? ChildProcess.make(command.command, command.args, {
@@ -143,9 +144,8 @@ const requireInput = Effect.fn("requireInput")(function* (inputPath: string, hin
 });
 
 /**
- * Installs the runtime-external packages into `stageDir/node_modules` with a
- * hoisted, symlink-free layout. The tree is archived and unpacked on machines
- * without pnpm, so the store layout cannot be relied on to survive the trip.
+ * The tree is archived and unpacked on machines without pnpm, so the store
+ * layout cannot be relied on to survive the trip.
  */
 const stageRuntimeExternals = Effect.fn("stageRuntimeExternals")(function* (input: {
   readonly repoRoot: string;
@@ -219,9 +219,6 @@ const stageRuntimeExternals = Effect.fn("stageRuntimeExternals")(function* (inpu
     "vp install --prod (cli archive runtime externals)",
   );
 
-  // pnpm's bookkeeping and the manifest only matter to pnpm; the runtime
-  // resolves packages by directory. node-pty ships every platform's prebuilds
-  // in one package (58 MB); only the archive's own platform loads.
   const platformKey = cliArchivePlatformKey(input.platform, input.arch);
   const prebuildsDir = path.join(input.stageDir, "node_modules/node-pty/prebuilds");
   const foreignPrebuilds = (yield* fs
@@ -269,7 +266,6 @@ const removeNestedBinDirectories = (
     }
   });
 
-/** Copies the web client without its sourcemaps, which nothing serves. */
 const stageWebClient = Effect.fn("stageWebClient")(function* (source: string, target: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -378,14 +374,11 @@ const WindowsSigningConfig = Config.all({
 });
 
 /**
- * Node's --build-sea injects the blob into a copy of node.exe by rebuilding
- * its resource section but, unlike its Mach-O path, leaves node's original
+ * Node's --build-sea injects the blob into a copy of node.exe by rebuilding its
+ * resource section but, unlike its Mach-O path, leaves node's original
  * Authenticode data-directory entry in the PE header. The file grows, so the
  * entry now points into the middle of the new section at bytes that are not a
- * certificate table. signtool refuses to sign such an image (0x800700C1, "not
- * a valid Win32 application") and cannot `remove /s` it either, since the SIP
- * fails to parse the garbage. Clearing the entry is exactly what a signature
- * strip does, without needing a parser that trusts the broken table.
+ * certificate table.
  */
 const stripStaleAuthenticodeEntry = Effect.fn("stripStaleAuthenticodeEntry")(function* (
   executablePath: string,
@@ -421,7 +414,10 @@ const stripStaleAuthenticodeEntry = Effect.fn("stripStaleAuthenticodeEntry")(fun
   );
 });
 
+<<<<<<< a40d32fdc0
 /** Signs d4research.exe through the same Azure Trusted Signing setup the installer uses. */
+=======
+>>>>>>> 0bf265e2ba
 const signWindowsExecutable = Effect.fn("signWindowsExecutable")(function* (
   executablePath: string,
 ) {
@@ -434,9 +430,6 @@ const signWindowsExecutable = Effect.fn("signWindowsExecutable")(function* (
     return;
   }
   yield* stripStaleAuthenticodeEntry(executablePath);
-  // Mirrors electron-builder's invocation for the installer: every value
-  // single-quoted, the file path in Windows form. `$ErrorActionPreference`
-  // makes a signing failure inside the cmdlet surface as a non-zero exit.
   const quote = (value: string) => `'${value.replaceAll("'", "''")}'`;
   const script = [
     "$ErrorActionPreference = 'Stop';",
@@ -494,10 +487,14 @@ const buildCliArchive = Effect.fn("buildCliArchive")(function* (input: {
     builtExecutable,
     `Run \`node apps/server/scripts/cli.ts build-exe --target ${targetKey}\` first.`,
   );
+<<<<<<< a40d32fdc0
   yield* requireInput(
     path.join(webClient, "index.html"),
     "Run `vp run --filter d4research build` first.",
   );
+=======
+  yield* requireInput(path.join(webClient, "index.html"), "Run `vp run --filter d4research build` first.");
+>>>>>>> 0bf265e2ba
   yield* requireInput(
     resourceMonitorDir,
     "Build the resource monitor or pass --resource-monitor-dir.",

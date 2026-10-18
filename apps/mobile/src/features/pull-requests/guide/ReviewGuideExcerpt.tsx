@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 import type { FileDiffMetadata } from "@pierre/diffs";
 import type { PullRequestReviewGuideExcerpt } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 import {
   excerptRows,
   fileDiffRows,
@@ -9,6 +10,11 @@ import {
 } from "@d4research/client-runtime/review-guide-tour";
 import { AppText as Text } from "../../../components/AppText";
 import { SymbolView } from "../../../components/AppSymbol";
+=======
+import { excerptRows, fileDiffRows, rowsToPatch } from "@d4research/client-runtime/review-guide-tour";
+import { AppText as Text } from "../../../components/ui/AppText";
+import { SymbolView } from "../../../components/ui/AppSymbol";
+>>>>>>> 0bf265e2ba
 import { resolveNativeReviewDiffView } from "../../diffs/nativeReviewDiffSurface";
 import { buildNativeReviewDiffData } from "../../review/nativeReviewDiffAdapter";
 import { buildReviewParsedDiff } from "../../review/reviewModel";
@@ -48,7 +54,6 @@ export function ReviewGuideExcerpt({
     const parsed = buildNativeReviewDiffData(
       buildReviewParsedDiff(slice, `guide:${excerpt.path}:${excerpt.start}`),
     );
-    // The compact header and real line numbers provide context without file/hunk chrome.
     return {
       ...parsed,
       rows: parsed.rows.filter((row) => row.kind !== "file" && row.kind !== "hunk"),

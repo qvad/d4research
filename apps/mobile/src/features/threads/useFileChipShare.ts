@@ -1,8 +1,11 @@
+<<<<<<< a40d32fdc0
+=======
+import * as Dialog from "../../components/ui/Dialog";
+>>>>>>> 0bf265e2ba
 import { resolveAssetUrl } from "@d4research/client-runtime/state/assets";
 import type { EnvironmentId, ThreadId } from "@d4research/contracts";
 import * as Option from "effect/Option";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
-import { Alert } from "react-native";
 
 import { downloadAndShareAttachment } from "../../lib/attachmentDownload";
 import { assetEnvironment } from "../../state/assets";
@@ -10,7 +13,6 @@ import { usePreparedConnection } from "../../state/session";
 import { useAtomQueryRunner } from "../../state/use-atom-query-runner";
 import { fileChipShareSource, type FileChipTarget } from "./fileChipMenu";
 
-/** Fetches host files through the selected environment before opening the native save/share sheet. */
 export function useFileChipShare(
   environmentId: EnvironmentId,
   threadId: ThreadId,
@@ -52,7 +54,7 @@ export function useFileChipShare(
       })()
         .catch((error: unknown) => {
           if (!request.signal.aborted) {
-            Alert.alert(
+            Dialog.alert(
               "Could not share file",
               error instanceof Error ? error.message : "Try again.",
             );

@@ -28,8 +28,12 @@ vi.mock("~/state/session", () => ({
   usePreparedConnection: () => ({ _tag: "Some", value: { httpBaseUrl: "https://host.test" } }),
 }));
 vi.mock("~/state/filesystem", async () => {
+<<<<<<< a40d32fdc0
   const { resolveFilesystemReadAccess } =
     await import("@d4research/client-runtime/state/filesystem");
+=======
+  const { resolveFilesystemReadAccess } = await import("@d4research/client-runtime/state/filesystem");
+>>>>>>> 0bf265e2ba
   return {
     useFilesystemReadAccess: () =>
       resolveFilesystemReadAccess({
@@ -77,7 +81,10 @@ it.each(["workspace-file", "media-file"] as const)(
 
 it("hides host assets with a denied grant while preserving attachments", () => {
   state.session = { authenticated: true, scopes: [] };
-  expect(useAssetUrlState(environmentId, resource)).toEqual({ _tag: "Failure" });
+  expect(useAssetUrlState(environmentId, resource)).toEqual({
+    _tag: "Failure",
+    reason: "missing-file-access",
+  });
   expect(state.assetQuery).not.toHaveBeenCalled();
   expect(useAssetUrlState(environmentId, { _tag: "attachment", attachmentId: "upload" })).toEqual({
     _tag: "Success",

@@ -69,9 +69,12 @@ describe("fetchEnvironmentPullRequestDiff", () => {
           : init.body instanceof Uint8Array
             ? new TextDecoder().decode(init.body)
             : "";
+<<<<<<< a40d32fdc0
       // The assertion deliberately inspects the serialized wire body rather than decoding a
       // domain value for use in application code.
       // @effect-diagnostics-next-line preferSchemaOverJson:off -- Assert the serialized wire body.
+=======
+>>>>>>> 0bf265e2ba
       expect(JSON.parse(body)).toEqual({
         projectId: "project-1",
         repository: "owner/repository",

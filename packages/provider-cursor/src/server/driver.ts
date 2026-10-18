@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * CursorDriver — `ProviderDriver` for the Cursor Agent SDK runtime.
  *
@@ -6,6 +7,8 @@
  *
  * @module provider/Drivers/CursorDriver
  */
+=======
+>>>>>>> 0bf265e2ba
 import { ProviderDriverKind, ProviderSetupError } from "@d4research/contracts";
 import { CursorSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";
@@ -75,7 +78,6 @@ export const CursorDriver: ProviderDriver<
   },
   configSchema: CursorSettings,
   defaultConfig: (): CursorSettings => decodeCursorSettings({}),
-  // One account source per environment: the host's Cursor CLI login.
   usage: {
     kind: "scan",
     provider: "cursor",

@@ -10,6 +10,7 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
 import { writeFileStringAtomically } from "@d4research/shared/atomicWrite";
+<<<<<<< a40d32fdc0
 
 // Bump to invalidate every previously written snapshot — e.g. after a model
 // discovery/parsing fix, so caches poisoned by the old code are ignored
@@ -20,6 +21,8 @@ const ProviderStatusCacheEnvelope = Schema.Struct({
   cacheVersion: Schema.Number,
   provider: ServerProviderSchema,
 });
+=======
+>>>>>>> 0bf265e2ba
 
 const decodeProviderStatusCache = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Union([ProviderStatusCacheEnvelope, ServerProviderSchema])),
@@ -39,10 +42,6 @@ const mergeProviderModels = (
   ];
 };
 
-/**
- * Built-in drivers in presentation order. Codex and Claude lead, the opt-in
- * providers follow, and unknown or fork drivers sort after every built-in.
- */
 const BUILT_IN_DRIVER_ORDER: ReadonlyArray<string> = [
   "codex",
   "claudeAgent",
@@ -111,16 +110,6 @@ export const hydrateCachedProvider = (input: {
 };
 
 /**
- * Resolve the on-disk cache path for a provider instance snapshot.
- *
- * File naming: `<cacheDir>/<instanceId>.json`. For the default instance of
- * a built-in kind this equals the legacy `<kind>.json` path (because
- * `defaultInstanceIdForDriver(kind).toString() === kind`), so existing
- * cached snapshots remain readable without any rename step.
- *
- * Non-default instances (e.g. `codex_personal`) land in their own files and
- * never collide with other instances.
- *
  * Cache contents must still carry matching `instanceId` + `driver` identity
  * before hydration. The filename alone is not trusted as a routing key.
  */

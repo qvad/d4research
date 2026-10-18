@@ -19,12 +19,14 @@ function isWindowsAbsolutePath(value: string): boolean {
   return /^[A-Za-z]:[\\/]/.test(value) || value.startsWith("\\\\");
 }
 
-/** A file route holding an absolute path shows a host file outside the workspace. */
 export function isAbsolutePath(value: string): boolean {
   return value.startsWith("/") || isWindowsAbsolutePath(value);
 }
 
+<<<<<<< a40d32fdc0
 /** Keep the leading root when a file path travels through route segments. */
+=======
+>>>>>>> 0bf265e2ba
 export function fileRoutePathSegments(path: string): string[] {
   const segments = path.split("/").filter((segment) => segment.length > 0);
   return path.startsWith("/") ? ["", ...segments] : segments;
@@ -97,7 +99,15 @@ export function resolveWorkspaceRelativeFilePath(
     return null;
   }
 
+<<<<<<< a40d32fdc0
   return normalizeRelativePath(normalizedTarget.slice(normalizedRoot.length + 1));
+=======
+  const relativePath = normalizedTarget.slice(normalizedRoot.length + 1);
+  if (relativePath.split("/").includes("..")) {
+    return null;
+  }
+  return normalizeRelativePath(relativePath);
+>>>>>>> 0bf265e2ba
 }
 
 export function isBrowserPreviewFile(path: string): boolean {
@@ -132,10 +142,6 @@ export function fileBreadcrumbs(projectName: string, relativePath: string): File
   ];
 }
 
-/**
- * The location line under a file's name: `project · parent/dir`. A host file outside the
- * workspace is not under the project, so it shows its directory alone.
- */
 export function fileHeaderSubtitle(projectName: string, relativePath: string): string {
   const parentDir = relativePath.slice(
     0,

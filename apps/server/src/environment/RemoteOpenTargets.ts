@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * RemoteOpenTargets - resolves the SSH hostnames this environment advertises
  * for remote open-in-editor deep links (`vscode://vscode-remote/ssh-remote+…`).
@@ -12,6 +13,12 @@ import { type RemoteOpenTarget } from "@d4research/contracts";
 import * as HostProcess from "@d4research/shared/HostProcess";
 import * as NetService from "@d4research/shared/Net";
 import { readTailscaleStatus } from "@d4research/tailscale";
+=======
+import { type RemoteOpenTarget } from "@d4research/contracts";
+import * as HostProcess from "@d4research/shared/HostProcess";
+import * as NetService from "@d4research/shared/Net";
+import { readTailscaleSshEnabled, readTailscaleStatus } from "@d4research/tailscale";
+>>>>>>> 0bf265e2ba
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -32,26 +39,36 @@ export const make = Effect.gen(function* () {
   const net = yield* NetService.NetService;
 
   const resolveTargets = Effect.gen(function* () {
-    // No local sshd means no name can work; advertise nothing so clients
-    // render a clear "no SSH route" state instead of links that hang.
     // Check both loopback families: sshd can be bound IPv6-only.
     const sshdListening = yield* Effect.zipWith(
       net.hasListenerOnHost(SSH_PORT, "127.0.0.1"),
       net.hasListenerOnHost(SSH_PORT, "::1"),
       (ipv4, ipv6) => ipv4 || ipv6,
     );
-    if (!sshdListening) {
-      return [];
-    }
 
-    const targets: Array<RemoteOpenTarget> = [];
-
-    // Tailscale absent or down is the common case, not an error.
     const magicDnsName = yield* readTailscaleStatus.pipe(
       Effect.map((status) => status.magicDnsName),
       Effect.orElseSucceed(() => null),
       Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
     );
+
+    const targets: Array<RemoteOpenTarget> = [];
+
+    if (!sshdListening) {
+      // Tailscale SSH answers on the tailnet name with no local sshd, so only
+      // that name can work. A running tailscaled alone is not an SSH route.
+      if (
+        magicDnsName !== null &&
+        (yield* readTailscaleSshEnabled.pipe(
+          Effect.orElseSucceed(() => false),
+          Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
+        ))
+      ) {
+        targets.push({ kind: "tailscale", host: magicDnsName });
+      }
+      return targets;
+    }
+
     if (magicDnsName !== null) {
       targets.push({ kind: "tailscale", host: magicDnsName });
     }

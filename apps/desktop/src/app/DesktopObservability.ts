@@ -4,6 +4,10 @@ import {
   makeTraceSink,
   type SignalExport,
 } from "@d4research/shared/observability";
+<<<<<<< a40d32fdc0
+=======
+import * as HostProcess from "@d4research/shared/HostProcess";
+>>>>>>> 0bf265e2ba
 import * as SharedObservability from "@d4research/shared/observability";
 import * as OtelEnvironment from "@d4research/shared/otelEnvironment";
 import {
@@ -53,15 +57,6 @@ export interface DesktopBackendOutputLogShape {
   readonly discardSession: Effect.Effect<void>;
 }
 
-// Factory for per-instance backend output logs. `forInstance(id)` returns
-// a writer that targets a distinct rotating log file — the primary
-// instance keeps `server-child.log` so the historical path stays stable
-// for ops; other instances get `server-child-<sanitized-id>.log`.
-//
-// Writers are cached per id within a single factory instance so repeated
-// `forInstance` calls (e.g. during a backend restart that re-resolves
-// services) reuse the same rotating writer rather than racing each other
-// on the same file.
 export class DesktopBackendOutputLogFactory extends Context.Service<
   DesktopBackendOutputLogFactory,
   {
@@ -331,6 +326,71 @@ export const makeRotatingLogFileWriter = Effect.fn("makeRotatingLogFileWriter")(
   } satisfies RotatingLogFileWriter;
 });
 
+<<<<<<< a40d32fdc0
+=======
+const noPersistedObservabilitySettings: PersistedServerObservabilitySettings = {
+  otlpTracesUrl: undefined,
+  otlpMetricsUrl: undefined,
+  otlpLogsUrl: undefined,
+};
+
+const readPersistedObservabilitySettings: Effect.Effect<
+  PersistedServerObservabilitySettings,
+  never,
+  FileSystem.FileSystem | DesktopEnvironment.DesktopEnvironment
+> = Effect.gen(function* () {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const environment = yield* DesktopEnvironment.DesktopEnvironment;
+  const raw = yield* fileSystem.readFileString(environment.serverSettingsPath).pipe(Effect.option);
+  return Option.isNone(raw)
+    ? noPersistedObservabilitySettings
+    : parsePersistedServerObservabilitySettings(raw.value);
+});
+
+const resolveOtlpEndpoints = Effect.gen(function* () {
+  const otel = yield* OtelEnvironment.load;
+  if (otel.disabled) {
+    return {
+      traces: undefined,
+      metrics: undefined,
+      logs: undefined,
+      warnings: otel.warnings,
+      resourceAttributes: otel.resourceAttributes,
+    };
+  }
+
+  const environment = yield* DesktopEnvironment.DesktopEnvironment;
+  const persisted = yield* readPersistedObservabilitySettings;
+  const signalExport: SignalExport = {
+    protocol: environment.otlpProtocol,
+    headers: Option.getOrUndefined(environment.otlpHeaders),
+    exportIntervalMs: environment.otlpExportIntervalMs,
+  };
+  return {
+    traces: OtelEnvironment.resolveSignalEndpoint(
+      otel,
+      "traces",
+      { url: Option.getOrUndefined(environment.otlpTracesUrl), export: signalExport },
+      persisted.otlpTracesUrl,
+    ),
+    metrics: OtelEnvironment.resolveSignalEndpoint(
+      otel,
+      "metrics",
+      { url: Option.getOrUndefined(environment.otlpMetricsUrl), export: signalExport },
+      persisted.otlpMetricsUrl,
+    ),
+    logs: OtelEnvironment.resolveSignalEndpoint(
+      otel,
+      "logs",
+      { url: Option.getOrUndefined(environment.otlpLogsUrl), export: signalExport },
+      persisted.otlpLogsUrl,
+    ),
+    warnings: otel.warnings,
+    resourceAttributes: otel.resourceAttributes,
+  };
+});
+
+>>>>>>> 0bf265e2ba
 const writeDevelopmentConsoleOutput = (
   streamName: "stdout" | "stderr",
   chunk: Uint8Array,
@@ -381,11 +441,8 @@ const backendLogFilePathForInstance = (
   return environment.path.join(environment.logDir, `server-child-${sanitized}.log`);
 };
 
-// Just the IO sink. Cacheable by resolved file path so two ids that
-// sanitize to the same filename share a single RotatingLogFileWriter
-// (no race on currentSize tracking). Splitting the sink off from the
-// per-call shape lets the shape annotate writes with the *caller's*
-// id rather than whatever id created the cached writer first.
+// Cacheable by resolved file path so two ids that sanitize to the same filename
+// share a single RotatingLogFileWriter (no race on currentSize tracking).
 const makeBackendOutputSinkForInstance = (
   environment: DesktopEnvironment.DesktopEnvironment["Service"],
   id: string,
@@ -498,14 +555,6 @@ const layerBackendOutputLogFactory = Layer.effect(
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const factoryScope = yield* Scope.Scope;
-    // Per-file-path cache of the IO sink only. The per-call shape
-    // wraps the sink with the caller's instance id so a cache hit on
-    // a path collision (e.g. "wsl:default" and "wsl_default" both
-    // resolve to server-child-wsl_default.log) doesn't attribute the
-    // second caller's writes to the first caller's id. Each sink pins
-    // itself to the factory's scope so all log resources tear down
-    // together at app exit. Mutex serializes concurrent first-time
-    // lookups for the same file path.
     const cacheRef = yield* SynchronizedRef.make<
       ReadonlyMap<string, Option.Option<RotatingLogFileWriter>>
     >(new Map());
@@ -548,6 +597,7 @@ const layerBackendOutputLogFactory = Layer.effect(
   }),
 );
 
+<<<<<<< a40d32fdc0
 /**
  * Logs and traces for the main process, assembled together because they share
  * one read of the environment and Settings, and because a process gets exactly
@@ -621,16 +671,20 @@ const resolveOtlpEndpoints = Effect.gen(function* () {
   };
 });
 
+=======
+>>>>>>> 0bf265e2ba
 const layerTelemetry = Layer.unwrap(
   Effect.gen(function* () {
     const environment = yield* DesktopEnvironment.DesktopEnvironment;
     const endpoints = yield* resolveOtlpEndpoints;
     const resource = {
       serviceName: "t3code-desktop",
+      serviceVersion: environment.appVersion,
       attributes: {
         "service.namespace": "t3code",
         "service.runtime": "desktop",
         "service.mode": environment.isDevelopment ? "development" : "packaged",
+        "host.name": endpoints.resourceAttributes["host.name"] || (yield* HostProcess.Hostname),
       },
     };
 
@@ -638,7 +692,6 @@ const layerTelemetry = Layer.unwrap(
     // every logger the main process wants has to be named in this one call.
     // Splitting the OTLP logger back out into a layer of its own silently
     // drops either it or the console output.
-    //
     // Swapping `Logger.tracerLogger` out for the OTLP logger matches the
     // server: both reach a collector, but the tracer logger covers only
     // messages logged inside a recorded span and files them under traces,
@@ -702,23 +755,6 @@ const layerTelemetry = Layer.unwrap(
       }),
     ).pipe(Layer.provide(OtlpExporter.layerFlusher));
 
-    // Metrics stay off until the main process records one. `OtlpMetrics`
-    // exports on every interval even when the registry is empty, so wiring
-    // it up today would post an empty payload every ten seconds to any
-    // collector configured for the backend. Restore this when a desktop
-    // metric exists, and add it to the `Layer.mergeAll` below.
-    //
-    // const metricsLayer =
-    //   endpoints.metrics === undefined
-    //     ? Layer.empty
-    //     : OtlpMetrics.layer({
-    //         url: endpoints.metrics.url,
-    //         exportInterval: `${endpoints.metrics.export.exportIntervalMs} millis`,
-    //         headers: endpoints.metrics.export.headers,
-    //         resource,
-    //       }).pipe(Layer.provide(SharedObservability.layerOtlpSerialization(endpoints.metrics.export.protocol)));
-
-    // Logged once the loggers above are installed, so the warnings use them.
     const layerOtelWarnings = Layer.effectDiscard(
       Effect.forEach(endpoints.warnings, (warning) => Effect.logWarning(warning)),
     );

@@ -1,6 +1,10 @@
 import type { LegendListRef } from "@legendapp/list/react";
 import type { RunId } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+=======
+import { useEffect, useRef, useState, type RefObject } from "react";
+>>>>>>> 0bf265e2ba
 import type { TimelineEntry } from "../../session-logic";
 import type { MessagesTimelineRow } from "./MessagesTimeline.logic";
 import type { AssistantCitationRequest, AssistantCitationTarget } from "./AssistantCitationSource";
@@ -12,7 +16,6 @@ export interface CitationHistoryPage {
   readonly onLoadEarlier: () => void;
 }
 
-/** Fetch, unfold, and mount the source before its measured quote owns scrolling. */
 export function useAssistantCitationTarget({
   request,
   entries,
@@ -37,12 +40,20 @@ export function useAssistantCitationTarget({
   const [ready, setReady] = useState<AssistantCitationTarget | null>(null);
   const [finishedKey, setFinishedKey] = useState<string | null>(null);
   const [listLoaded, setListLoaded] = useState(false);
-  const onListLoad = useCallback(() => setListLoaded(true), []);
+  const onListLoad = () => setListLoaded(true);
   const navigationRef = useRef<{
     target: AssistantCitationTarget;
     requestedPages: Set<string>;
     done: boolean;
   } | null>(null);
+
+  // A target belongs to one request, so returning to an earlier key never reuses it.
+  if (ready !== null && ready.key !== request?.key) {
+    setReady(null);
+  }
+  if (!request && finishedKey !== null) {
+    setFinishedKey(null);
+  }
 
   useEffect(() => {
     if (navigationRef.current && navigationRef.current.target.key !== request?.key) {
@@ -51,8 +62,6 @@ export function useAssistantCitationTarget({
     }
     if (!request) {
       navigationRef.current = null;
-      setReady(null);
-      setFinishedKey(null);
       return;
     }
     if (navigationRef.current?.target.key !== request.key) {
@@ -72,7 +81,6 @@ export function useAssistantCitationTarget({
         requestedPages: new Set(),
         done: false,
       };
-      setReady(null);
       onManualNavigation();
     }
     if (!viewport || historyLoading) return;

@@ -6,10 +6,13 @@ import {
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
 } from "@d4research/client-runtime/state/provider-instance-display";
+<<<<<<< a40d32fdc0
 import type { EnvironmentId, ProviderDriverKind, ServerConfig } from "@d4research/contracts";
+=======
+import type { EnvironmentId, ProviderDriverKind } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
-/** What a thread row needs to draw the provider glyph and its account badge. */
 export interface ThreadRowProviderInstance {
   readonly driverKind: ProviderDriverKind;
   readonly displayName: string;
@@ -45,12 +48,11 @@ export function resolveThreadProviderInstance(
 }
 
 /**
- * Builds a resolver handing out reference-stable `ThreadRowProviderInstance`
- * objects. `resolveThreadProviderInstance` builds a fresh object per call,
- * which breaks the memoized row's props comparison on every parent render —
- * the result only depends on (environment, instance id), so one cache per
- * provider-list generation keeps each row's `providerInstance` prop stable
- * until the instance behind the row actually changes.
+ * `resolveThreadProviderInstance` builds a fresh object per call, which breaks
+ * the memoized row's props comparison on every parent render — the result only
+ * depends on (environment, instance id), so one cache per provider-list
+ * generation keeps each row's `providerInstance` prop stable until the instance
+ * behind the row actually changes.
  */
 export function createThreadRowProviderInstanceResolver(
   providersByEnvironmentId: ReadonlyMap<EnvironmentId, ReadonlyArray<ThreadListProvider>>,
@@ -70,7 +72,6 @@ export function createThreadRowProviderInstanceResolver(
   };
 }
 
-/** List-scoped wrapper: one cache per provider-list generation. */
 export function useThreadRowProviderInstanceResolver(
   providersByEnvironmentId: ReadonlyMap<EnvironmentId, ReadonlyArray<ThreadListProvider>>,
 ): (thread: EnvironmentThreadShell) => ThreadRowProviderInstance | null {

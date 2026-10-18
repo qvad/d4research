@@ -1,5 +1,9 @@
 import type { PullRequestDetail } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 import { ControlPillMenu } from "../../components/ControlPillMenu";
+=======
+import { Menu } from "../../components/ui/Menu";
+>>>>>>> 0bf265e2ba
 import { PullRequestCardRow } from "./PullRequestControls";
 import type { PullRequestAgentTask } from "./pullRequestAgentTasks";
 import { usePullRequestAgentActions } from "./usePullRequestAgentActions";
@@ -29,12 +33,12 @@ export function PullRequestAgentRow(props: {
   );
   if (agent.threads.length <= 1 || action.attributes.disabled) return row;
   return (
-    <ControlPillMenu
+    <Menu
       title={props.title ?? action.title}
       actions={agent.threadActions(props.task)}
       onPressAction={({ nativeEvent }) => agent.select(nativeEvent.event)}
     >
       {row}
-    </ControlPillMenu>
+    </Menu>
   );
 }

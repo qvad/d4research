@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * The T3 MCP credential each thread's provider session should expose to its
  * agent. The session manager writes it before a session starts; adapters read
@@ -5,6 +6,8 @@
  *
  * @module provider-core/server/McpProviderSessions
  */
+=======
+>>>>>>> 0bf265e2ba
 import type { ThreadId } from "@d4research/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 import { vi } from "vite-plus/test";
 import { ProviderDetailsButton } from "./ProviderInstanceCard";
 import { createElement } from "react";
@@ -9,12 +10,15 @@ import {
   type ServerProvider,
   type ServerProviderModel,
 } from "@d4research/contracts";
+=======
+import { describe, expect, it } from "vite-plus/test";
+import type { ServerProviderModel } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 
 import {
   deriveProviderModelsForDisplay,
   nextProviderEnvironmentWithFieldValue,
   providerEnvironmentWithoutNames,
-  ProviderInstanceCard,
   readProviderEnvironmentVariable,
 } from "./ProviderInstanceCard";
 
@@ -75,7 +79,6 @@ describe("deriveProviderModelsForDisplay", () => {
       ],
     });
 
-    // A bare entry keeps the driver default the server filled in.
     expect(display[0]).toEqual({
       slug: "bare",
       name: "bare",
@@ -89,6 +92,7 @@ describe("deriveProviderModelsForDisplay", () => {
       capabilities: customCapabilities,
     });
   });
+<<<<<<< a40d32fdc0
 });
 
 describe("ProviderDetailsButton", () => {
@@ -193,6 +197,8 @@ describe("ProviderInstanceCard status", () => {
       expect(markup).toContain("is not a symlink");
     }
   });
+=======
+>>>>>>> 0bf265e2ba
 });
 
 describe("provider environment helpers", () => {

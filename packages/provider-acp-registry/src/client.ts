@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * ACP Registry's client definition: settings form, label, and the registry
  * glyph clients fall back to while an agent's own icon loads.
@@ -5,6 +6,8 @@
  *
  * @module provider-acp-registry/client
  */
+=======
+>>>>>>> 0bf265e2ba
 import { ProviderDriverKind } from "@d4research/contracts";
 import { defineProviderClient } from "@d4research/provider-core/client";
 
@@ -14,7 +17,6 @@ export const acpRegistryClient = defineProviderClient({
   driverKind: ProviderDriverKind.make("acpRegistry"),
   label: "ACP Registry",
   settingsSchema: AcpRegistrySettings,
-  // Each instance is an agent the user adds from the registry.
   hasDefaultInstance: false,
   icon: {
     viewBox: "0 0 576 220",

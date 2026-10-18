@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * OrchestrationCommandReceiptRepository - Repository interface for command receipts.
  *
@@ -6,6 +7,8 @@
  *
  * @module OrchestrationCommandReceiptRepository
  */
+=======
+>>>>>>> 0bf265e2ba
 import { CommandId, IsoDateTime, NonNegativeInt, ProjectId, ThreadId } from "@d4research/contracts";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
@@ -37,9 +40,6 @@ export const GetByCommandIdInput = Schema.Struct({
 });
 export type GetByCommandIdInput = typeof GetByCommandIdInput.Type;
 
-/**
- * OrchestrationCommandReceiptRepository - Service tag for command receipt persistence.
- */
 export class OrchestrationCommandReceiptRepository extends Context.Service<
   OrchestrationCommandReceiptRepository,
   {
@@ -47,18 +47,10 @@ export class OrchestrationCommandReceiptRepository extends Context.Service<
       receipt: OrchestrationCommandReceipt,
     ) => Effect.Effect<boolean, OrchestrationCommandReceiptRepositoryError>;
 
-    /**
-     * Insert or replace a command receipt row.
-     *
-     * Upserts by `commandId` for idempotent command-result tracking.
-     */
     readonly upsert: (
       receipt: OrchestrationCommandReceipt,
     ) => Effect.Effect<void, OrchestrationCommandReceiptRepositoryError>;
 
-    /**
-     * Read a command receipt by command id.
-     */
     readonly getByCommandId: (
       input: GetByCommandIdInput,
     ) => Effect.Effect<

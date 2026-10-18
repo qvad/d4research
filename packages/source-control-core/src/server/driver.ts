@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * SourceControlDriver — what a source control provider package hands the server.
  *
@@ -11,6 +12,8 @@
  *
  * @module source-control-core/server/driver
  */
+=======
+>>>>>>> 0bf265e2ba
 import type { SourceControlProviderKind } from "@d4research/contracts";
 import type * as Effect from "effect/Effect";
 
@@ -30,7 +33,6 @@ export interface SourceControlDriver<R = never> {
   readonly make: Effect.Effect<SourceControlDriverInstance, never, R>;
 }
 
-/** Declares a driver with its `R` inferred from `make`. */
 export const defineSourceControlDriver = <R>(
   driver: SourceControlDriver<R>,
 ): SourceControlDriver<R> => driver;

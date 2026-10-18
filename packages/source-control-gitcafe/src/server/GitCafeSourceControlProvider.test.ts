@@ -1,4 +1,5 @@
 import { SourceControlProviderKind } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 /**
  * Pins `./GitCafeSourceControlProvider.ts`, which pass 2 creates:
  *
@@ -11,6 +12,8 @@ import { SourceControlProviderKind } from "@d4research/contracts";
  *
  * Uses `./GitCafeApi.ts` and `./GitCafeCredentials.ts` as pinned in the sibling tests.
  */
+=======
+>>>>>>> 0bf265e2ba
 import { assert, describe, it } from "@effect/vitest";
 import { GitCommandError } from "@d4research/contracts";
 import * as Effect from "effect/Effect";
@@ -134,7 +137,6 @@ describe("GitCafeSourceControlProvider", () => {
       });
       return Effect.gen(function* () {
         const provider = yield* GitCafeSourceControlProvider.make;
-        // The checkout has no remote at all, as when a repository is about to be created.
         assert.deepStrictEqual(
           yield* provider.getRepositoryCloneUrls({ cwd: "/repo", repository: "team/project" }),
           {

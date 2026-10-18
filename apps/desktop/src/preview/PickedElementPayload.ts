@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * Strict structural validator for `PickedElementPayload` messages received
  * from the in-page picker preload (`apps/desktop/src/preview/PickPreload.ts`)
@@ -10,6 +11,8 @@
  * channel via prototype pollution) would otherwise throw deep in the
  * renderer and the chip silently never appears.
  */
+=======
+>>>>>>> 0bf265e2ba
 import type { PickedElementPayload, PreviewAnnotationPayload } from "@d4research/contracts";
 
 function isStringOrNull(value: unknown): value is string | null {

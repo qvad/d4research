@@ -1,4 +1,5 @@
 /**
+<<<<<<< a40d32fdc0
  * GrokSkills — skill discovery for the `$` picker via `grok inspect --json`.
  *
  * Unlike Claude Code, the Grok CLI reports its full skill catalog itself:
@@ -14,6 +15,11 @@
  * provider snapshot.
  *
  * @module provider/Drivers/GrokSkills
+=======
+ * Asking the CLI beats scanning the filesystem because the catalog honors Grok's own skill
+ * config (ignore lists, disabled skills) and includes plugin skills, which live three levels
+ * deep under `~/.grok/installed-plugins/` where a flat scan cannot see them.
+>>>>>>> 0bf265e2ba
  */
 import type { ServerProviderSkill } from "@d4research/contracts";
 import type { GrokSettings } from "../settings.ts";
@@ -26,6 +32,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import { resolveSpawnCommand } from "@d4research/shared/shell";
 
 import { spawnAndCollect } from "@d4research/provider-core/server/snapshotProbe";
+<<<<<<< a40d32fdc0
 
 const GROK_SKILLS_PROBE_TIMEOUT_MS = 4_000;
 
@@ -35,6 +42,29 @@ const GROK_SKILLS_PROBE_TIMEOUT_MS = 4_000;
  * kept but disabled so pickers that filter on `enabled` hide them.
  */
 export function parseGrokInspectSkills(stdout: string): ReadonlyArray<ServerProviderSkill> {
+=======
+import { grokProbeEnvironment } from "./probeEnvironment.ts";
+
+const GROK_SKILLS_PROBE_TIMEOUT_MS = 4_000;
+
+class GrokSkillsProbeError extends Schema.TaggedError<GrokSkillsProbeError>()(
+  "GrokSkillsProbeError",
+  {
+    stage: Schema.Literals(["spawn", "timeout", "exit", "decode"]),
+    cwd: Schema.optional(Schema.String),
+    exitCode: Schema.optional(Schema.Number),
+    cause: Schema.optional(Schema.Defect()),
+  },
+) {
+  override get message(): string {
+    const location = this.cwd === undefined ? "" : ` for '${this.cwd}'`;
+    const exitCode = this.exitCode === undefined ? "" : ` with exit code ${this.exitCode}`;
+    return `\`grok inspect --json\` failed during ${this.stage}${location}${exitCode}.`;
+  }
+}
+
+function decodeGrokInspectSkills(stdout: string): ReadonlyArray<ServerProviderSkill> | undefined {
+>>>>>>> 0bf265e2ba
   let parsed: unknown;
   try {
     parsed = JSON.parse(stdout);
@@ -78,11 +108,14 @@ export function parseGrokInspectSkills(stdout: string): ReadonlyArray<ServerProv
   return [...skillsByName.values()].sort((left, right) => left.name.localeCompare(right.name));
 }
 
+<<<<<<< a40d32fdc0
 /**
  * Run `grok inspect --json` and map the reported catalog onto provider
  * skills. Never fails: any spawn error, non-zero exit, or timeout resolves
  * to an empty list.
  */
+=======
+>>>>>>> 0bf265e2ba
 export const discoverGrokSkills = Effect.fn("discoverGrokSkills")(function* (
   grokSettings: Pick<GrokSettings, "binaryPath">,
   environment: NodeJS.ProcessEnv = process.env,
@@ -93,15 +126,16 @@ export const discoverGrokSkills = Effect.fn("discoverGrokSkills")(function* (
   ChildProcessSpawner.ChildProcessSpawner
 > {
   const command = grokSettings.binaryPath || "grok";
+  const probeEnvironment = grokProbeEnvironment(environment);
   const inspectResult = yield* Effect.gen(function* () {
     const spawnCommand = yield* resolveSpawnCommand(command, ["inspect", "--json"], {
-      env: environment,
+      env: probeEnvironment,
     });
     return yield* spawnAndCollect(
       command,
       ChildProcess.make(spawnCommand.command, spawnCommand.args, {
         ...(cwd ? { cwd } : {}),
-        env: environment,
+        env: probeEnvironment,
         shell: spawnCommand.shell,
       }),
     );

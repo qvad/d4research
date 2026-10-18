@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * Removes `projectSettingsOverrides` entries
  * whose project no longer exists.
@@ -17,13 +18,14 @@
  *
  * @module provider/ProjectSettingsOverrideSweep
  */
+=======
+>>>>>>> 0bf265e2ba
 import { type ProjectId, type ServerSettings } from "@d4research/contracts";
 import * as Effect from "effect/Effect";
 
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import * as Settings from "../serverSettings.ts";
 
-/** Pure so the orphan rule can be tested without layers. */
 export const findOrphanedProjectIds = (
   settings: Pick<ServerSettings, "projectSettingsOverrides">,
   liveProjectIds: ReadonlySet<ProjectId>,
@@ -32,11 +34,6 @@ export const findOrphanedProjectIds = (
     .map((projectId) => projectId as ProjectId)
     .filter((projectId) => !liveProjectIds.has(projectId));
 
-/**
- * Best-effort: a failed read or write here should not block server startup,
- * and a sweep that does not run to completion is simply retried on the next
- * boot.
- */
 export const sweep = Effect.gen(function* () {
   const serverSettings = yield* Settings.ServerSettingsService;
   const projectStore = yield* ProjectStore.ProjectStoreV2;

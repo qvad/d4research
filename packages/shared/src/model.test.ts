@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vite-plus/test";
+<<<<<<< a40d32fdc0
 import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ModelCapabilities,
 } from "@d4research/contracts";
+=======
+import { ProviderDriverKind, ProviderInstanceId, type ModelCapabilities } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 
 import {
   buildProviderOptionSelectionsFromDescriptors,
@@ -63,6 +67,18 @@ const codexCaps: ModelCapabilities = createModelCapabilities({
   ],
 });
 
+<<<<<<< a40d32fdc0
+=======
+describe("model slug normalization", () => {
+  it("preserves exact custom slugs instead of expanding provider aliases", () => {
+    const claude = ProviderDriverKind.make("claudeAgent");
+
+    expect(normalizeModelSlug("opus", claude)).toBe("opus");
+    expect(normalizeCustomModelSlug(" opus ")).toBe("opus");
+  });
+});
+
+>>>>>>> 0bf265e2ba
 const claudeCaps: ModelCapabilities = createModelCapabilities({
   optionDescriptors: [
     {

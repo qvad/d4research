@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+<<<<<<< a40d32fdc0
 import { isLiquidGlassSupported, LiquidGlassView } from "@callstack/liquid-glass";
 import { AppActivityIndicator } from "../../components/AppActivityIndicator";
 import { SymbolView } from "../../components/AppSymbol";
@@ -14,6 +15,16 @@ import type { GitActionProgress } from "../../state/use-vcs-action-state";
 const OVERLAY_LAYOUT_TRANSITION = LinearTransition.duration(220);
 const AnimatedLiquidGlassView = Animated.createAnimatedComponent(LiquidGlassView);
 
+=======
+import { useEffect, useRef } from "react";
+import Animated, { FadeIn, FadeOut, ReduceMotion } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Toast } from "../../components/ui/Toast";
+import { MOBILE_MOTION } from "../../lib/designTokens";
+import { APP_BAR_HEIGHT } from "../../lib/layoutMetrics";
+import type { GitActionProgress } from "../../state/use-vcs-action-state";
+
+>>>>>>> 0bf265e2ba
 export function GitActionProgressOverlay(props: {
   readonly progress: GitActionProgress;
   readonly onDismiss: () => void;
@@ -35,7 +46,7 @@ export function GitActionProgressOverlay(props: {
     }
   }, [progress.phase]);
 
-  const handlePress = useCallback(() => {
+  const handlePress = () => {
     if (progress.prUrl) {
       void (openPullRequest
         ? openPullRequest(progress.prUrl)
@@ -45,7 +56,7 @@ export function GitActionProgressOverlay(props: {
     if (progress.phase === "success" || progress.phase === "error") {
       onDismiss();
     }
-  }, [onDismiss, progress.phase, progress.prUrl, openPullRequest]);
+  };
 
   if (progress.phase === "idle") {
     return null;
@@ -53,18 +64,37 @@ export function GitActionProgressOverlay(props: {
 
   return (
     <Animated.View
+<<<<<<< a40d32fdc0
       entering={isLiquidGlassSupported ? undefined : FadeIn.duration(200)}
       exiting={FadeOut.duration(150)}
       className="absolute inset-x-3 z-[100]"
       style={{ top: insets.top + 48 }}
+=======
+      entering={FadeIn.duration(MOBILE_MOTION.enter).reduceMotion(ReduceMotion.System)}
+      exiting={FadeOut.duration(MOBILE_MOTION.exit).reduceMotion(ReduceMotion.System)}
+      className="absolute inset-x-3 z-[100]"
+      style={{ top: insets.top + APP_BAR_HEIGHT + 8 }}
+>>>>>>> 0bf265e2ba
       pointerEvents="box-none"
     >
-      <Pressable onPress={handlePress}>
-        <OverlayContent progress={progress} />
-      </Pressable>
+      <Toast
+        message={progress.label ?? "Source control"}
+        description={progress.description ?? undefined}
+        tone={
+          progress.phase === "error"
+            ? "danger"
+            : progress.phase === "success"
+              ? "success"
+              : "default"
+        }
+        busy={progress.phase === "running"}
+        action={progress.prUrl ? { label: "Open PR", onPress: handlePress } : undefined}
+        onDismiss={progress.phase === "running" ? undefined : onDismiss}
+      />
     </Animated.View>
   );
 }
+<<<<<<< a40d32fdc0
 
 function OverlayContent(props: { readonly progress: GitActionProgress }) {
   const { progress } = props;
@@ -169,3 +199,5 @@ function OverlayIcon(props: { readonly phase: GitActionProgress["phase"] }) {
       return null;
   }
 }
+=======
+>>>>>>> 0bf265e2ba

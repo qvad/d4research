@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * Optional integration check against a real `grok agent stdio` install.
  * Enable with: T3_GROK_ACP_PROBE=1 bun run test GrokAcpCliProbe
@@ -7,6 +8,8 @@
  * agent's `authenticate` request will fail and the test will surface
  * the error.
  */
+=======
+>>>>>>> 0bf265e2ba
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

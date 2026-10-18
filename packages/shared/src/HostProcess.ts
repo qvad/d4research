@@ -63,12 +63,15 @@ export const InvokedAs = Context.Reference<string>("@d4research/shared/HostProce
   defaultValue: () => process.argv0,
 });
 
+<<<<<<< a40d32fdc0
 /**
  * Whether this process is a Node single-executable rather than a script run
  * by a Node on the machine. Code that needs a sibling file or a Node to run
  * one branches on this: an executable hosts such things as hidden
  * subcommands of itself.
  */
+=======
+>>>>>>> 0bf265e2ba
 export const IsExecutable = Context.Reference<boolean>("@d4research/shared/HostProcess/IsExecutable", {
   defaultValue: () => NodeSea.isSea(),
 });
@@ -78,10 +81,8 @@ export const IsExecutable = Context.Reference<boolean>("@d4research/shared/HostP
  * whatever the resolver returns for the machine's own hostname. The latter
  * matters because a hostname can map to an address no interface carries —
  * Debian-style hosts put `127.0.1.1` in `/etc/hosts` — and a program that
- * records "its" address by resolving its hostname (Firefox's profile lock
- * does) will write that one. "Is this address ours" has to accept both.
- *
- * Best effort: a failed lookup just leaves the interface set.
+ * records "its" address by resolving its hostname (Firefox's profile lock does)
+ * will write that one.
  */
 export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
   "@d4research/shared/HostProcess/Addresses",

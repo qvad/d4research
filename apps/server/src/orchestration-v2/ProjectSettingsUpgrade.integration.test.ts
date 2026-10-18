@@ -2,7 +2,10 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as McpProviderSessions from "@d4research/provider-core/server/McpProviderSessions";
 import { assert, it } from "@effect/vitest";
 import { ProjectId } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 import * as ProviderTurnStartServiceTestkit from "./ProviderTurnStartService.testkit.ts";
+=======
+>>>>>>> 0bf265e2ba
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -51,7 +54,10 @@ const readSettings = Effect.gen(function* () {
   return rows[0];
 });
 
+<<<<<<< a40d32fdc0
 /** A released d4 V1 database at migration 61 whose project carries all four settings. */
+=======
+>>>>>>> 0bf265e2ba
 const seedV1Database = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
   yield* runMigrations({ toMigrationInclusive: 61 });
@@ -94,7 +100,6 @@ const seedV1Database = Effect.gen(function* () {
       )
     `;
   }
-  // The V1 projector had applied both events before the upgrade.
   yield* sql`
     INSERT INTO projection_projects (
       project_id, title, workspace_root, default_model_selection_json, default_thread_env_mode,
@@ -117,7 +122,6 @@ const unusedEnrichment = {
   repositoryIdentityResolved: false,
 };
 
-/** The production V2 runtime and project service against one file-backed database. */
 const layerRuntime = (dbPath: string) => {
   const layerPlatform = Layer.merge(
     NodeServices.layer,
@@ -186,7 +190,10 @@ it.live("keeps project settings through the V2 migrations and the first V2 boot"
       const stateDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-project-upgrade-" });
       const dbPath = path.join(stateDir, "statev2.sqlite");
 
+<<<<<<< a40d32fdc0
       // Seed the released V1 schema, then boot V2 with the fork's 62+ migrations on the same file.
+=======
+>>>>>>> 0bf265e2ba
       yield* seedV1Database.pipe(Effect.provide(NodeSqliteClient.layer({ filename: dbPath })));
       yield* Effect.gen(function* () {
         yield* (yield* LegacyV1ThreadImporter.LegacyV1ThreadImporter).reconcileShells;

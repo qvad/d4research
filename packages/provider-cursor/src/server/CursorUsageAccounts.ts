@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * CursorUsageAccounts - Cursor's account usage as a usage source, answered
  * from a cache.
@@ -11,6 +12,8 @@
  * @module provider-cursor/server/CursorUsageAccounts
  */
 
+=======
+>>>>>>> 0bf265e2ba
 import * as ProviderHost from "@d4research/provider-core/server/ProviderHost";
 import type { ProviderUsageScan } from "@d4research/provider-core/server/usage";
 import { writeFileStringAtomically } from "@d4research/shared/atomicWrite";
@@ -41,7 +44,6 @@ import * as CursorAccountReader from "./CursorAccountReader.ts";
 
 const CURSOR_ACCOUNT_READ_ERROR = "Cursor account usage could not be read.";
 
-/** The cache file is narrowed by hand in `accountCache`, so JSON is enough here. */
 const decodeCacheFile = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Unknown as unknown as Schema.Codec<unknown>),
 );
@@ -49,15 +51,12 @@ const decodeCacheFile = Schema.decodeUnknownEffect(
 export class CursorUsageAccounts extends Context.Service<
   CursorUsageAccounts,
   {
-    /** This environment's Cursor account usage source, if it has one to report. */
     readonly scan: (input: {
-      /** From the same settings snapshot as the rest of the usage read. */
       readonly keychainUsageEnabled: boolean;
       readonly windowStartMs: number;
       readonly retentionCutoffMs: number;
       readonly awaitRefresh: boolean;
     }) => Effect.Effect<ReadonlyArray<ProviderUsageScan>>;
-    /** Waits for every cache write scheduled so far, as a restart would need. */
     readonly awaitPersisted: Effect.Effect<void>;
   }
 >()("@d4research/provider-cursor/server/CursorUsageAccounts") {}
@@ -71,7 +70,6 @@ const make = Effect.gen(function* () {
   const platform = yield* HostProcess.Platform;
 
   const cachePath = path.join(host.paths.stateDir, CURSOR_ACCOUNT_CACHE_FILE_NAME);
-  /** Account caches by credential source. */
   const caches = new Map<string, CursorAccountCache>();
   let cacheDirty = false;
   /**
@@ -80,10 +78,8 @@ const make = Effect.gen(function* () {
    * `null` error means there is no login: no source to report.
    */
   const failures = new Map<string, { readonly atMs: number; readonly error: string | null }>();
-  /** The refresh in flight per credential source, which every read joins. */
   const refreshes = new Map<string, Deferred.Deferred<void>>();
 
-  /** Loads the persisted caches once; concurrent first readers await the same load. */
   const ensureLoaded = yield* Effect.cached(
     fileSystem.readFileString(cachePath).pipe(
       Effect.flatMap((raw) => decodeCacheFile(raw)),
@@ -114,7 +110,6 @@ const make = Effect.gen(function* () {
   }).pipe(persistLock.withPermit, Effect.withSpan("CursorUsageAccounts.persist"));
 
   const pendingPersists = new Set<Fiber.Fiber<void>>();
-  /** Writes the caches in the background, after the read that dirtied them answers. */
   const schedulePersist = Effect.forkDetach(persist).pipe(
     Effect.map((fiber) => {
       pendingPersists.add(fiber);
@@ -124,10 +119,8 @@ const make = Effect.gen(function* () {
   const awaitPersisted = Effect.suspend(() => Fiber.awaitAll([...pendingPersists])).pipe(
     Effect.asVoid,
   );
-  // A write still running at shutdown finishes first, so the next start keeps it.
   yield* Effect.addFinalizer(() => awaitPersisted);
 
-  /** Fetches what one account cache is missing, then persists it if anything changed. */
   const refreshAccount = Effect.fn("CursorUsageAccounts.refreshAccount")(function* (
     credential: CursorCredentialSource,
     credentialKey: string,
@@ -142,7 +135,6 @@ const make = Effect.gen(function* () {
     };
     let base = caches.get(credentialKey);
     let fetched = yield* fetchMissing(base);
-    // Another login's history replaces the cached account's, even if reading it fails.
     if (
       base !== undefined &&
       fetched.result.accountKey !== null &&
@@ -172,14 +164,10 @@ const make = Effect.gen(function* () {
     );
     caches.set(credentialKey, merged.cache);
     failures.delete(credentialKey);
-    // An unchanged edge is not worth rewriting the file for: after a restart
-    // the cache just refetches a slightly wider edge. Persisting anyway retries
-    // an earlier failed write; it is a no-op when nothing is dirty.
     if (merged.changed) cacheDirty = true;
     yield* schedulePersist;
   });
 
-  /** Joins the refresh in flight, or starts one. */
   const startRefresh = (
     credential: CursorCredentialSource,
     credentialKey: string,
@@ -214,11 +202,6 @@ const make = Effect.gen(function* () {
       }),
     );
 
-  /**
-   * The account source. A cache inside its TTL, or a refresh that failed
-   * inside it, answers directly. Otherwise a refresh starts: `awaitRefresh`
-   * waits for it, and anything else answers from the cache marked `refreshing`.
-   */
   const accountSource = Effect.fn("CursorUsageAccounts.accountSource")(function* (
     credential: CursorCredentialSource,
     authPath: string,
@@ -226,7 +209,6 @@ const make = Effect.gen(function* () {
     retentionStartMs: number,
     awaitRefresh: boolean,
   ) {
-    // No saved login means there is no account source to report, not a setup error.
     if (
       typeof credential === "string" &&
       !(yield* fileSystem.exists(credential).pipe(Effect.orElseSucceed(() => true)))

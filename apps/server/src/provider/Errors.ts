@@ -1,5 +1,6 @@
 import * as Schema from "effect/Schema";
 
+<<<<<<< a40d32fdc0
 /**
  * ProviderAdapterValidationError - Invalid adapter API input.
  */
@@ -99,6 +100,8 @@ export type ProviderAdapterError =
  * settings, or because routing is asked for an instance before the registry
  * has finished its first reload.
  */
+=======
+>>>>>>> 0bf265e2ba
 export class ProviderInstanceNotFoundError extends Schema.TaggedError<ProviderInstanceNotFoundError>()(
   "ProviderInstanceNotFoundError",
   {
@@ -113,10 +116,6 @@ export class ProviderInstanceNotFoundError extends Schema.TaggedError<ProviderIn
 
 export { ProviderDriverError } from "@d4research/provider-core/server/errors";
 
-/**
- * ProviderWorkspaceMissingError - The session's working directory no longer
- * exists on disk, so no provider process can start in it.
- */
 export class ProviderWorkspaceMissingError extends Schema.TaggedError<ProviderWorkspaceMissingError>()(
   "ProviderWorkspaceMissingError",
   {

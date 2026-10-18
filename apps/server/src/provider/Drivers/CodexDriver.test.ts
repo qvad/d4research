@@ -6,12 +6,16 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import { expect, it } from "@effect/vitest";
+<<<<<<< a40d32fdc0
 import {
   EnvironmentId,
   ProviderInstanceId,
   ProviderSessionId,
   ThreadId,
 } from "@d4research/contracts";
+=======
+import { EnvironmentId, ProviderInstanceId, ProviderSessionId, ThreadId } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 import * as HostProcess from "@d4research/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
@@ -143,9 +147,7 @@ it.layer(layerTest)("CodexDriver", (it) => {
         const launches: Array<
           Parameters<CodexAdapterV2.CodexAppServerClientFactoryShape["open"]>[0]
         > = [];
-        // Sign-out interrupts an account check that is still resolving the runtime.
-        // Interrupt the two startup checks that way (one is the sign-in listener's);
-        // the disconnect below must still refresh.
+
         let interruptedChecks = 0;
         const startupChecksInterrupted = yield* Deferred.make<void>();
         const acquire = () =>
@@ -215,7 +217,7 @@ it.layer(layerTest)("CodexDriver", (it) => {
           `providers/codex/${instanceId}/shadow`,
         );
         yield* Deferred.await(observedAccount);
-        // Sessions launch the T3-installed Codex with the account's token, not ambient credentials.
+
         const threadId = ThreadId.make("managed-account-thread");
         yield* instance.orchestrationAdapter
           .openSession({

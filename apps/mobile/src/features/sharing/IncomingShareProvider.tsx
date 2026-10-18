@@ -1,5 +1,10 @@
+import * as Dialog from "../../components/ui/Dialog";
 import Constants from "expo-constants";
 import * as Crypto from "expo-crypto";
+<<<<<<< a40d32fdc0
+=======
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 import {
   clearSharedPayloads,
   getResolvedSharedPayloadsAsync,
@@ -8,7 +13,7 @@ import {
   type SharePayload,
 } from "expo-sharing";
 import React, { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
-import { Alert, AppState, Platform } from "react-native";
+import { AppState, Platform } from "react-native";
 
 import {
   buildIncomingShareDraft,
@@ -238,7 +243,7 @@ export function IncomingShareProvider(props: React.PropsWithChildren) {
     if (!error) {
       return;
     }
-    Alert.alert("Could not import shared content", error.message, [
+    Dialog.alert("Could not import shared content", error.message, [
       { text: "Dismiss", style: "cancel", onPress: () => setError(null) },
       {
         text: "Retry",

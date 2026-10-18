@@ -1,14 +1,14 @@
 import type { PreviewAnnotationPayload } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 import { buildElementContextBlock, normalizeElementContextSelection } from "./elementContext";
+=======
+>>>>>>> 0bf265e2ba
 
 import { dataUrlToFile } from "./imageCompression";
 
 export type PreviewAnnotationCapture =
-  /** The crop is ready to attach. */
   | { readonly status: "captured"; readonly file: File }
-  /** The pick carried no crop, which is normal for comment-only annotations. */
   | { readonly status: "none" }
-  /** The crop could not be decoded. Send the annotation without it. */
   | { readonly status: "failed" };
 
 const PNG_DATA_URL_PREFIX = "data:image/png;base64,";

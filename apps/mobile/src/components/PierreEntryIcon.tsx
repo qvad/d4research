@@ -1,4 +1,8 @@
+<<<<<<< a40d32fdc0
 import { SymbolView } from "./AppSymbol";
+=======
+import { SymbolView } from "./ui/AppSymbol";
+>>>>>>> 0bf265e2ba
 import { Image, type ImageStyle, type StyleProp } from "react-native";
 
 import { markdownFileIconSource } from "../lib/markdownFileIcons";

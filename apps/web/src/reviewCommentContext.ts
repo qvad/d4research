@@ -1,5 +1,9 @@
 import { PullRequestContextMetadata, type PullRequestReviewPosition } from "@d4research/contracts";
 import type { FileDiffMetadata, SelectedLineRange, SelectionSide } from "@pierre/diffs";
+<<<<<<< a40d32fdc0
+=======
+import { PullRequestContextMetadata, type PullRequestReviewPosition } from "@d4research/contracts";
+>>>>>>> 0bf265e2ba
 import * as Schema from "effect/Schema";
 
 const ReviewCommentSelectionSchema = Schema.Struct({
@@ -331,7 +335,6 @@ function findDiffReviewLineIndex(
     : findOnSide(selectedSide === "left" ? "right" : "left");
 }
 
-/** Resolve the host-facing coordinates of a line selected in the diff viewer. */
 export function resolveDiffReviewPosition(
   fileDiff: FileDiffMetadata,
   lineNumber: number,

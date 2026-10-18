@@ -6,7 +6,11 @@ import {
   type EnvironmentId,
   type ResolvedKeybindingsConfig,
 } from "@d4research/contracts";
+<<<<<<< a40d32fdc0
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+=======
+import { memo, useEffect, useRef } from "react";
+>>>>>>> 0bf265e2ba
 import { isOpenFavoriteEditorShortcut, shortcutLabelForCommand } from "../../keybindings";
 import { editorLabelForPlatform } from "../../editorLabels";
 import { usePreferredEditor } from "../../editorPreferences";
@@ -238,6 +242,7 @@ export const OpenInPicker = memo(function OpenInPicker({
   // Remote mode ignores the server's PATH probe: what matters is what runs on
   // the viewing machine, which only the desktop app can probe.
   const effectiveEditors = remote.mode === "local-exec" ? availableEditors : remoteCapableEditors;
+<<<<<<< a40d32fdc0
   const options = useMemo(
     () =>
       resolveOpenInOptions(
@@ -284,12 +289,35 @@ export const OpenInPicker = memo(function OpenInPicker({
           cwd: openInCwd,
           editor,
         },
+=======
+  const [preferredEditor, setPreferredEditor] = usePreferredEditor(effectiveEditors);
+
+  const openInEditor = (editorId: EditorId | null) => {
+    if (!openInCwd) return;
+    const editor = editorId ?? preferredEditor;
+    if (!editor) return;
+    if (remote.mode === "remote-unavailable") return;
+    if (remote.mode === "remote-links") {
+      const url = buildRemoteOpenUrl({
+        editor,
+        host: remote.host.host,
+        absolutePath: openInCwd,
+>>>>>>> 0bf265e2ba
       });
-      setPreferredEditor(editor);
-      return result;
-    },
-    [
+      if (url === undefined) return;
+      // Only record hint-seen/preferred when the shell actually accepted
+      // the URL (an older desktop build can refuse the editor scheme).
+      void openRemoteEditorUrl(url).then((opened) => {
+        if (!opened) return;
+        markRemoteHintSeen();
+        setPreferredEditor(editor);
+      });
+      return;
+    }
+    if (!readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)) return;
+    const result = openInEditorMutation({
       environmentId,
+<<<<<<< a40d32fdc0
       onOpenFiles,
       markRemoteHintSeen,
       remote,
@@ -299,10 +327,20 @@ export const OpenInPicker = memo(function OpenInPicker({
       setPreferredEditor,
     ],
   );
+=======
+      input: {
+        cwd: openInCwd,
+        editor,
+      },
+    });
+    setPreferredEditor(editor);
+    return result;
+  };
+>>>>>>> 0bf265e2ba
 
-  const openFavoriteEditorShortcutLabel = useMemo(
-    () => shortcutLabelForCommand(keybindings, "editor.openFavorite"),
-    [keybindings],
+  const openFavoriteEditorShortcutLabel = shortcutLabelForCommand(
+    keybindings,
+    "editor.openFavorite",
   );
 
   useEffect(() => {
@@ -332,6 +370,9 @@ export const OpenInPicker = memo(function OpenInPicker({
     preferredEditor,
     remote.mode,
   ]);
+  // Derived after the shortcut effect so the compiler can cache the resolved editor list.
+  const options = resolveOpenInOptions(navigator.platform, effectiveEditors);
+  const primaryOption = options.find(({ value }) => value === preferredEditor) ?? null;
   const primaryLabel = isPanel ? `Open in ${primaryOption?.label ?? "editor"}` : "Open";
 
   const editorItems = (
@@ -352,7 +393,13 @@ export const OpenInPicker = memo(function OpenInPicker({
               density={presentation === "menu" ? "touch" : "default"}
               disabled={!openInCwd || !canOpenEditor}
               key={value}
-              onClick={() => openInEditor(value)}
+              onClick={() => {
+                if (presentation === "menu") {
+                  void openInEditor(value);
+                } else {
+                  setPreferredEditor(value);
+                }
+              }}
             >
               <Icon aria-hidden="true" className={getOpenInIconClass(kind)} />
               <MenuItemLabel>{label}</MenuItemLabel>

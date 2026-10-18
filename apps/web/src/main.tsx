@@ -20,11 +20,69 @@ export const startup = Promise.resolve().then(() => {
   // Electron loads the app from a file-backed shell, so hash history avoids path resolution issues.
   const history = isElectron ? createHashHistory() : createBrowserHistory();
 
+<<<<<<< a40d32fdc0
   const router = getRouter(history);
   router.subscribe("onResolved", () => {
     if (router.state.matches.every((match) => match.status === "success")) {
       clearChunkReloadGuard();
     }
+=======
+const router = getRouter(history);
+
+if (isElectron) {
+  syncDocumentElectronPlatformClasses(navigator.platform);
+  syncDocumentWindowControlsOverlayClass();
+}
+
+const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined;
+
+// A failed split-chunk fetch usually means the hashed assets went stale under
+// a deploy; one guarded reload picks up the fresh index.html.
+let chunkLoadFailed = false;
+let reloadScheduled = false;
+window.addEventListener("vite:preloadError", (event) => {
+  chunkLoadFailed = true;
+  if (reloadOnceForChunkLoadError()) {
+    reloadScheduled = true;
+    event.preventDefault();
+  }
+});
+
+const app = <AppRoot router={router} />;
+
+// Loading only the selected runtime as a split chunk keeps every Clerk byte out
+// of the startup graph for local-mode users, and keeps the bundled clerk-js out
+// of the browser build entirely.
+const managedAuthShellModule =
+  clerkPublishableKey && hasCloudPublicConfig()
+    ? isElectron
+      ? import("./components/clerk/ElectronManagedAuthShell")
+      : import("./components/clerk/BrowserManagedAuthShell")
+    : null;
+
+export const startup = Promise.all([
+  managedAuthShellModule?.then((module) => module.default) ?? null,
+  router.load(),
+])
+  .then(([ManagedAuthShell]) => {
+    // A route chunk failure still resolves router.load(): the error is parked in
+    // the lazy component and surfaces through the route error boundary.
+    if (reloadScheduled) return;
+    if (!chunkLoadFailed) clearChunkReloadGuard();
+    ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+      <React.StrictMode>
+        {ManagedAuthShell && clerkPublishableKey ? (
+          <ManagedAuthShell publishableKey={clerkPublishableKey}>{app}</ManagedAuthShell>
+        ) : (
+          app
+        )}
+      </React.StrictMode>,
+    );
+  })
+  .catch((error: unknown) => {
+    if (reloadScheduled) return;
+    throw error;
+>>>>>>> 0bf265e2ba
   });
 
   if (isElectron) {

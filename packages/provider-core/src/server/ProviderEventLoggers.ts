@@ -1,3 +1,4 @@
+<<<<<<< a40d32fdc0
 /**
  * Provider event logging as the server offers it to drivers: one stream for
  * the provider's native protocol frames and one for canonical orchestration
@@ -5,6 +6,8 @@
  *
  * @module provider-core/server/ProviderEventLoggers
  */
+=======
+>>>>>>> 0bf265e2ba
 import type { ThreadId } from "@d4research/contracts";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
@@ -23,7 +26,6 @@ export class ProviderEventLoggers extends Context.Service<
   }
 >()("@d4research/provider-core/server/ProviderEventLoggers") {}
 
-/** Logging turned off: for tests and boot layers that skip diagnostics. */
 export const NoOpProviderEventLoggers: ProviderEventLoggers["Service"] = {
   native: undefined,
   canonical: undefined,

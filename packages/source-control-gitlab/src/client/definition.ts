@@ -1,8 +1,11 @@
+<<<<<<< a40d32fdc0
 /**
  * GitLab's client definition. Browser- and React Native-safe.
  *
  * @module source-control-gitlab/client/definition
  */
+=======
+>>>>>>> 0bf265e2ba
 import { SourceControlProviderKind } from "@d4research/contracts";
 import {
   defineSourceControlClient,

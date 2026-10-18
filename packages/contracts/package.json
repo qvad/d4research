@@ -1,6 +1,10 @@
 {
   "name": "@d4research/contracts",
+<<<<<<< a40d32fdc0
   "version": "0.2.0",
+=======
+  "version": "0.1.0",
+>>>>>>> 0bf265e2ba
   "private": true,
   "files": [
     "dist"
