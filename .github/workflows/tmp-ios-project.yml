@@ -1,0 +1,63 @@
+name: Temporary iOS project generation
+
+# One-off: produce the CocoaPods-integrated native project for Xcode Cloud and prove it archives.
+on:
+  push:
+    branches: ["tmp/ios-project"]
+
+jobs:
+  project:
+    runs-on: macos-26
+    timeout-minutes: 100
+    permissions:
+      contents: read
+    env:
+      APP_VARIANT: production
+      EXPO_NO_GIT_STATUS: "1"
+      RCT_USE_PREBUILT_RNCORE: "0"
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1
+        with:
+          node-version-file: package.json
+          cache: true
+          run-install: |
+            args:
+              - --filter=@d4research/mobile...
+
+      - name: Pod install against the committed project
+        working-directory: apps/mobile/ios
+        run: |
+          pod --version
+          pod install
+
+      - name: Export generated files
+        run: |
+          git status --short apps/mobile/ios
+          tar -czf "$RUNNER_TEMP/ios-project.tgz" --exclude=Pods --exclude=build -C apps/mobile ios
+          cp "$RUNNER_TEMP/ios-project.tgz" ios-project.tgz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-project
+          path: ios-project.tgz
+
+      - name: Archive without signing
+        working-directory: apps/mobile/ios
+        run: |
+          set -o pipefail
+          xcodebuild archive -workspace d4research.xcworkspace -scheme d4research -configuration Release \
+            -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/app.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            | tee "$RUNNER_TEMP/xcodebuild.log" | grep -E '(error:|\*\* ARCHIVE)' || true
+          ls "$RUNNER_TEMP/app.xcarchive/Products/Applications/d4research.app/PlugIns"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xcodebuild-log
+          path: ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore
