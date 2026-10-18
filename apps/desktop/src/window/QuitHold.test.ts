@@ -173,11 +173,6 @@ describe("makeQuitShortcutHandler", () => {
     await harness.holdFor(QUIT_HOLD_DURATION_MS + 200);
     await harness.send(makeInput({ type: "keyUp", key: "Meta", meta: false }));
     harness.preventDefault.mockClear();
-<<<<<<< a40d32fdc0
-    // Repeats without the modifier prove Q is still down, so they hold the
-    // quit back for as they keep arriving.
-=======
->>>>>>> 0bf265e2ba
     await harness.holdFor(QUIT_HOLD_RELEASE_GRACE_MS * 2, { meta: false });
     expect(harness.preventDefault).toHaveBeenCalled();
     expect(harness.quit).not.toHaveBeenCalled();

@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0
 import { toolGuardEnvironment } from "../provider/toolGuardRuntime.ts";
-=======
->>>>>>> 0bf265e2ba
 import { AgentScope } from "@d4research/shared/AgentScope";
 import * as KeyedLock from "@d4research/shared/KeyedLock";
 import { resolveProjectSettings } from "@d4research/shared/projectSettings";
@@ -50,10 +47,7 @@ import * as McpProviderSessions from "@d4research/provider-core/server/McpProvid
 import * as ServerSettings from "../serverSettings.ts";
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";
 import * as EventSink from "./EventSink.ts";
-<<<<<<< a40d32fdc0
-=======
 import * as CommandOutputHub from "./CommandOutputHub.ts";
->>>>>>> 0bf265e2ba
 import * as IdAllocator from "@d4research/provider-core/server/IdAllocator";
 import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
 import * as ProviderAdapter from "@d4research/provider-core/server/ProviderAdapter";

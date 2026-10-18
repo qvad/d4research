@@ -28,12 +28,8 @@ vi.mock("~/state/session", () => ({
   usePreparedConnection: () => ({ _tag: "Some", value: { httpBaseUrl: "https://host.test" } }),
 }));
 vi.mock("~/state/filesystem", async () => {
-<<<<<<< a40d32fdc0
   const { resolveFilesystemReadAccess } =
     await import("@d4research/client-runtime/state/filesystem");
-=======
-  const { resolveFilesystemReadAccess } = await import("@d4research/client-runtime/state/filesystem");
->>>>>>> 0bf265e2ba
   return {
     useFilesystemReadAccess: () =>
       resolveFilesystemReadAccess({

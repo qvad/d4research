@@ -3603,11 +3603,6 @@ it.effect("publishes live events in commit order across concurrent writers", () 
         })
         .pipe(Effect.forkScoped);
       yield* Deferred.await(firstCommitted);
-<<<<<<< a40d32fdc0
-      // The second writer commits after the first. It may run as it can
-      // before the first writer resumes.
-=======
->>>>>>> 0bf265e2ba
       const secondWrite = yield* eventSink
         .write({
           events: [

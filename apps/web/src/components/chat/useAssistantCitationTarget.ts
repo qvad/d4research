@@ -1,10 +1,6 @@
 import type { LegendListRef } from "@legendapp/list/react";
 import type { RunId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-=======
 import { useEffect, useRef, useState, type RefObject } from "react";
->>>>>>> 0bf265e2ba
 import type { TimelineEntry } from "../../session-logic";
 import type { MessagesTimelineRow } from "./MessagesTimeline.logic";
 import type { AssistantCitationRequest, AssistantCitationTarget } from "./AssistantCitationSource";

@@ -948,11 +948,6 @@ layer("AzureDevOpsPullRequestCli.layer", (it) => {
         paths: ["src/page.ts"],
       });
 
-<<<<<<< a40d32fdc0
-      // The pull request, its pushes, and five pages: the walk gives up on Azure's own offset
-      // rather than spending an `az` process a page for as Azure keeps paging.
-=======
->>>>>>> 0bf265e2ba
       assert.strictEqual(mockedExecute.mock.calls.length, 7);
       assert.strictEqual(answer.revisions.size, 0);
     }),

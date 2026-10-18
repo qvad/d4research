@@ -1,19 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * CursorUsageAccounts - Cursor's account usage as a usage source, answered
- * from a cache.
- *
- * Cursor's account API is slow, so a read answers from the cached account
- * history and marks itself `refreshing` while a background refresh runs;
- * `awaitRefresh` waits for that refresh instead. The caches persist in the
- * server's state directory, so a restart only refetches the newest edge. See
- * `accountCache`.
- *
- * @module provider-cursor/server/CursorUsageAccounts
- */
-
-=======
->>>>>>> 0bf265e2ba
 import * as ProviderHost from "@d4research/provider-core/server/ProviderHost";
 import type { ProviderUsageScan } from "@d4research/provider-core/server/usage";
 import { writeFileStringAtomically } from "@d4research/shared/atomicWrite";

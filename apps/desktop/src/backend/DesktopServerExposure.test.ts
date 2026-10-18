@@ -406,11 +406,6 @@ describe("DesktopServerExposure", () => {
         yield* serverExposure.configureFromSettings({ port: 4173 });
 
         const endpoints = yield* serverExposure.getAdvertisedEndpoints;
-<<<<<<< a40d32fdc0
-        // Only the loopback endpoint; no tailscale spawn means the layerDieOnSpawn
-        // would have crashed the test if the gate was missing.
-=======
->>>>>>> 0bf265e2ba
         assert.deepEqual(
           endpoints.map((endpoint) => endpoint.httpBaseUrl),
           ["http://127.0.0.1:4173/"],

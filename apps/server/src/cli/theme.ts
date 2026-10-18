@@ -325,11 +325,6 @@ const publishThemeFile = Effect.fn(function* (input: {
       );
       try {
         NodeFS.writeFileSync(fd, raw);
-<<<<<<< a40d32fdc0
-        // Rename preserves the inode, so this identifies our published file
-        // at the destination for as it is actually ours.
-=======
->>>>>>> 0bf265e2ba
         return NodeFS.fstatSync(fd).ino;
       } finally {
         NodeFS.closeSync(fd);

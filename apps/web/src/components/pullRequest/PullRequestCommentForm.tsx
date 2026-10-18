@@ -1,11 +1,4 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-<<<<<<< a40d32fdc0
-/**
- * The comment half of the floating composer: a remark on the pull request itself, optionally
- * the one that closes or reopens it. The popover around it belongs to PullRequestComposer.
- */
-=======
->>>>>>> 0bf265e2ba
 import type { EnvironmentId, PullRequestDetailView, PullRequestRef } from "@d4research/contracts";
 import { SendIcon } from "lucide-react";
 import { useState, type RefObject } from "react";

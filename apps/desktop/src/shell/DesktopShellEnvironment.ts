@@ -1,8 +1,4 @@
-<<<<<<< a40d32fdc0
-import { listLoginShellCandidates } from "@d4research/shared/shell";
-=======
 import { listLoginShellCandidates, setWindowsPath } from "@d4research/shared/shell";
->>>>>>> 0bf265e2ba
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

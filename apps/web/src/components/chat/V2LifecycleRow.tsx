@@ -13,15 +13,10 @@ import * as DateTime from "effect/DateTime";
 import { WorkLogRow } from "./WorkLog";
 import {
   resolveHandoffEndpoints,
-<<<<<<< a40d32fdc0
-  type HandoffTimelineRun,
-} from "@d4research/client-runtime/handoff";
-import { Fragment } from "react";
-=======
   type HandoffEndpoints,
   type HandoffTimelineRun,
 } from "@d4research/client-runtime/handoff";
->>>>>>> 0bf265e2ba
+import { Fragment } from "react";
 import { formatSubagentDisplayTitle } from "@d4research/client-runtime/state/subagent-display";
 import {
   ProviderDriverKind,

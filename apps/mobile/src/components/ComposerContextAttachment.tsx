@@ -1,11 +1,6 @@
-<<<<<<< a40d32fdc0
-import type { ComposerContextRecord, EnvironmentId } from "@d4research/contracts";
-import { Alert, Pressable, View } from "react-native";
-=======
 import * as Dialog from "./ui/Dialog";
 import type { ComposerContextRecord, EnvironmentId } from "@d4research/contracts";
 import { Pressable, View } from "react-native";
->>>>>>> 0bf265e2ba
 import { Image } from "expo-image";
 import { useEffect, useId, useMemo, useState } from "react";
 import type { DraftComposerAttachment } from "../lib/composerImages";

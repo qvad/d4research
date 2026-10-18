@@ -1,11 +1,7 @@
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@d4research/client-runtime/environment";
-<<<<<<< a40d32fdc0
-import { resolveHandoffEndpoints } from "@d4research/client-runtime/handoff";
-=======
 import { resolveHandoffEndpoints, type HandoffEndpoints } from "@d4research/client-runtime/handoff";
->>>>>>> 0bf265e2ba
 import { resolveProviderInstanceDisplayName } from "@d4research/client-runtime/state/provider-instance-display";
 import type {
   EnvironmentId,

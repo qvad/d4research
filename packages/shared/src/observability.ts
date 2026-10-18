@@ -419,41 +419,6 @@ export const makeTraceSink = Effect.fn("makeTraceSink")(function* (options: Trac
     }
   });
 
-<<<<<<< a40d32fdc0
-  // Logs once when writes start failing and once when they recover, so a disk
-  // that stays broken costs one line, not one per flush.
-  const flush = Effect.gen(function* () {
-    flushUnsafe();
-    const stats = pendingFlushStats;
-    pendingFlushStats = {
-      logicalWriteBytes: 0,
-      count: 0,
-      durationMs: 0,
-    };
-    if (stats.count > 0 && options.onFlush) {
-      yield* options.onFlush(stats).pipe(Effect.ignore);
-    }
-    if (droppedCount > 0 && !failureReported) {
-      failureReported = true;
-      yield* Effect.logWarning("Trace writes are failing, dropping records until they recover", {
-        filePath: options.filePath,
-      });
-    }
-    if (failureReported && !writeFailing) {
-      yield* Effect.logInfo("Trace writes recovered", {
-        filePath: options.filePath,
-        droppedCount,
-      });
-      failureReported = false;
-      droppedCount = 0;
-    }
-  }).pipe(
-    Effect.withTracerEnabled(false),
-    // The timed fiber inherits the makeTraceSink span. That span has ended but
-    // lives as the sink, so the tracer logger must not add logs to it.
-    Effect.updateContext(Context.omit(Tracer.ParentSpan)<never>),
-  );
-=======
   const flush = flushSemaphore
     .withPermits(1)(
       Effect.gen(function* () {
@@ -495,7 +460,6 @@ export const makeTraceSink = Effect.fn("makeTraceSink")(function* (options: Trac
       // lives as long as the sink, so the tracer logger must not add logs to it.
       Effect.updateContext(Context.omit(Tracer.ParentSpan)<never>),
     );
->>>>>>> 0bf265e2ba
 
   yield* Effect.addFinalizer(() => flush.pipe(Effect.ignore));
   yield* Effect.forkScoped(

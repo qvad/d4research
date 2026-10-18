@@ -1,13 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-<<<<<<< a40d32fdc0
 import {
   AuthSettingsWriteScope,
   type EnvironmentId,
   sessionGrantsScope,
 } from "@d4research/contracts";
-=======
-import { AuthSettingsWriteScope, type EnvironmentId, sessionGrantsScope } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { ChevronDownIcon, PlusIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";

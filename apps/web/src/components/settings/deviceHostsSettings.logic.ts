@@ -1,6 +1,3 @@
-<<<<<<< a40d32fdc0
-import type { SshDeviceHostConfig } from "@d4research/contracts";
-=======
 import type { EnvironmentId, SshDeviceHostConfig } from "@d4research/contracts";
 
 export interface DeviceHostEnvironment {
@@ -54,7 +51,6 @@ export function groupDeviceHosts(
   }
   return [...groups.values()];
 }
->>>>>>> 0bf265e2ba
 
 export function updateDeviceHosts(
   hosts: ReadonlyArray<SshDeviceHostConfig>,

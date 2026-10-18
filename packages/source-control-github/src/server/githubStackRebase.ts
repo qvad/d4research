@@ -4,11 +4,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Base64 from "effect/encoding/Base64";
 
-<<<<<<< a40d32fdc0
-import * as GitHubApi from "./GitHubApi.ts";
-=======
 import * as GitHubRest from "./GitHubRest.ts";
->>>>>>> 0bf265e2ba
 import * as SourceControlHost from "@d4research/source-control-core/server/SourceControlHost";
 
 export interface CascadeLayer {

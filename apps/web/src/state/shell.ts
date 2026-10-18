@@ -7,20 +7,14 @@ import {
   createEnvironmentSnapshotAtom,
   createShellEnvironmentAtoms,
   type EnvironmentShellState,
-<<<<<<< a40d32fdc0
-=======
   type EnvironmentShellStatus,
->>>>>>> 0bf265e2ba
 } from "@d4research/client-runtime/state/shell";
 import {
   type EnvironmentCatalogState,
   enabledEnvironmentIds,
 } from "@d4research/client-runtime/state/connections";
 import type { EnvironmentId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 import { useAtomValue } from "@effect/atom-react";
->>>>>>> 0bf265e2ba
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

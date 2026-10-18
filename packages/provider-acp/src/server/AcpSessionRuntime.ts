@@ -27,15 +27,11 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 import { resolveSpawnCommand } from "@d4research/shared/shell";
-<<<<<<< a40d32fdc0
 import {
   AgentScope,
   AgentScopeThreadId,
   RAISE_OOM_SCORE_LINE,
 } from "@d4research/shared/AgentScope";
-=======
-import { AgentScope, AgentScopeThreadId, RAISE_OOM_SCORE_LINE } from "@d4research/shared/AgentScope";
->>>>>>> 0bf265e2ba
 import * as HostProcess from "@d4research/shared/HostProcess";
 
 import { signalProcessGroup } from "@d4research/provider-core/server/processGroup";
@@ -1159,12 +1155,9 @@ export class AcpSessionRuntime extends Context.Service<
     >;
     readonly authenticate?: (methodId: string) => Effect.Effect<void, EffectAcpErrors.AcpError>;
     readonly start: () => Effect.Effect<AcpSessionRuntimeStartResult, EffectAcpErrors.AcpError>;
-<<<<<<< a40d32fdc0
     /** Resolves when the owned ACP child process exits. */
     readonly exitCode: Effect.Effect<number, never>;
     /** Stream of parsed root-session events and connection failures. */
-=======
->>>>>>> 0bf265e2ba
     readonly getEvents: () => Stream.Stream<AcpSessionRuntimeEvent, never>;
     readonly drainEvents: Effect.Effect<void>;
     readonly getModeState: Effect.Effect<AcpSessionModeState | undefined>;

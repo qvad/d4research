@@ -1,8 +1,4 @@
-<<<<<<< a40d32fdc0
-import type { EnvironmentId } from "@d4research/contracts";
-=======
 import type { EnvironmentId, ScopedThreadRef } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import {
   HTML_RENDER_COLUMN_WIDTH,
   htmlRenderFileName,

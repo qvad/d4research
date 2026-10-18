@@ -1,10 +1,6 @@
 import type { FileDiffMetadata } from "@pierre/diffs";
 import type { EnvironmentId, PullRequestRef } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useEffect, useState } from "react";
-=======
 import { useState } from "react";
->>>>>>> 0bf265e2ba
 
 import { getRenderablePatch, resolveFileDiffPath } from "~/lib/diffRendering";
 import { pullRequestEnvironment } from "~/state/pullRequests";

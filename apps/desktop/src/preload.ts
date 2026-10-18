@@ -7,10 +7,6 @@ import type {
   DesktopPreviewTabState,
   DesktopSnapShotEvent,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
-import { exposeClerkBridge } from "@clerk/electron/preload";
->>>>>>> 0bf265e2ba
 import { contextBridge, ipcRenderer, webFrame, webUtils } from "electron";
 
 import * as IpcChannels from "./ipc/channels.ts";

@@ -3,15 +3,11 @@ import {
   scopedThreadKey,
   scopeProjectRef,
 } from "@d4research/client-runtime/environment";
-<<<<<<< a40d32fdc0
 import type {
   DesktopPreviewFavicon,
   ScopedProjectRef,
   ScopedThreadRef,
 } from "@d4research/contracts";
-=======
-import type { DesktopPreviewFavicon, ScopedProjectRef, ScopedThreadRef } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import * as Option from "effect/Option";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";

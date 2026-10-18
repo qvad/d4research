@@ -17,16 +17,12 @@ import {
   readHtmlRenderKeyDown,
   readHtmlRenderLinkRequest,
 } from "@d4research/shared/htmlRender";
-<<<<<<< a40d32fdc0
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-=======
 import {
   isMacPlatform,
   matchesKeybindingShortcut,
   normalizeEventKey,
 } from "@d4research/shared/keybindings";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 
 import { useOpenLink } from "~/browser/useOpenLink";
 import { ExpandedImageDialog } from "~/components/chat/ExpandedImageDialog";

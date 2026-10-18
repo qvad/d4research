@@ -1,15 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * DirectEndpoints - the LAN and tailnet addresses this server listens on now.
- *
- * Clients connected one way (often T3 Connect) save these as extra routes so
- * they can move to a faster path when one is reachable, and replace a saved
- * LAN address when DHCP or a new Wi-Fi network changes it. Only addresses the
- * server is actually bound to are listed: a loopback-only server lists none,
- * because its loopback address means a different machine to every client.
- */
-=======
->>>>>>> 0bf265e2ba
 import type { ServerDirectEndpoint } from "@d4research/contracts";
 import {
   buildTailscaleHttpsBaseUrl,

@@ -1,9 +1,4 @@
-<<<<<<< a40d32fdc0
-import { ThreadId, type ThreadPullRequestLink } from "@d4research/contracts";
-import { renderToStaticMarkup } from "react-dom/server";
-=======
 import type { ThreadPullRequestLink } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { describe, expect, it } from "vite-plus/test";
 
 import { linkedPullRequestSnapshotStatus } from "./ThreadStatusIndicators";

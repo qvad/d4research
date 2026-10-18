@@ -1,12 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Shapes merged daily totals into the per-day provider stacks both chart
- * implementations (Swift Charts on iOS, plain views elsewhere) render.
- *
- * @module usageChartData
- */
-=======
->>>>>>> 0bf265e2ba
 import type { UsageProviderKind } from "@d4research/contracts";
 import type { DailyTotals } from "@d4research/shared/usageMerge";
 

@@ -26,10 +26,6 @@ const writeExecutable = (path: string, content: string) => {
   NodeFS.writeFileSync(path, content, { mode: 0o755 });
 };
 
-<<<<<<< a40d32fdc0
-/** Writes the launcher for `target` at `<root>/bin/d4research`, with `<root>/home` as its T3 home. */
-=======
->>>>>>> 0bf265e2ba
 const writeShim = (root: string, target: CliShimTarget) => {
   const shim = NodePath.join(root, "bin", "d4research");
   writeExecutable(shim, renderCliShim({ target, shimPath: shim, t3Home: `${root}/home` }));
@@ -107,15 +103,11 @@ describe("renderCliShim", () => {
     // sudo clears the environment, so the launcher supplies its own.
     expect(run(shim, []).stdout).toContain(`home=${root}/home`);
     expect(run(shim, [], { T3CODE_HOME: "/elsewhere" }).stdout).toContain("home=/elsewhere");
-<<<<<<< a40d32fdc0
     // Run by a relative path, it still names itself absolutely.
     const relative = NodeChildProcess.spawnSync("./bin/d4research", [], {
       cwd: root,
       encoding: "utf8",
     });
-=======
-    const relative = NodeChildProcess.spawnSync("./bin/t3", [], { cwd: root, encoding: "utf8" });
->>>>>>> 0bf265e2ba
     expect(relative.stdout).toContain(`cli=${shim}`);
   });
 

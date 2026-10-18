@@ -1,15 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Which source control host settings fields hold secrets, read from each built-in host's client
- * definition. `serverSettings` keeps those values in the secret store and redacts them for
- * clients, the same way for every host.
- *
- * A secret field holds a string, or a string per server host such as GitHub's `tokens`.
- *
- * @module sourceControl/sourceControlHostSecrets
- */
-=======
->>>>>>> 0bf265e2ba
 import { secretSettingsFields } from "@d4research/contracts";
 import * as AzureDevOps from "@d4research/source-control-azure-devops/client/definition";
 import * as Bitbucket from "@d4research/source-control-bitbucket/client/definition";

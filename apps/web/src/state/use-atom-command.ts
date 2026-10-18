@@ -5,11 +5,7 @@ import {
   type AtomCommandResult,
   runAtomCommand,
 } from "@d4research/client-runtime/state/runtime";
-<<<<<<< a40d32fdc0
-import { useCallback, useContext } from "react";
-=======
 import { useContext } from "react";
->>>>>>> 0bf265e2ba
 
 export function useAtomCommand<A, E, W>(
   command: AtomCommand<W, A, E>,

@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-<<<<<<< a40d32fdc0:apps/web/src/components/pullRequest/LinkPullRequestDialog.logic.test.ts
-import { sourceControlClients } from "@d4research/client-runtime/source-control-clients";
-=======
 import { sourceControlClients } from "./sourceControlClients.ts";
->>>>>>> 0bf265e2ba:packages/client-runtime/src/pullRequestLinkInput.test.ts
 
 import { parsePullRequestReference, resolveLinkPullRequestInput } from "./pullRequestLinkInput.ts";
 

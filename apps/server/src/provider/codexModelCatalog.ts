@@ -1,13 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Codex's view of its manifest catalog. Codex discovers models from its app
- * server, so the catalog only reclassifies them, moves the default, and names
- * models a newer Codex build would unlock.
- *
- * @module provider/codexModelCatalog
- */
-=======
->>>>>>> 0bf265e2ba
 import type { ServerProviderUpdateRequiredModel } from "@d4research/contracts";
 import * as ModelCatalog from "@d4research/provider-core/server/ModelCatalog";
 import type { ServerProviderDraft } from "@d4research/provider-core/server/snapshotProbe";

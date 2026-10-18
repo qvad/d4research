@@ -1,24 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Pins the requests `./GitCafePullRequestProvider.ts` sends for each operation this layer
- * supports. Pass 2 creates:
- *
- * - `./GitCafeApi.ts`: service `GitCafeApi` (key `"@d4research/source-control-gitcafe/server/GitCafeApi"`)
- *   with `request({ host, operation, method?, path, body? }) => Effect<string, GitCafeApiError>`
- *   (the response body), sending `https://<host>/api<path>` with the `GitCafeCredentials` bearer
- *   token through `HttpClient`; `make` / `layer`. Refuses any host outside `GITCAFE_HOSTS`.
- *   `GitCafeApiError` carries the HTTP `status` so 401/429 map to unauthenticated/rate-limited.
- * - `./GitCafePullRequestProvider.ts`: `make: Effect<PullRequestProviderApi, never, GitCafeApi>`
- *   with kind `"gitcafe"`, implementing list, summary/detail, activity, diff, stack, comment,
- *   reply, resolve, review submit, synchronous merge, and stack land/restack fenced by
- *   `expectedStackHeads`.
- *
- * Every write carries a fresh `requestId`, which GitCafe requires.
- *
- * Out of scope here (layer 3): review-revision fencing, async outcome polling.
- */
-=======
->>>>>>> 0bf265e2ba
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";

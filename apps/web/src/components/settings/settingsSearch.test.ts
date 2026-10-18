@@ -246,29 +246,6 @@ describe("searchSettings", () => {
     const remoteOnly = filterAvailableSettingsSearchItems(availability).map((item) => item.id);
     expect(remoteOnly).toContain("local-environment");
     expect(remoteOnly).not.toContain("wsl-backend");
-<<<<<<< a40d32fdc0
-=======
-    const browser = filterAvailableSettingsSearchItems(availability).map((item) => item.id);
-    expect(browser).toContain("publish-agent-activity");
-  });
-
-  it("offers webhook holding only while the managed tunnel is on, like its row", () => {
-    const availability = {
-      hasCloudPublicConfig: true,
-      hasEnvironment: true,
-      hasProviderSettingsEnvironment: true,
-      hasMacProviderSettingsEnvironment: false,
-      canManageLocalBackend: true,
-      isWslSettingsRowVisible: false,
-      hasThreadAutoSettlement: false,
-    };
-    const itemIds = (managedTunnelActive: boolean) =>
-      filterAvailableSettingsSearchItems({ ...availability, managedTunnelActive }).map(
-        (item) => item.id,
-      );
-    expect(itemIds(false)).not.toContain("hold-webhooks-while-offline");
-    expect(itemIds(true)).toContain("hold-webhooks-while-offline");
->>>>>>> 0bf265e2ba
   });
 
   it("shows automatic settlement settings when the server supports them", () => {

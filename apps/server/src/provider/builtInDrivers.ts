@@ -1,4 +1,3 @@
-<<<<<<< a40d32fdc0
 import { JunieDriver, type JunieDriverEnv } from "./Drivers/JunieDriver.ts";
 /**
  * BUILT_IN_DRIVERS — the static set of `ProviderDriver`s this build ships
@@ -22,8 +21,6 @@ import { JunieDriver, type JunieDriverEnv } from "./Drivers/JunieDriver.ts";
  *
  * @module provider/builtInDrivers
  */
-=======
->>>>>>> 0bf265e2ba
 import {
   AcpRegistryDriver,
   type AcpRegistryDriverEnv,

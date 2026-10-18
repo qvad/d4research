@@ -5,11 +5,7 @@ import type {
   DeviceSummary,
   EnvironmentId,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useEffect, useMemo, useRef, useState } from "react";
-=======
 import { useEffect, useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 import { deviceEnvironment } from "~/state/device";
 import { formatEnvironmentQueryError } from "~/state/query";
 import { useAtomCommand } from "~/state/use-atom-command";

@@ -1,10 +1,6 @@
 import { FilePreviewGallery, useFilePreviewGallery } from "./FilePreviewGallery";
 import { composerImageGallery } from "../lib/composerImageGallery";
-<<<<<<< a40d32fdc0
-import { SymbolView } from "../components/AppSymbol";
-=======
 import { SymbolView } from "./ui/AppSymbol";
->>>>>>> 0bf265e2ba
 import { imageMimeType } from "@d4research/shared/image";
 import { videoMimeType } from "@d4research/shared/video";
 import { useEffect, useMemo, useState } from "react";
@@ -21,14 +17,9 @@ import {
 import { resolveOwnedComposerAttachmentFileUri } from "../lib/composerAttachmentFiles";
 import { VideoAttachmentTile } from "./VideoAttachmentTile";
 import { type MediaActionsSource } from "../lib/mediaActionsSource";
-<<<<<<< a40d32fdc0
-import { PresentationSource } from "./NativePresentation";
+import { PresentationSource } from "./ui/NativePresentation";
 import { FilePreviewModal, type FilePreviewSource } from "./FilePreviewModal";
 import { VideoPreviewModal, type VideoPreviewSource } from "./VideoPreviewModal";
-=======
-import { PresentationSource } from "./ui/NativePresentation";
-import type { FilePreviewSource } from "./FilePreviewModal";
->>>>>>> 0bf265e2ba
 import { isPdfFile } from "../lib/filePreview";
 import type { EnvironmentId } from "@d4research/contracts";
 import {
@@ -38,14 +29,10 @@ import {
 
 export interface ComposerAttachmentStripProps {
   readonly environmentId?: EnvironmentId;
-<<<<<<< a40d32fdc0
   readonly onPressImage?: (previewUri: string) => void;
   /** Attachment images to display. */
   readonly attachments: ReadonlyArray<DraftComposerAttachment>;
   /** Called when the user taps the remove button on an image. */
-=======
-  readonly attachments: ReadonlyArray<DraftComposerAttachment>;
->>>>>>> 0bf265e2ba
   readonly onRemove: (imageId: string) => void;
   readonly onPressPreview?: (source: FilePreviewSource) => void;
   readonly onPressVideo?: (
@@ -325,13 +312,6 @@ function ComposerVideoAttachment(props: {
   );
 }
 
-<<<<<<< a40d32fdc0
-/**
- * A horizontally-scrollable strip of image attachment thumbnails with remove
- * buttons.  Used by both the thread composer and the new-task draft screen.
- */
-=======
->>>>>>> 0bf265e2ba
 export function ComposerAttachmentStrip(props: ComposerAttachmentStripProps) {
   const [preview, setPreview] = useState<FilePreviewSource | null>(null);
   const [videoPreview, setVideoPreview] = useState<VideoPreviewSource | null>(null);

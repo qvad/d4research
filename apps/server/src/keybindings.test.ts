@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0
 // @effect-diagnostics preferSchemaOverJson:off -- Fixtures assert raw JSON wire values and provider output.
-=======
->>>>>>> 0bf265e2ba
 import { KeybindingCommand, KeybindingRule, KeybindingsConfig } from "@d4research/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";

@@ -10,16 +10,7 @@ import {
 } from "./baseSchemas.ts";
 
 /**
-<<<<<<< a40d32fdc0
- * Inline context records: the typed payload behind every composer chip.
- * A message's `text` carries position through canonical reference links
- * (`[label](t3-context://v1/<kind>/<contextId>)`, see
- * `@d4research/shared/composerContextReferences`); these records carry the payload,
- * keyed by `contextId`. Bytes never live here: image and file records bind to a
- * `ChatAttachment` by id.
-=======
  * Bytes never live here: image and file records bind to a `ChatAttachment` by id.
->>>>>>> 0bf265e2ba
  */
 
 export const COMPOSER_CONTEXT_KINDS = [

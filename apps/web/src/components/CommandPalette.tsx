@@ -1,3 +1,7 @@
+import { getCloneDestinationBrowsePath } from "@d4research/client-runtime/operations/projects";
+import { getCloneDirectoryName } from "@d4research/client-runtime/operations/projects";
+import { isWindowsPlatform } from "../lib/utils";
+import { filterPinnedBrowseEntries } from "./CommandPalette.logic";
 import { resolveEnvironmentMachineKind } from "@d4research/contracts";
 import { useAtomValue } from "@effect/atom-react";
 ("use client");
@@ -50,16 +54,8 @@ import {
   type SourceControlDiscoveryResult,
   SourceControlProviderKind,
   type SourceControlRepositoryInfo,
-<<<<<<< a40d32fdc0
-} from "@d4research/contracts";
-import { useLocation, useNavigate, useParams } from "@tanstack/react-router";
-
-=======
-  PRIMARY_LOCAL_ENVIRONMENT_ID,
-  resolveEnvironmentMachineKind,
 } from "@d4research/contracts";
 import { useLocation, useNavigate } from "@tanstack/react-router";
->>>>>>> 0bf265e2ba
 import {
   ArrowLeftIcon,
   ChartNoAxesColumnIcon,
@@ -135,16 +131,12 @@ import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 import { useScratchProject } from "../hooks/useScratchProject";
 import { useNewProject } from "../hooks/useNewProject";
 import { isScratchProject } from "@d4research/client-runtime/state/projects";
-<<<<<<< a40d32fdc0
-import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
-=======
 import {
   useEnvironmentProviders,
   useEnvironments,
   usePrimaryEnvironmentId,
 } from "../state/environments";
 import { useProjects, useServerConfigs, useThreadShells, waitForProject } from "../state/entities";
->>>>>>> 0bf265e2ba
 import { useThreadSearch } from "../state/queries";
 import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
 import { isPreviewFocused } from "../lib/previewFocus";
@@ -174,17 +166,10 @@ import {
   buildSidebarProjectPickerEntries,
   buildSidebarProjectSnapshots,
 } from "../sidebarProjectGrouping";
-import { useProjects, useServerConfigs, useThreadShells, waitForProject } from "../state/entities";
 
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
-<<<<<<< a40d32fdc0
-import { buildThreadRouteParams, resolveThreadRouteTarget } from "../threadRoutes";
-import { type Project } from "../types";
-import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../uiStateStore";
-=======
 import { buildThreadRouteParams } from "../threadRoutes";
 import { useAvailableSettingsSearchItems } from "./settings/useAvailableSettingsSearchItems";
->>>>>>> 0bf265e2ba
 import {
   applyWslEnvironmentConfiguration,
   parseWslUncPath,
@@ -232,7 +217,7 @@ import { openLinkPullRequestDialog } from "./pullRequest/LinkPullRequestDialog";
 import { ProjectContentSearchDialog } from "./search/ProjectContentSearchDialog";
 import { searchSettings, SETTINGS_SECTION_LABELS } from "./settings/settingsSearch";
 import { toggleThemeEditorForTheme } from "./settings/themeEditorStore";
-import { useAvailableSettingsSearchItems } from "./settings/useAvailableSettingsSearchItems";
+
 import { orderItemsByPreferredIds, sortLogicalProjectsForSidebar } from "./Sidebar.logic";
 import {
   COMMAND_PALETTE_META_ICON_CLASS,
@@ -257,18 +242,10 @@ import { Kbd, KbdGroup } from "./ui/kbd";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "./ui/select";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "./ui/tooltip";
-<<<<<<< a40d32fdc0
-=======
-import { ComposerHandleContext, useComposerHandleContext } from "../composerHandleContext";
-import type { ChatComposerHandle } from "./chat/ChatComposer";
-import { getProjectOrderKey } from "../logicalProject";
+
 import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../uiStateStore";
-import {
-  buildSidebarProjectPickerEntries,
-  buildSidebarProjectSnapshots,
-} from "../sidebarProjectGrouping";
+
 import type { Project } from "../types";
->>>>>>> 0bf265e2ba
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { readPullRequestListPreferences } from "~/components/pullRequest/pullRequestListPreferences";
 import { useThreadRouteTarget } from "../hooks/useThreadRouteTarget";
@@ -843,40 +820,10 @@ function OpenCommandPaletteDialog(props: {
       const entries = serverConfig
         ? applyProviderInstanceSettings(derived, serverConfig.settings, null)
         : derived;
-<<<<<<< a40d32fdc0
-      for (const entry of entries) {
-        map.set(`${environment.environmentId}:${entry.instanceId}`, entry);
-      }
-    }
-    return map;
-  }, [environments, primaryEnvironmentId, providers]);
-  const projectEnvironmentLocationById = useMemo(
-    () =>
-      new Map(
-        environments.map((environment) => {
-          const isPrimary = environment.entry.target._tag === "PrimaryConnectionTarget";
-          const isLocal = isPrimary || isDesktopLocalConnectionTarget(environment.entry.target);
-          return [
-            environment.environmentId,
-            {
-              kind: isLocal ? "local" : "remote",
-              label: isPrimary
-                ? "Local"
-                : isLocal
-                  ? `${environment.label} (Local)`
-                  : environment.label,
-              machine: resolveEnvironmentMachineKind(environment.serverConfig),
-            },
-          ] as const;
-        }),
-      ),
-    [environments],
-=======
       return entries.map(
         (entry) => [`${environment.environmentId}:${entry.instanceId}`, entry] as const,
       );
     }),
->>>>>>> 0bf265e2ba
   );
   const [viewStack, setViewStack] = useState<CommandPaletteView[]>([]);
   const currentView = viewStack.at(-1) ?? null;
@@ -931,94 +878,7 @@ function OpenCommandPaletteDialog(props: {
     ]),
   );
 
-<<<<<<< a40d32fdc0
-  const environmentLabelById = useMemo(
-    () =>
-      new Map(
-        environments.map((environment) => [environment.environmentId, environment.label] as const),
-      ),
-    [environments],
-  );
-  const orderedProjects = useMemo(
-    () =>
-      orderItemsByPreferredIds({
-        items: projects,
-        preferredIds: projectOrder,
-        getId: getProjectOrderKey,
-        getPreferenceIds: (project) => [
-          getProjectOrderKey(project),
-          legacyProjectCwdPreferenceKey(project.workspaceRoot),
-        ],
-      }),
-    [projectOrder, projects],
-  );
-  const unsortedProjectGroups = useMemo(
-    () =>
-      buildSidebarProjectSnapshots({
-        projects: clientSettings.sidebarProjectSortOrder === "manual" ? orderedProjects : projects,
-        settings: projectGroupingSettings,
-        primaryEnvironmentId,
-        resolveEnvironmentLabel: (environmentId) => environmentLabelById.get(environmentId) ?? null,
-      }),
-    [
-      clientSettings.sidebarProjectSortOrder,
-      environmentLabelById,
-      orderedProjects,
-      primaryEnvironmentId,
-      projectGroupingSettings,
-      projects,
-    ],
-  );
-  const projectGroups = useMemo(
-    () =>
-      sortLogicalProjectsForSidebar(
-        unsortedProjectGroups,
-        threads,
-        clientSettings.sidebarProjectSortOrder,
-      ),
-    [clientSettings.sidebarProjectSortOrder, threads, unsortedProjectGroups],
-  );
-  const contextualProjectRef = useMemo(
-    () =>
-      resolveThreadActionProjectRef({
-        activeDraftThread,
-        activeThread: activeThread ?? undefined,
-        defaultProjectRef,
-        handleNewThread,
-      }),
-    [activeDraftThread, activeThread, defaultProjectRef, handleNewThread],
-  );
-  const projectPickerEntries = useMemo(
-    () =>
-      buildSidebarProjectPickerEntries({
-        groups: projectGroups,
-        preferredProjectRef: contextualProjectRef,
-      }),
-    [contextualProjectRef, projectGroups],
-  );
-  const pickerProjects = useMemo(
-    () =>
-      projectPickerEntries.map(({ group, targetProject }) => ({
-        ...targetProject,
-        displayName: group.displayName,
-      })),
-    [projectPickerEntries],
-  );
-  const projectGroupByTargetKey = useMemo(
-    () =>
-      new Map(
-        projectPickerEntries.map(({ group, targetProject }) => [
-          `${targetProject.environmentId}:${targetProject.id}`,
-          group,
-        ]),
-      ),
-    [projectPickerEntries],
-  );
-
-  const addProjectEnvironmentOptions = useMemo(() => {
-=======
   const addProjectEnvironmentOptions = (() => {
->>>>>>> 0bf265e2ba
     const options = environments
       .filter((environment) => canCreateProjectInEnvironment(environment.connection.phase))
       .map((environment): AddProjectEnvironmentOption => {
@@ -1095,22 +955,6 @@ function OpenCommandPaletteDialog(props: {
   );
   const isRemoteProjectCloneFlow = addProjectCloneFlow !== null;
   const isRemoteProjectRepositoryStep = addProjectCloneFlow?.step === "repository";
-<<<<<<< a40d32fdc0
-  const browsePath = useMemo(
-    () =>
-      getFilesystemBrowsePath(
-        query,
-        browseEnvironmentPlatform,
-        browseEnvironmentId !== null && !isRemoteProjectRepositoryStep && newProjectFlow === null,
-      ),
-    [
-      browseEnvironmentId,
-      browseEnvironmentPlatform,
-      isRemoteProjectRepositoryStep,
-      newProjectFlow,
-      query,
-    ],
-=======
   const pinnedCloneDirectoryName =
     addProjectCloneFlow?.step === "confirm"
       ? getCloneDirectoryName(
@@ -1121,7 +965,6 @@ function OpenCommandPaletteDialog(props: {
     query,
     browseEnvironmentPlatform,
     browseEnvironmentId !== null && !isRemoteProjectRepositoryStep && newProjectFlow === null,
->>>>>>> 0bf265e2ba
   );
   const isBrowsing = browsePath.isBrowsing;
   const browseDirectoryPath = browsePath.directoryPath;
@@ -1183,12 +1026,6 @@ function OpenCommandPaletteDialog(props: {
       ? (browseAccess.error ?? "This connection cannot browse host folders.")
       : null;
   const browseEntries = browseResult?.entries ?? EMPTY_BROWSE_ENTRIES;
-<<<<<<< a40d32fdc0
-  const { visibleEntries: visibleBrowseEntries, exactEntry: exactBrowseEntry } = useMemo(
-    () => filterFilesystemBrowseEntries(browseEntries, browsePath.filterQuery),
-    [browseEntries, browsePath.filterQuery],
-  );
-=======
   const { visibleEntries: visibleBrowseEntries, exactEntry: exactBrowseEntry } =
     pinnedCloneDirectoryName
       ? filterPinnedBrowseEntries({
@@ -1198,7 +1035,6 @@ function OpenCommandPaletteDialog(props: {
           caseSensitive: !isWindowsPlatform(browseEnvironmentPlatform),
         })
       : filterFilesystemBrowseEntries(browseEntries, browsePath.filterQuery);
->>>>>>> 0bf265e2ba
 
   const prefetchBrowsePath = async (
     partialPath: string,
@@ -1377,89 +1213,6 @@ function OpenCommandPaletteDialog(props: {
     ];
   })();
 
-<<<<<<< a40d32fdc0
-  const allThreadItems = useMemo(
-    () =>
-      buildThreadActionItems({
-        threads,
-        ...(activeThreadId ? { activeThreadId } : {}),
-        projectTitleById,
-        sortOrder: clientSettings.sidebarThreadSortOrder,
-        icon: <MessageSquareIcon className={ITEM_ICON_CLASS} />,
-        renderLeadingContent: (thread) => <ThreadRowLeadingStatus thread={thread} />,
-        renderTrailingContent: (thread) => (
-          <>
-            <ThreadSearchPullRequestNumber
-              thread={thread}
-              query={threadSearchQuery}
-              settled={thread.settledOverride === "settled"}
-            />
-            <ThreadRowTrailingStatus thread={thread} />
-          </>
-        ),
-        renderDescription: (thread, { projectTitle }) => {
-          const modelInstanceId =
-            thread.runtime?.providerInstanceId ?? thread.modelSelection.instanceId;
-          const providerEntry =
-            providerEntryByEnvironmentAndInstanceId.get(
-              `${thread.environmentId}:${modelInstanceId}`,
-            ) ?? null;
-          return (
-            <ThreadCommandSubtitle
-              project={projectByKey.get(`${thread.environmentId}:${thread.projectId}`) ?? null}
-              projectTitle={projectTitle ?? null}
-              environmentLabel={
-                projectEnvironmentLocationById.get(thread.environmentId)?.label ?? "Remote"
-              }
-              branch={thread.branch}
-              worktreePath={thread.worktreePath}
-              isCurrent={thread.id === activeThreadId}
-              driverKind={providerEntry?.driverKind ?? null}
-              providerDisplayName={
-                thread.runtime?.providerName ?? providerEntry?.displayName ?? modelInstanceId
-              }
-              acpRegistryAgentId={providerEntry?.acpRegistryAgentId}
-              acpRegistryIconUrl={providerEntry?.acpRegistryIconUrl}
-            />
-          );
-        },
-        getContentMatch: (thread) => {
-          const match = threadContentMatchByKey.get(
-            threadSearchMatchKey({
-              environmentId: thread.environmentId,
-              threadId: thread.id,
-            }),
-          );
-          return match && (match.source === "user" || match.source === "assistant")
-            ? {
-                source: match.source,
-                snippet: match.snippet,
-                query: threadSearch.query,
-              }
-            : undefined;
-        },
-        runThread: async (thread) => {
-          await navigate({
-            to: "/$environmentId/$threadId",
-            params: buildThreadRouteParams(scopeThreadRef(thread.environmentId, thread.id)),
-          });
-        },
-      }),
-    [
-      activeThreadId,
-      clientSettings.sidebarThreadSortOrder,
-      navigate,
-      projectCwdById,
-      projectByKey,
-      projectEnvironmentLocationById,
-      projectTitleById,
-      threadContentMatchByKey,
-      threadSearch.query,
-      threadSearchQuery,
-      threads,
-    ],
-  );
-=======
   const allThreadItems = buildThreadActionItems({
     threads,
     ...(activeThreadId ? { activeThreadId } : {}),
@@ -1524,7 +1277,6 @@ function OpenCommandPaletteDialog(props: {
       });
     },
   });
->>>>>>> 0bf265e2ba
   const recentThreadItems = allThreadItems.slice(0, RECENT_THREAD_LIMIT);
 
   // Stable so the item builders that capture it during render never see the
@@ -2452,34 +2204,8 @@ function OpenCommandPaletteDialog(props: {
         const navigationResult = await settlePromise(() =>
           handleNewThread(scopeProjectRef(existing.environmentId, existing.id)),
         );
-<<<<<<< a40d32fdc0
-        return;
-      }
-      const projectId = newProjectId();
-      const targetEnvironmentProviders =
-        environments.find((environment) => environment.environmentId === input.environmentId)
-          ?.serverConfig?.providers ??
-        (input.environmentId === primaryEnvironmentId ? providers : []);
-      const createResult = await createProject({
-        environmentId: input.environmentId,
-        input: {
-          projectId,
-          title: inferProjectTitleFromPath(cwd),
-          workspaceRoot: cwd,
-          createWorkspaceRootIfMissing: true,
-          defaultModelSelection: resolveDefaultProviderModelSelection(
-            targetEnvironmentProviders,
-            null,
-          ),
-        },
-      });
-      if (createResult._tag === "Failure") {
-        if (!isAtomCommandInterrupted(createResult)) {
-          const error = squashAtomCommandFailure(createResult);
-=======
         if (navigationResult._tag === "Failure") {
           const error = squashAtomCommandFailure(navigationResult);
->>>>>>> 0bf265e2ba
           toastManager.add(
             stackedThreadToast({
               type: "error",
@@ -2744,13 +2470,6 @@ function OpenCommandPaletteDialog(props: {
       return;
     }
 
-<<<<<<< a40d32fdc0
-    // The server creates the project and clones in the background; progress
-    // shows in a toast and in the draft's composer banner, so the palette
-    // closes as the clone is under way. Only problems found before
-    // git runs (bad destination, unknown repository) come back here.
-=======
->>>>>>> 0bf265e2ba
     const projectId = newProjectId();
     setIsRemoteProjectCloning(true);
     const startResult = await startProjectClone({
@@ -2792,22 +2511,6 @@ function OpenCommandPaletteDialog(props: {
     }
   }
 
-<<<<<<< a40d32fdc0
-  const browseTo = useCallback(
-    async (name: string): Promise<void> => {
-      const nextQuery = appendBrowsePathSegment(query, name);
-      await browseNavigation.run(
-        () => prefetchBrowsePath(getBrowseDirectoryPath(nextQuery)),
-        () => {
-          setHighlightedItemValue(null);
-          setQuery(nextQuery);
-          setBrowseGeneration((generation) => generation + 1);
-        },
-      );
-    },
-    [browseNavigation, prefetchBrowsePath, query],
-  );
-=======
   const browseTo = async (name: string): Promise<void> => {
     const nextQuery = pinnedCloneDirectoryName
       ? getCloneDestinationBrowsePath({
@@ -2826,7 +2529,6 @@ function OpenCommandPaletteDialog(props: {
       },
     );
   };
->>>>>>> 0bf265e2ba
 
   const browseUp = async (): Promise<void> => {
     const parentPath = browsePath.parentPath;
@@ -2842,11 +2544,7 @@ function OpenCommandPaletteDialog(props: {
         setBrowseGeneration((generation) => generation + 1);
       },
     );
-<<<<<<< a40d32fdc0
-  }, [browseNavigation, browsePath.parentPath, prefetchBrowsePath]);
-=======
   };
->>>>>>> 0bf265e2ba
 
   const resolvedAddProjectPath = hasTrailingPathSeparator(query)
     ? (browseResult?.parentPath ?? query.trim())
@@ -3524,14 +3222,9 @@ function OpenCommandPaletteDialog(props: {
       footerTrailing={footerTrailing}
       inputAccessory={inputAccessory}
       inputProps={{
-<<<<<<< a40d32fdc0
-        className:
-          addProjectCloneFlow?.step === "repository" || newProjectFlow !== null
-=======
         className: hasHighlightedNewProjectItem
           ? "*:data-[slot=autocomplete-input]:pe-38!"
           : addProjectCloneFlow?.step === "repository" || newProjectFlow !== null
->>>>>>> 0bf265e2ba
             ? "*:data-[slot=autocomplete-input]:pe-32!"
             : isBrowsing
               ? willCreateProjectPath

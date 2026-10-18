@@ -6,16 +6,12 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import { expect, it } from "@effect/vitest";
-<<<<<<< a40d32fdc0
 import {
   EnvironmentId,
   ProviderInstanceId,
   ProviderSessionId,
   ThreadId,
 } from "@d4research/contracts";
-=======
-import { EnvironmentId, ProviderInstanceId, ProviderSessionId, ThreadId } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import * as HostProcess from "@d4research/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";

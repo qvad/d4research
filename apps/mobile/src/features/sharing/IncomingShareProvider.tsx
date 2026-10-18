@@ -1,10 +1,6 @@
 import * as Dialog from "../../components/ui/Dialog";
 import Constants from "expo-constants";
 import * as Crypto from "expo-crypto";
-<<<<<<< a40d32fdc0
-=======
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import {
   clearSharedPayloads,
   getResolvedSharedPayloadsAsync,

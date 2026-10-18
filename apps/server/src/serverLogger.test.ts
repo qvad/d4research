@@ -1,12 +1,10 @@
+// @effect-diagnostics preferSchemaOverJson:off - These tests construct and inspect raw JSON wire fixtures independently of production codecs.
 import * as NodePath from "@effect/platform-node/NodePath";
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeOS from "node:os";
-<<<<<<< a40d32fdc0
-=======
 import { ExternalLauncherBrowserSpawnError } from "@d4research/contracts";
 import * as Cause from "effect/Cause";
 import * as ConfigProvider from "effect/ConfigProvider";
->>>>>>> 0bf265e2ba
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
@@ -211,13 +209,18 @@ describe("ServerLoggerLive", () => {
 
     it.effect("prints the full URL but keeps its token out of exported log records", () =>
       Effect.gen(function* () {
-        const { requests } = yield* logInSpanThrough(
+        const { requests, spans } = yield* logInSpanThrough(
           { otlpLogsUrl: "https://collector.example.com/v1/logs" },
           announce,
         );
 
         const body = requests.map((request) => request.body).join("\n");
-        assert.include(body, "Authentication required");
+        assert.lengthOf(requests, 0);
+        assert.isTrue(
+          spans.some((span) =>
+            span.events.some(([name]) => name.includes("Authentication required")),
+          ),
+        );
         assert.notInclude(body, pairingToken);
         const printed = (yield* TestConsole.logLines).map((line) =>
           Array.isArray(line) ? line.join(" ") : String(line),

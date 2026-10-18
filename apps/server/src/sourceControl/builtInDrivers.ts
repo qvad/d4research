@@ -1,15 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * The source control drivers this build ships with. Both registries, repository operations and
- * pull requests, iterate this list; a host with no driver here shows up as unsupported.
- *
- * Adding a host means writing its `@d4research/source-control-<host>` package, adding its driver
- * here, and providing its services' layers in `layer` below.
- *
- * @module sourceControl/builtInDrivers
- */
-=======
->>>>>>> 0bf265e2ba
 import * as AzureDevOpsCli from "@d4research/source-control-azure-devops/server/AzureDevOpsCli";
 import * as AzureDevOpsPullRequestCli from "@d4research/source-control-azure-devops/server/AzureDevOpsPullRequestCli";
 import * as AzureDevOpsDriver from "@d4research/source-control-azure-devops/server/driver";
@@ -21,11 +9,7 @@ import * as ForgejoDriver from "@d4research/source-control-forgejo/server/driver
 import * as GitCafeApi from "@d4research/source-control-gitcafe/server/GitCafeApi";
 import * as GitCafeCredentials from "@d4research/source-control-gitcafe/server/GitCafeCredentials";
 import * as GitCafeDriver from "@d4research/source-control-gitcafe/server/driver";
-<<<<<<< a40d32fdc0
-import * as GitHubApi from "@d4research/source-control-github/server/GitHubApi";
-=======
 import * as GitHubRest from "@d4research/source-control-github/server/GitHubRest";
->>>>>>> 0bf265e2ba
 import * as GitHubPullRequestApi from "@d4research/source-control-github/server/GitHubPullRequestApi";
 import * as GitHubDriver from "@d4research/source-control-github/server/driver";
 import * as GitLabCli from "@d4research/source-control-gitlab/server/GitLabCli";

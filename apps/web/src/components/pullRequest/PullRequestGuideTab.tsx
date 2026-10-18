@@ -1,12 +1,8 @@
-<<<<<<< a40d32fdc0
 import type {
   EnvironmentId,
   PullRequestRef,
   PullRequestReviewGuideStop,
 } from "@d4research/contracts";
-=======
-import type { EnvironmentId, PullRequestRef, PullRequestReviewGuideStop } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { SparklesIcon, TriangleAlertIcon } from "lucide-react";
 import { useEffect, useEffectEvent } from "react";
 

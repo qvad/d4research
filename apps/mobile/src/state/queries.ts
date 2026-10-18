@@ -1,11 +1,7 @@
-<<<<<<< a40d32fdc0
-import { filterComposerPullRequestMatches } from "@d4research/shared/composerPullRequestMatches";
-=======
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
 } from "@d4research/shared/composerPullRequestMatches";
->>>>>>> 0bf265e2ba
 import { resolveFilesystemReadAccess } from "@d4research/client-runtime/state/filesystem";
 import { environmentSession } from "./session";
 import { useEnvironmentPresentation } from "./presentation";

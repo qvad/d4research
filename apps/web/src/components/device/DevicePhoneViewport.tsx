@@ -6,14 +6,10 @@ import type {
 } from "@d4research/client-runtime/device/model";
 import type { DeviceShapeProfile } from "@d4research/client-runtime/device/shape-profile";
 import { createPhoneInteraction } from "@d4research/client-runtime/device/phone-interaction";
-<<<<<<< a40d32fdc0
 import type {
   DeviceScreenSize,
   DeviceStreamClient,
 } from "@d4research/client-runtime/device/stream";
-=======
-import type { DeviceScreenSize, DeviceStreamClient } from "@d4research/client-runtime/device/stream";
->>>>>>> 0bf265e2ba
 import { bindPhoneTrackpad } from "./phoneTrackpad";
 import { observeResize } from "../../lib/observeResize";
 

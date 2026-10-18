@@ -1,10 +1,7 @@
-<<<<<<< a40d32fdc0
 // @effect-diagnostics preferSchemaOverJson:off -- Fixtures assert raw JSON wire values and provider output.
-=======
 // @effect-diagnostics-next-line nodeBuiltinImport:off - observes the children the launcher spawns with Node built-ins.
 import type * as NodeChildProcess from "node:child_process";
 
->>>>>>> 0bf265e2ba
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@d4research/contracts";
@@ -111,12 +108,6 @@ it("rejects contradictory service state", () => {
   );
 });
 
-<<<<<<< a40d32fdc0
-// A pinned runtime is an executable at <versionDir>/d4research. The tests stand one up
-// as a Node shebang script so the launcher spawns it the way it spawns the
-// real single-executable, IPC channel included.
-=======
->>>>>>> 0bf265e2ba
 const writeFakeRuntime = (
   fs: FileSystem.FileSystem,
   path: Path.Path,

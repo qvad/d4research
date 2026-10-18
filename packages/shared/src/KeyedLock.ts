@@ -13,16 +13,7 @@ interface LockEntry {
 }
 
 /**
-<<<<<<< a40d32fdc0
- * Mutual exclusion per key. A key's lock exists only while someone holds or
- * waits on it, so locks for keys that come and go never accumulate. Not
- * reentrant: taking a key while already holding it deadlocks.
- *
- * Keys compare like `Map` keys (by value for strings and numbers). The lock is
- * not tied to a scope, so it keeps working for as anyone references it.
-=======
  * Not reentrant: taking a key while already holding it deadlocks.
->>>>>>> 0bf265e2ba
  */
 export const make = <Key>(): Effect.Effect<KeyedLock<Key>> =>
   Effect.gen(function* () {

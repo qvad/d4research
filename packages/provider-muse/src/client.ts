@@ -1,12 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Muse Code's client definition: settings form, label, badge, and glyph.
- * Browser- and React Native-safe.
- *
- * @module provider-muse/client
- */
-=======
->>>>>>> 0bf265e2ba
 import { ProviderDriverKind } from "@d4research/contracts";
 import { defineProviderClient } from "@d4research/provider-core/client";
 

@@ -21,12 +21,9 @@ const EMPTY_PROJECT_FILE_PATH = "";
 const EMPTY_PROJECT_FILE_QUERY_ATOM = Atom.make(
   AsyncResult.initial<ProjectReadFileResult, never>(false),
 ).pipe(Atom.withLabel("project-file-query:empty"));
-<<<<<<< a40d32fdc0
 const EMPTY_PROJECT_ENTRIES_QUERY_ATOM = Atom.make(
   AsyncResult.initial<ProjectListEntriesResult, never>(false),
 ).pipe(Atom.withLabel("project-entries-query:empty"));
-=======
->>>>>>> 0bf265e2ba
 export function optimisticFileAtom(
   environmentId: EnvironmentId,
   cwd: string,

@@ -1,11 +1,7 @@
-<<<<<<< a40d32fdc0
 import type {
   PullRequestReviewGuideExcerpt,
   PullRequestReviewGuideStop,
 } from "@d4research/contracts";
-=======
-import type { PullRequestReviewGuideExcerpt, PullRequestReviewGuideStop } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import type { ReviewGuideGenerationResult } from "@d4research/provider-core/server/textGeneration";
 
 const MAX_EXCERPT_LINES = 25;

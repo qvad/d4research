@@ -1,13 +1,9 @@
 import type { DiscoveredLocalServer } from "@d4research/contracts";
 import { isLoopbackHost } from "@d4research/shared/preview";
-<<<<<<< a40d32fdc0
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import type { EnvironmentId } from "@d4research/contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
-import { useDiscoveredPorts } from "~/portDiscoveryState";
+import { useDiscoveredPortsState } from "~/portDiscoveryState";
 
 export interface PreviewableServer extends DiscoveredLocalServer {
   source: "scanner" | "configured" | "recent";
@@ -29,33 +25,11 @@ interface UseDiscoveredLocalServersInput {
   recentlySeenUrls?: ReadonlyArray<string> | undefined;
 }
 
-<<<<<<< a40d32fdc0
-/**
- * Merge the environment-level port snapshot with configured / recently-seen
- * URLs and return a stable sorted list.
- */
-=======
->>>>>>> 0bf265e2ba
 export function useDiscoveredLocalServers(
   input: UseDiscoveredLocalServersInput,
 ): ReadonlyArray<PreviewableServer> {
-  const scannerSnapshot = useDiscoveredPorts(input.environmentId);
+  const scannerState = useDiscoveredPortsState(input.environmentId, input.configuredUrls);
 
-<<<<<<< a40d32fdc0
-  return useMemo(
-    () =>
-      mergeServers({
-        scanner: scannerSnapshot.map((server) => ({
-          ...server,
-          url: resolveDiscoveredServerUrl(input.environmentId, server.url),
-          requestedUrl: server.url,
-        })),
-        configuredUrls: input.configuredUrls ?? [],
-        recentlySeenUrls: input.recentlySeenUrls ?? [],
-      }),
-    [input.environmentId, scannerSnapshot, input.configuredUrls, input.recentlySeenUrls],
-  );
-=======
   return mergeServers({
     scanner: scannerState.servers.map((server) => ({
       ...server,
@@ -63,9 +37,8 @@ export function useDiscoveredLocalServers(
       requestedUrl: server.url,
     })),
     configuredUrls: input.configuredUrls ?? [],
-    configuredUrlProbing: scannerState.configuredUrlProbing,
+    recentlySeenUrls: input.recentlySeenUrls ?? [],
   });
->>>>>>> 0bf265e2ba
 }
 
 export function mergeServers(input: {

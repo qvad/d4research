@@ -9,10 +9,7 @@ import type { PullRequestSpeedActionResult } from "~/components/pullRequest/Pull
 import { usePullRequestCloseBatch } from "~/components/pullRequest/usePullRequestActions";
 import { SidebarPointerSensor } from "~/components/Sidebar.pointer";
 import { resolveSidebarSweepKeys } from "~/components/Sidebar.logic";
-<<<<<<< a40d32fdc0
-=======
 import { sortProjectsByGroupOrder } from "@d4research/client-runtime/state/project-grouping";
->>>>>>> 0bf265e2ba
 import { pullRequestHostOf, resolveEnvironmentMachineKind } from "@d4research/contracts";
 import type {
   EnvironmentId,

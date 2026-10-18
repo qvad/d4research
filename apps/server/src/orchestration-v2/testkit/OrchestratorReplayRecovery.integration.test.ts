@@ -6,15 +6,11 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as CodexReplay from "effect-codex-app-server/replay";
-<<<<<<< a40d32fdc0
-import { ProviderDriverKind } from "@d4research/contracts";
-=======
 import {
   type OrchestrationV2ThreadProjection,
   ProviderDriverKind,
   type ThreadId,
 } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 
 import {
   ClaudeOrchestratorReplayHarness,
@@ -517,7 +513,7 @@ describe("orchestrator replay recovery", () => {
           splitAfterFirstIdle(materialized);
         const { harness, assertComplete } = makeClaudeRestartReplayHarness(transcript);
         const options = {
-          databaseLayer: SqlitePersistence.layerFromPath(path.join(tempDir, "state.sqlite")).pipe(
+          layerDatabase: SqlitePersistence.layerFromPath(path.join(tempDir, "state.sqlite")).pipe(
             Layer.provide(NodeServices.layer),
           ),
         };

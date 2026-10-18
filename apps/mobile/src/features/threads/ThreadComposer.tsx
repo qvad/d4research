@@ -96,11 +96,7 @@ import {
 import { useScaledTextRole } from "../settings/appearance/useScaledTextRole";
 import type { RemoteClientConnectionState } from "../../lib/connection";
 import { resolveProviderOptionDescriptors } from "../../lib/providerOptions";
-<<<<<<< a40d32fdc0
-import { ControlPillMenu } from "../../components/ControlPill";
-=======
 import { Menu } from "../../components/ui/Menu";
->>>>>>> 0bf265e2ba
 import type { ActiveTurnComposerAction } from "@d4research/client-runtime/state/composer-dispatch";
 import type { FollowUpBehavior } from "../../lib/followUpBehavior";
 import {
@@ -476,12 +472,7 @@ export const ThreadComposer = memo(function ThreadComposer(props: ThreadComposer
     voiceInput.elapsedSeconds,
   );
   const isVoiceInputPresented = voicePresentation.statusLabel !== null;
-<<<<<<< a40d32fdc0
-  // An open draft stays visible; only a collapsed composer becomes a voice strip.
-  const isExpanded = isFocused || settingsSheetPresentation.isActive;
-=======
   const isExpanded = isFocused || settingsSheetPresentation.keepsComposerExpanded;
->>>>>>> 0bf265e2ba
   const showsCompactDictation = isVoiceInputPresented && !isExpanded;
   const isToolbarVisible = isExpanded || isVoiceInputPresented;
   const attachmentBlockReason = composerAttachmentUploadBlockReason({
@@ -576,16 +567,6 @@ export const ThreadComposer = memo(function ThreadComposer(props: ThreadComposer
         if (messageId === null) {
           return;
         }
-<<<<<<< a40d32fdc0
-=======
-        // Armed after the send so its preference read and native Activity start don't contend
-        // with the queued-message feedback on the tap frame.
-        armAgentAwarenessLiveActivityForLocalWork({
-          environmentId: props.environmentId,
-          threadTitle: props.selectedThread.title,
-          projectTitle: props.environmentLabel ?? "T3 Code",
-        });
->>>>>>> 0bf265e2ba
       } finally {
         inFlightThreadIdsRef.current.delete(threadKey);
       }

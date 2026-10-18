@@ -266,11 +266,6 @@ describe("t3 theme", () => {
     }),
   );
 
-<<<<<<< a40d32fdc0
-  // A typo'd id written as the theme would silently never resolve anywhere;
-  // the id branch is as the filename rule.
-=======
->>>>>>> 0bf265e2ba
   it.effect("rejects an id no client could resolve", () =>
     Effect.gen(function* () {
       const baseDir = makeBaseDir();

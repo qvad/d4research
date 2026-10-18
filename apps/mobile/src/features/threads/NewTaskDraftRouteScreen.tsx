@@ -6,11 +6,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@d4research/client-runtime/state/runtime";
-<<<<<<< a40d32fdc0
-import { AppText as Text } from "../../components/AppText";
-=======
 import { AppText as Text } from "../../components/ui/AppText";
->>>>>>> 0bf265e2ba
 import { useProjects } from "../../state/entities";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useWorkspaceState } from "../../state/workspace";

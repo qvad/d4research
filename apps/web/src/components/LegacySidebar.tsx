@@ -68,11 +68,7 @@ import {
   squashAtomCommandFailure,
 } from "@d4research/client-runtime/state/runtime";
 import { threadRuntimeCanArchive } from "@d4research/client-runtime/state/models";
-<<<<<<< a40d32fdc0
-import { useNavigate, useParams, useRouter } from "@tanstack/react-router";
-=======
 import { useNavigate, useRouter } from "@tanstack/react-router";
->>>>>>> 0bf265e2ba
 import {
   MAX_SIDEBAR_THREAD_PREVIEW_COUNT,
   MIN_SIDEBAR_THREAD_PREVIEW_COUNT,

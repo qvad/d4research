@@ -1,14 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * OrchestrationCommandReceiptRepository - Repository interface for command receipts.
- *
- * Owns persistence operations for deduplication and status tracking of
- * orchestration command handling.
- *
- * @module OrchestrationCommandReceiptRepository
- */
-=======
->>>>>>> 0bf265e2ba
 import { CommandId, IsoDateTime, NonNegativeInt, ProjectId, ThreadId } from "@d4research/contracts";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";

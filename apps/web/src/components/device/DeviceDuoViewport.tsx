@@ -3,14 +3,10 @@ import type { DuoViewer } from "@d4research/client-runtime/device/duo-viewer";
 import type { DeviceModelSource } from "@d4research/client-runtime/device/model";
 import { createPhoneInteraction } from "@d4research/client-runtime/device/phone-interaction";
 import { createCanvasFrameSink } from "@d4research/client-runtime/device/frame";
-<<<<<<< a40d32fdc0
 import type {
   DeviceScreenSize,
   DeviceStreamClient,
 } from "@d4research/client-runtime/device/stream";
-=======
-import type { DeviceScreenSize, DeviceStreamClient } from "@d4research/client-runtime/device/stream";
->>>>>>> 0bf265e2ba
 import { createDuoPinch } from "@d4research/client-runtime/device/duo-control";
 import { bindPhoneTrackpad } from "./phoneTrackpad";
 import { observeResize } from "../../lib/observeResize";

@@ -1,13 +1,10 @@
+import { useMemo } from "react";
 import type { DraftId } from "~/composerDraftStore";
 import { composerDraftHasUserContent, useComposerDraftStore } from "~/composerDraftStore";
 import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@d4research/contracts";
 import { scopedProjectKey, scopeProjectRef } from "@d4research/client-runtime/environment";
 import { isScratchProject } from "@d4research/client-runtime/state/projects";
-<<<<<<< a40d32fdc0
 import { FolderPlusIcon, MessageSquareDashedIcon } from "lucide-react";
-=======
-import { FolderPlusIcon } from "lucide-react";
->>>>>>> 0bf265e2ba
 import { useAtomValue } from "@effect/atom-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -81,9 +78,6 @@ export function DraftHeroHeadline({
   const { scratchEnvironmentId, scratchWorkspaceRootFor, openScratchProject } = useScratchProject();
   const openProjectDraft = useNewThreadHandler();
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const [pickerQuery, setPickerQuery] = useState("");
-  const pickerFilter = useComboboxFilter();
 
   const environmentLabelById = new Map(
     environments.map((environment) => [environment.environmentId, environment.label] as const),
@@ -147,7 +141,6 @@ export function DraftHeroHeadline({
   const isScratchDraft =
     activeProject !== null && isScratchProject(activeProject, scratchWorkspaceRoot);
 
-<<<<<<< a40d32fdc0
   // {value, label} items let Base UI drive the combobox selection while the
   // popup search filters the same collection. "Add project" is an action, not
   // a project, so it only trails the unfiltered list.
@@ -175,22 +168,6 @@ export function DraftHeroHeadline({
     pickerItems.find(
       (item) => item.value === (isScratchDraft ? NO_PROJECT_VALUE : activeProjectKey),
     ) ?? null;
-=======
-  const pickerItems: readonly PickerItem[] = [
-    ...menuEntries.map(({ group }) => ({ value: group.projectKey, label: group.displayName })),
-    { value: ADD_PROJECT_VALUE, label: "Add project" },
-  ];
-  const pickerSearch = pickerQuery.trim();
-  const filteredPickerItems =
-    pickerSearch.length === 0
-      ? pickerItems
-      : pickerItems.filter(
-          (item) =>
-            item.value !== ADD_PROJECT_VALUE &&
-            pickerFilter.contains(item, pickerSearch, (candidate) => candidate.label),
-        );
-  const selectedPickerItem = pickerItems.find((item) => item.value === activeProjectKey) ?? null;
->>>>>>> 0bf265e2ba
 
   // The picker can change the draft's target while the no-project home is
   // still being opened; a stale continuation must not retarget it again.

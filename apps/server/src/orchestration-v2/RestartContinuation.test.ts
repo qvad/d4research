@@ -35,10 +35,6 @@ const driver = ProviderDriverKind.make("codex");
 const providerThreadId = ProviderThreadId.make("provider-thread:restart");
 const sessionId = ProviderSessionId.make("session:restart");
 const attemptId = RunAttemptId.make("attempt:restart");
-<<<<<<< a40d32fdc0
-// "No project" layerThreads belong to the environment's Scratch project.
-=======
->>>>>>> 0bf265e2ba
 const scratchProjectId = ProjectId.make("project:scratch");
 const now = DateTime.makeUnsafe("2026-10-03T12:00:00.000Z");
 

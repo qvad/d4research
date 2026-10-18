@@ -4,10 +4,6 @@ import {
   type EnvironmentId,
   type ProjectScript,
   type T3ProjectFileScript,
-<<<<<<< a40d32fdc0
-  type ResolvedKeybindingsConfig,
-=======
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@d4research/shared/keybindings";

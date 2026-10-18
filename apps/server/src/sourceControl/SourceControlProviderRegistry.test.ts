@@ -14,16 +14,12 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { HttpClient } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
-<<<<<<< a40d32fdc0
-import { VcsRepositoryDetectionError } from "@d4research/contracts";
-=======
 import {
   DEFAULT_SERVER_SETTINGS,
   VcsProcessSpawnError,
   VcsProcessTimeoutError,
   VcsRepositoryDetectionError,
 } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 
 import * as ServerSettings from "../serverSettings.ts";
 import * as ServerConfig from "../config.ts";
@@ -35,12 +31,8 @@ import * as AzureDevOpsPullRequestCli from "@d4research/source-control-azure-dev
 import * as BitbucketApi from "@d4research/source-control-bitbucket/server/BitbucketApi";
 import * as BitbucketPullRequestApi from "@d4research/source-control-bitbucket/server/BitbucketPullRequestApi";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
-<<<<<<< a40d32fdc0
-import * as GitHubApi from "@d4research/source-control-github/server/GitHubApi";
-=======
 import * as GitHubRest from "@d4research/source-control-github/server/GitHubRest";
 import * as GitHubRequestPolicy from "@d4research/source-control-github/server/GitHubRequestPolicy";
->>>>>>> 0bf265e2ba
 import * as GitHubPullRequestApi from "@d4research/source-control-github/server/GitHubPullRequestApi";
 import * as GitHubCredentials from "@d4research/source-control-github/server/GitHubCredentials";
 import * as GitLabCli from "@d4research/source-control-gitlab/server/GitLabCli";

@@ -280,12 +280,7 @@ const stallViewer = (
   viewer: ServerBrowser.ServerBrowserViewer,
   item: ServerBrowser.ServerBrowserViewerOutput,
 ) => {
-<<<<<<< a40d32fdc0
-  // The service hands out the read side of a queue it also writes to.
-  const output = viewer.output as Queue.Queue<ServerBrowser.ServerBrowserViewerOutput>;
-=======
   const output = viewer.output as unknown as Queue.Queue<ServerBrowser.ServerBrowserViewerOutput>;
->>>>>>> 0bf265e2ba
   while (Queue.offerUnsafe(output, item));
 };
 const viewerInput = (tabId: string, canOperate: boolean) => ({

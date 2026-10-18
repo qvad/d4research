@@ -1,11 +1,4 @@
 import { assert, describe, it } from "@effect/vitest";
-<<<<<<< a40d32fdc0
-=======
-import * as HostProcess from "@d4research/shared/HostProcess";
-import * as Context from "effect/Context";
-import * as Effect from "effect/Effect";
-import * as Layer from "effect/Layer";
->>>>>>> 0bf265e2ba
 import { beforeEach, vi } from "vite-plus/test";
 import * as HostProcess from "@d4research/shared/HostProcess";
 import * as Effect from "effect/Effect";
@@ -182,11 +175,7 @@ describe("DesktopPreReadyPlatform", () => {
         const identity = yield* Effect.promise(() => portalIdentity);
         assert.equal(identity.desktopName, "com.t3tools.T3Code.desktop");
         assert.include(identity.desktopEntry ?? "", 'Exec="/Applications/current.AppImage" %U');
-<<<<<<< a40d32fdc0
         assert.include(identity.desktopEntry ?? "", "Name=d4research (Alpha)");
-=======
-        assert.include(identity.desktopEntry ?? "", "Name=T3 Code (Beta)");
->>>>>>> 0bf265e2ba
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/t3code;");
         assert.include(
           identity.desktopEntry ?? "",

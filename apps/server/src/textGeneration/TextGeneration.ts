@@ -32,7 +32,6 @@ export type {
   ThreadTitleGenerationInput,
   ThreadTitleGenerationResult,
 } from "@d4research/provider-core/server/textGeneration";
-<<<<<<< a40d32fdc0
 
 export type TextGenerationProvider =
   | "codex"
@@ -52,9 +51,10 @@ export interface TextGenerationService {
   generateBranchName(input: BranchNameGenerationInput): Promise<BranchNameGenerationResult>;
   generateThreadTitle(input: ThreadTitleGenerationInput): Promise<ThreadTitleGenerationResult>;
 }
-=======
->>>>>>> 0bf265e2ba
 
+/**
+ * TextGeneration - Service tag for commit and change request text generation.
+ */
 export class TextGeneration extends Context.Service<TextGeneration, ProviderTextGeneration>()(
   "d4research/textGeneration/TextGeneration",
 ) {}

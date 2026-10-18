@@ -4,9 +4,12 @@ import * as NodeDns from "node:dns";
 import * as NodeOS from "node:os";
 import * as NodeSea from "node:sea";
 
-export const Platform = Context.Reference<NodeJS.Platform>("@d4research/shared/HostProcess/Platform", {
-  defaultValue: () => process.platform,
-});
+export const Platform = Context.Reference<NodeJS.Platform>(
+  "@d4research/shared/HostProcess/Platform",
+  {
+    defaultValue: () => process.platform,
+  },
+);
 
 export const Architecture = Context.Reference<NodeJS.Architecture>(
   "@d4research/shared/HostProcess/Architecture",
@@ -63,18 +66,12 @@ export const InvokedAs = Context.Reference<string>("@d4research/shared/HostProce
   defaultValue: () => process.argv0,
 });
 
-<<<<<<< a40d32fdc0
-/**
- * Whether this process is a Node single-executable rather than a script run
- * by a Node on the machine. Code that needs a sibling file or a Node to run
- * one branches on this: an executable hosts such things as hidden
- * subcommands of itself.
- */
-=======
->>>>>>> 0bf265e2ba
-export const IsExecutable = Context.Reference<boolean>("@d4research/shared/HostProcess/IsExecutable", {
-  defaultValue: () => NodeSea.isSea(),
-});
+export const IsExecutable = Context.Reference<boolean>(
+  "@d4research/shared/HostProcess/IsExecutable",
+  {
+    defaultValue: () => NodeSea.isSea(),
+  },
+);
 
 /**
  * Every IP address this machine answers to: the interface addresses, plus
@@ -104,8 +101,11 @@ export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
 );
 
 /** Undefined on platforms without POSIX uids (Windows). */
-export const UserId = Context.Reference<number | undefined>("@d4research/shared/HostProcess/UserId", {
-  defaultValue: () => process.getuid?.(),
-});
+export const UserId = Context.Reference<number | undefined>(
+  "@d4research/shared/HostProcess/UserId",
+  {
+    defaultValue: () => process.getuid?.(),
+  },
+);
 
 export const isWindows = Effect.map(Platform, (platform) => platform === "win32");

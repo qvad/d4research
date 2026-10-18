@@ -819,11 +819,6 @@ describe("thread outbox recovery rollback", () => {
     const message = queuedMessage({ messageId: "message-resent", text: "resend me" });
     const threadKey = `${message.environmentId}:${message.threadId}`;
     await harness.manager.enqueue(message);
-<<<<<<< a40d32fdc0
-    // The user sees the restored text as the merge publishes it and
-    // sends it again while the recovery is still awaiting persistence.
-=======
->>>>>>> 0bf265e2ba
     const unsubscribe = appAtomRegistry.subscribe(composerDrafts.composerDraftsAtom, (drafts) => {
       if (drafts[threadKey]?.text === "resend me") {
         unsubscribe();

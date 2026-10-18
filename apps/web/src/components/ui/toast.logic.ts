@@ -1,23 +1,4 @@
 import type { ScopedThreadRef, ThreadId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
-
-/**
- * Base UI toast updates omit `undefined` fields, so callers that need to remove
- * an action must pass a defined `actionProps` whose `children` are empty.
- * Treat that payload (and missing children) as "no visible action".
- */
-export function hasVisibleToastAction(actionProps: unknown): boolean {
-  if (actionProps == null || typeof actionProps !== "object") {
-    return false;
-  }
-  if (!("children" in actionProps)) {
-    return false;
-  }
-  const children = actionProps.children;
-  return children != null && children !== false && children !== "";
-}
->>>>>>> 0bf265e2ba
 
 export function shouldHideCollapsedToastContent(
   visibleToastIndex: number,

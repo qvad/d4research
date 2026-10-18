@@ -31,14 +31,11 @@ const NATIVE_RGBA_COLOR =
 
 export const NATIVE_REVIEW_DIFF_CONTENT_WIDTH = 2_800;
 
-<<<<<<< a40d32fdc0
 export const NATIVE_REVIEW_DIFF_STYLE = createNativeReviewDiffStyle(
   resolveMobileCodeSurface(MOBILE_CODE_SURFACE.fontSize),
   false,
 );
 /** Render headerless selections without guessing file line numbers from selection indices. */
-=======
->>>>>>> 0bf265e2ba
 export function buildNativeReviewSnippetRows(
   comment: Pick<ReviewInlineComment, "id" | "diff" | "fenceLanguage">,
 ): NativeReviewDiffRow[] {

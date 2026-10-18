@@ -27,11 +27,7 @@ import {
   resolveProjectProviderInstanceEnabled,
   resolveProviderInstanceEnabled,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { DEFAULT_UNIFIED_SETTINGS } from "@d4research/contracts/settings";
-=======
 import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@d4research/contracts/settings";
->>>>>>> 0bf265e2ba
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,

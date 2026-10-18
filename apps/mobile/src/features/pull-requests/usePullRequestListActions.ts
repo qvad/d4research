@@ -1,14 +1,10 @@
 import * as Dialog from "../../components/ui/Dialog";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
-<<<<<<< a40d32fdc0
 import {
   executeAtomQuery,
   squashAtomCommandFailure,
 } from "@d4research/client-runtime/state/runtime";
-=======
-import { executeAtomQuery, squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
->>>>>>> 0bf265e2ba
 import type { EnvironmentId, PullRequestAction } from "@d4research/contracts";
 import * as Clipboard from "expo-clipboard";
 import { Atom } from "effect/reactivity";

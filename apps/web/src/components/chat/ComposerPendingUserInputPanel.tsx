@@ -1,11 +1,6 @@
-<<<<<<< a40d32fdc0
-import { type RuntimeRequestId } from "@d4research/contracts";
-import { memo, useCallback, useEffect, useRef, useState } from "react";
-=======
 import { type RuntimeRequestId, type ScopedThreadRef } from "@d4research/contracts";
 import { memo, useEffect, useEffectEvent, useRef, useState } from "react";
 import { useStableCallback } from "~/hooks/useStableCallback";
->>>>>>> 0bf265e2ba
 import { type PendingUserInput } from "../../session-logic";
 import {
   derivePendingUserInputProgress,
@@ -214,13 +209,9 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
             </span>
           ) : null}
           <ComposerBanner.ToggleIcon expanded={!isCollapsed} />
-<<<<<<< a40d32fdc0
           {prompt.dismissible && onDismiss ? (
             // Sits inside the trigger button, so stop the click from toggling
             // the disclosure. Dismiss closes the question without a reply.
-=======
-          {prompt.dismissible ? (
->>>>>>> 0bf265e2ba
             <ComposerBanner.Dismiss
               render={<span role="button" tabIndex={0} />}
               aria-label="Dismiss question without answering"

@@ -1,12 +1,8 @@
-<<<<<<< a40d32fdc0
 import type {
   ClientSettingsPatch,
   DesktopSnapShotState,
   SnapShotSound,
 } from "@d4research/contracts";
-=======
-import type { ClientSettingsPatch, DesktopSnapShotState, SnapShotSound } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import {
   captureSetupBackend,
   captureSetupDesktopName,

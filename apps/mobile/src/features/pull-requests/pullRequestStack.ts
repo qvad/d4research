@@ -1,12 +1,8 @@
-<<<<<<< a40d32fdc0
 import type {
   PullRequestRef,
   PullRequestStack,
   ThreadPullRequestLink,
 } from "@d4research/contracts";
-=======
-import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 
 export function pullRequestStackMerge(stack: PullRequestStack, number: number) {
   const position = stack.layers.findIndex((layer) => layer.number === number);

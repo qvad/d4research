@@ -21,14 +21,10 @@ import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,
 } from "@d4research/shared/orchestrationV2PendingBackgroundWork";
-<<<<<<< a40d32fdc0
 import {
   getProviderOptionCurrentLabel,
   getProviderOptionDescriptors,
 } from "@d4research/shared/model";
-=======
-import { getProviderOptionCurrentLabel, getProviderOptionDescriptors } from "@d4research/shared/model";
->>>>>>> 0bf265e2ba
 import { formatDuration } from "@d4research/shared/orchestrationTiming";
 import * as DateTime from "effect/DateTime";
 

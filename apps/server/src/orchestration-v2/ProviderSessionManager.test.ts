@@ -52,10 +52,7 @@ import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
-<<<<<<< a40d32fdc0
-=======
 import * as CommandOutputHub from "./CommandOutputHub.ts";
->>>>>>> 0bf265e2ba
 import * as ProviderAdapter from "@d4research/provider-core/server/ProviderAdapter";
 
 const layerTestDatabase = SqlitePersistence.layerMemory;

@@ -1,8 +1,5 @@
 import { resolveEnvironmentMachineKind, type EnvironmentId } from "@d4research/contracts";
 import { useLocation, useNavigate } from "@tanstack/react-router";
-<<<<<<< a40d32fdc0
-import type { EnvironmentId } from "@d4research/contracts";
-=======
 import { ChevronRightIcon, LayersIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -29,7 +26,6 @@ interface ScopeChoice {
   icon: ReactNode;
   search: SettingsScopeSearch;
 }
->>>>>>> 0bf265e2ba
 
 export function SettingsScopeNotice({
   children,

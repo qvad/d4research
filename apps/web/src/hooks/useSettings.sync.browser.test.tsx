@@ -29,15 +29,9 @@ const state = vi.hoisted(() => ({
   toast: vi.fn(),
 }));
 
-<<<<<<< a40d32fdc0:apps/web/src/hooks/useSettings.sync.test.tsx
-vi.mock("~/connection/runtime", () => ({ connectionAtomRuntime: undefined }));
-vi.mock("@d4research/client-runtime/state/session", () => ({
-  createEnvironmentSessionAtoms: () => ({
-=======
 vi.mock(import("@d4research/client-runtime/state/session"), async (original) => ({
   ...(await original()),
   createEnvironmentSessionAtoms: (() => ({
->>>>>>> 0bf265e2ba:apps/web/src/hooks/useSettings.sync.browser.test.tsx
     sessionStateAtom: (id: EnvironmentId) => state.sessions.get(id)!,
   })) as never,
 }));

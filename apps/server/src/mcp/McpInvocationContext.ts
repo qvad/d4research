@@ -7,10 +7,7 @@ import {
   type ProviderInstanceId,
   type RuntimeMode,
   type ThreadId,
-<<<<<<< a40d32fdc0
   type TurnId,
-=======
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

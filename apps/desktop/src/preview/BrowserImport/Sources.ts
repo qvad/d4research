@@ -1,23 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Importable browser sources.
- *
- * Chromium-family browsers keep cookies in an
- * encrypted SQLite database whose key lives in an OS credential store; Firefox
- * keeps them in plain SQLite with no key at all, so it needs no keychain and
- * works the same on every platform. Safari uses binary cookie files, with
- * separate WebKit data stores for named profiles.
- *
- * Each entry pins its own paths and credential-store coordinates rather than
- * deriving them, because the forks do not agree. macOS uses service/account
- * pairs, while Linux Chromium uses a custom libsecret schema keyed by an
- * `application` attribute. The user-data directory also differs per fork and
- * per platform.
- *
- * @module BrowserImportSources
- */
-=======
->>>>>>> 0bf265e2ba
 import type { BrowserImportSourceId, BrowserImportSourceProfile } from "@d4research/contracts";
 import * as NodeSqliteClient from "@d4research/shared/nodeSqliteClient";
 import * as HostProcess from "@d4research/shared/HostProcess";

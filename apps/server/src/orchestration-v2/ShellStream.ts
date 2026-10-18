@@ -12,10 +12,7 @@ import {
   OrchestrationProjectShell as ProjectShellSchema,
   OrchestrationV2ThreadShell as ThreadShellSchema,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 import * as NodeSqliteClient from "@d4research/shared/nodeSqliteClient";
->>>>>>> 0bf265e2ba
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

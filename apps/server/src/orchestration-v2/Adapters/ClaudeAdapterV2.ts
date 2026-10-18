@@ -43,19 +43,13 @@ import type {
   AskUserQuestionInput,
   WebSearchOutput,
 } from "@anthropic-ai/claude-agent-sdk/sdk-tools";
-<<<<<<< a40d32fdc0
-=======
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- the SDK takes a Node ChildProcess for the CLI.
 import * as NodeChildProcess from "node:child_process";
->>>>>>> 0bf265e2ba
 import { parseCliArgs } from "@d4research/shared/cliArgs";
 import { AgentScope } from "@d4research/shared/AgentScope";
 import * as HostProcess from "@d4research/shared/HostProcess";
 import { applyClaudePromptEffortPrefix } from "@d4research/shared/model";
-<<<<<<< a40d32fdc0
 import { toolGuardEnvironment } from "../../provider/toolGuardRuntime.ts";
-=======
->>>>>>> 0bf265e2ba
 import {
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
   formatClaudeResumeCompactionQuestion,
@@ -125,10 +119,7 @@ import {
 } from "../../claudeModelOptions.ts";
 import * as ServerConfig from "../../config.ts";
 import { expandHomePath } from "@d4research/provider-core/server/pathExpansion";
-<<<<<<< a40d32fdc0
-=======
 import { signalProcessGroup } from "@d4research/provider-core/server/processGroup";
->>>>>>> 0bf265e2ba
 import {
   claudeSignedOutMessage,
   makeClaudeEnvironment,

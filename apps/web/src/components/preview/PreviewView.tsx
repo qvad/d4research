@@ -1,11 +1,8 @@
-"use client";
+import { isBrowserRecordingStartCancelledError } from "~/browser/browserRecording";
+("use client");
 
-<<<<<<< a40d32fdc0
-import { scopedThreadKey } from "@d4research/client-runtime/environment";
-=======
 import { scopeThreadRef, scopedThreadKey } from "@d4research/client-runtime/environment";
 import { settlePromise } from "@d4research/client-runtime/state/runtime";
->>>>>>> 0bf265e2ba
 import { previewStreamDownloadUrl } from "@d4research/client-runtime/preview/server-browser-stream";
 import {
   isAtomCommandInterrupted,
@@ -23,11 +20,7 @@ import {
   type PreviewAdjustInput,
 } from "@d4research/contracts";
 import { normalizePreviewUrl, resolveAddressBarInput } from "@d4research/shared/preview";
-<<<<<<< a40d32fdc0
-import { useCallback, useEffect, useRef, useState } from "react";
-=======
 import { useEffect, useEffectEvent, useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 
 import {
   BROWSER_HISTORY_MAX_ENTRIES_PER_PROJECT,
@@ -525,122 +518,11 @@ export function PreviewView({
     });
   };
 
-<<<<<<< a40d32fdc0
-  const handleCapture = useCallback(
-    (record: boolean) => {
-      if (!previewBridge || !runtimeTabId || !tabId) return;
-      const bridge = previewBridge;
-      if (recordingRuntimeTabId) {
-        void stopBrowserRecording(recordingRuntimeTabId).then(
-          (artifact) => {
-            if (!artifact) return;
-            let pathCopied = false;
-            let toastId: ReturnType<typeof toastManager.add>;
-
-            const copyPath = () => {
-              if (!navigator.clipboard?.writeText) {
-                toastManager.update(
-                  toastId,
-                  stackedThreadToast({
-                    type: "error",
-                    title: "Unable to copy recording path",
-                    description: "Clipboard API unavailable.",
-                    actionProps: revealAction,
-                  }),
-                );
-                return;
-              }
-
-              void navigator.clipboard.writeText(artifact.path).then(
-                () => {
-                  pathCopied = true;
-                  updateRecordingToast();
-                  window.setTimeout(() => {
-                    pathCopied = false;
-                    updateRecordingToast();
-                  }, 2_000);
-                },
-                (error) => {
-                  toastManager.update(
-                    toastId,
-                    stackedThreadToast({
-                      type: "error",
-                      title: "Unable to copy recording path",
-                      description: error instanceof Error ? error.message : "An error occurred.",
-                      actionProps: revealAction,
-                    }),
-                  );
-                },
-              );
-            };
-
-            const revealAction = {
-              children: revealInFileExplorerLabel(navigator.platform),
-              onClick: () => void bridge.revealArtifact(artifact.path),
-            };
-            const updateRecordingToast = () => {
-              toastManager.update(
-                toastId,
-                stackedThreadToast({
-                  type: "success",
-                  title: "Recording saved",
-                  actionProps: revealAction,
-                  data: {
-                    secondaryActionProps: {
-                      children: pathCopied ? "Copied!" : "Copy path",
-                      disabled: pathCopied,
-                      onClick: copyPath,
-                    },
-                    secondaryActionVariant: "outline",
-                  },
-                }),
-              );
-            };
-
-            toastId = toastManager.add(
-              stackedThreadToast({
-                type: "success",
-                title: "Recording saved",
-                actionProps: revealAction,
-                data: {
-                  secondaryActionProps: {
-                    children: "Copy path",
-                    onClick: copyPath,
-                  },
-                  secondaryActionVariant: "outline",
-                },
-              }),
-            );
-          },
-          (error) => {
-            toastManager.add({
-              type: "error",
-              title: "Unable to stop recording",
-              description: error instanceof Error ? error.message : "An error occurred.",
-            });
-          },
-        );
-        return;
-      }
-      if (record) {
-        void startBrowserRecording(runtimeTabId, threadRef, tabId).catch((error) => {
-          const description = error instanceof Error ? error.message : "An error occurred.";
-          toastManager.add({
-            type: "error",
-            title: "Unable to start recording",
-            description,
-          });
-        });
-        return;
-      }
-      void bridge.captureScreenshot(runtimeTabId).then(
-=======
   const handleCapture = (record: boolean) => {
     if (!previewBridge || !runtimeTabId || !tabId) return;
     const bridge = previewBridge;
     if (recordingRuntimeTabId) {
       void stopBrowserRecording(recordingRuntimeTabId).then(
->>>>>>> 0bf265e2ba
         (artifact) => {
           if (!artifact) return;
           let pathCopied = false;

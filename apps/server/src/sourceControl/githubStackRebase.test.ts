@@ -5,11 +5,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
-<<<<<<< a40d32fdc0
-import * as GitHubApi from "@d4research/source-control-github/server/GitHubApi";
-=======
 import * as GitHubRest from "@d4research/source-control-github/server/GitHubRest";
->>>>>>> 0bf265e2ba
 import { cascadeRebaseStack } from "@d4research/source-control-github/server/githubStackRebase";
 
 import * as ServerSettings from "../serverSettings.ts";

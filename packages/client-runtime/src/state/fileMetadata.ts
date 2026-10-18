@@ -7,14 +7,10 @@ import {
   type ThreadId,
   WS_METHODS,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
 import {
   normalizeProjectPathForComparison,
   resolveWorkspaceFilePath,
 } from "@d4research/shared/path";
-=======
-import { normalizeProjectPathForComparison, resolveWorkspaceFilePath } from "@d4research/shared/path";
->>>>>>> 0bf265e2ba
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

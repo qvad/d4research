@@ -1,24 +1,7 @@
-<<<<<<< a40d32fdc0
-/**
- * RemoteOpenTargets - resolves the SSH hostnames this environment advertises
- * for remote open-in-editor deep links (`vscode://vscode-remote/ssh-remote+…`).
- *
- * The server can only check itself: sshd listening locally, tailscaled
- * reporting a MagicDNS name, and the machine hostname for mDNS. Whether a
- * given name resolves from the viewer's machine is inherently client-side.
- * Targets are ordered most-reachable first (tailnet name works from anywhere
- * on the tailnet; `<hostname>.local` only on the same LAN).
- */
-import { type RemoteOpenTarget } from "@d4research/contracts";
-import * as HostProcess from "@d4research/shared/HostProcess";
-import * as NetService from "@d4research/shared/Net";
-import { readTailscaleStatus } from "@d4research/tailscale";
-=======
 import { type RemoteOpenTarget } from "@d4research/contracts";
 import * as HostProcess from "@d4research/shared/HostProcess";
 import * as NetService from "@d4research/shared/Net";
 import { readTailscaleSshEnabled, readTailscaleStatus } from "@d4research/tailscale";
->>>>>>> 0bf265e2ba
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -154,10 +154,6 @@ export type PreviewRuntime = typeof PreviewRuntime.Type;
  */
 export const PreviewStreamHostSetup = Schema.Struct({
   need: Schema.Literals(["sandbox", "libraries"]),
-<<<<<<< a40d32fdc0
-  /** For example `sudo npx d4research browser setup`, matching how the server was launched. */
-=======
->>>>>>> 0bf265e2ba
   command: Schema.String,
 });
 export type PreviewStreamHostSetup = typeof PreviewStreamHostSetup.Type;

@@ -1,10 +1,7 @@
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
 import { useAtomValue } from "@effect/atom-react";
 import type { ChatAttachment, EnvironmentId, RunId, ThreadId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 import { Atom } from "effect/reactivity";
->>>>>>> 0bf265e2ba
 import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";

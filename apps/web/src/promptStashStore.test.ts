@@ -1,12 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
-<<<<<<< a40d32fdc0
-=======
-import { EnvironmentId, MessageId, ThreadId } from "@d4research/contracts";
-import {
-  collectAssistantCitations,
-  serializeAssistantCitation,
-} from "@d4research/shared/assistantCitations";
->>>>>>> 0bf265e2ba
 
 import { removeLocalStorageItem } from "./hooks/useLocalStorage";
 

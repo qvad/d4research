@@ -8,10 +8,6 @@ import {
   squashAtomCommandFailure,
 } from "@d4research/client-runtime/state/runtime";
 import type { EnvironmentId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { waitForProject } from "~/state/entities";

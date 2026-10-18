@@ -52,7 +52,7 @@ async function renderCard(
         instance={{ driver }}
         driverOption={undefined}
         liveProvider={liveProvider}
-        mode={mode}
+        {...(mode === undefined ? {} : { mode })}
         onUpdate={() => undefined}
         hiddenModels={[]}
         favoriteModels={[]}

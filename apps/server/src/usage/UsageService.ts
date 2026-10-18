@@ -62,10 +62,7 @@ const LITELLM_RATES_URL =
   "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json";
 
 const RATES_TTL_MS = 24 * 60 * 60 * 1000;
-<<<<<<< a40d32fdc0
-=======
 
->>>>>>> 0bf265e2ba
 const RATES_REFRESH_FLOOR_MS = 60 * 1000;
 
 /**
@@ -110,12 +107,7 @@ const encodeRatesCache = Schema.encodeEffect(
   Schema.fromJsonString(RatesCacheFile as Schema.Codec<typeof RatesCacheFile.Type>),
 );
 
-<<<<<<< a40d32fdc0
-/** The scan cache is narrowed by hand in `usageScanCache`, so JSON is enough here. */
-const ScanCacheJson = Schema.fromJsonString(Schema.Unknown as Schema.Codec<unknown>);
-=======
 const ScanCacheJson = Schema.fromJsonString(Schema.Unknown as unknown as Schema.Codec<unknown>);
->>>>>>> 0bf265e2ba
 const decodeScanCacheFile = Schema.decodeUnknownEffect(ScanCacheJson);
 const encodeUsageRecordKey = Schema.encodeSync(ScanCacheJson);
 const CachedSource = Schema.Struct({ dir: Schema.String, volumeId: Schema.String });
@@ -229,14 +221,6 @@ export const make = Effect.gen(function* () {
     knownModels: rates.size,
   });
 
-<<<<<<< a40d32fdc0
-  /**
-   * Loads the LiteLLM rate table, preferring a fresh copy and falling back to
-   * the on-disk snapshot. With neither, every model reports as unpriced rather
-   * than the page failing.
-   */
-=======
->>>>>>> 0bf265e2ba
   const loadRates = Effect.fn("UsageService.loadRates")(function* (force: boolean) {
     const now = yield* Clock.currentTimeMillis;
     const maxAgeMs = force ? RATES_REFRESH_FLOOR_MS : RATES_TTL_MS;

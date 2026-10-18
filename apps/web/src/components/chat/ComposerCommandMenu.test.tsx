@@ -1,8 +1,3 @@
-<<<<<<< a40d32fdc0
-import { renderToStaticMarkup } from "react-dom/server";
-import { ProviderDriverKind } from "@d4research/contracts";
-=======
->>>>>>> 0bf265e2ba
 import { describe, expect, it } from "vite-plus/test";
 
 import { composerSuggestionOptionId } from "./ComposerCommandMenu";

@@ -1,5 +1,6 @@
 import {
   AuthStandardClientScopes,
+  AuthAdministrativeScopes,
   EnvironmentId,
   type AuthEnvironmentScope,
   ORCHESTRATION_PROTOCOL_VERSION,
@@ -422,7 +423,7 @@ describe("connection onboarding", () => {
   );
   it.effect.each([
     { label: "read-only", scopes: ["orchestration:read"] },
-    { label: "default", scopes: AuthStandardClientScopes },
+    { label: "administrative", scopes: AuthAdministrativeScopes },
   ] as const)("preserves the $label grant when pairing a remote environment", ({ scopes }) =>
     Effect.gen(function* () {
       const calls: Array<{ readonly url: string; readonly init: RequestInit }> = [];

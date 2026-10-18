@@ -4,8 +4,6 @@ import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2ThreadProjection,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 
 export function isBufferedProviderNotification(
   message: OrchestrationV2ConversationMessage,
@@ -17,7 +15,6 @@ export function isBufferedProviderNotification(
     message.delegatedCompletion === undefined
   );
 }
->>>>>>> 0bf265e2ba
 
 /**
  * Delivery is at least once: provider acceptance and our receipt cannot commit

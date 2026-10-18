@@ -49,10 +49,7 @@ import { DesktopAppActivationCoordinator } from "../components/desktop/DesktopAp
 import { DesktopWebLinkCoordinator } from "../components/desktop/DesktopWebLinkCoordinator";
 import { RunningThreadKeepAlive } from "../components/desktop/RunningThreadKeepAlive";
 import { ProviderUpdateLaunchNotification } from "../components/ProviderUpdateLaunchNotification";
-<<<<<<< a40d32fdc0
-=======
 import { DesktopUpdateLaunchNotice } from "../components/sidebar/updateEverythingRun";
->>>>>>> 0bf265e2ba
 import { LegacyThreadMigrationToast } from "../components/LegacyThreadMigrationToast";
 import { ThreadNotificationCoordinator } from "../components/ThreadNotificationCoordinator";
 import { ReopenClosedViewShortcut } from "../components/ReopenClosedViewShortcut";
@@ -170,13 +167,6 @@ function RootRouteView() {
     authGateState.status === "hosted-static",
   );
 
-<<<<<<< a40d32fdc0
-  useEffect(() => {
-    if (pathname === "/welcome") {
-      returningFromWelcomeRef.current = true;
-    }
-  }, [pathname]);
-
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       syncBrowserChromeTheme();
@@ -187,9 +177,6 @@ function RootRouteView() {
   }, [pathname]);
 
   if (pathname === "/pair" || pathname === "/connect-agent") {
-=======
-  if (pathname === "/pair" || pathname === "/connect" || pathname === "/connect-agent") {
->>>>>>> 0bf265e2ba
     return (
       <>
         <DocumentTitleSync />
@@ -286,10 +273,7 @@ function RootRouteView() {
             <EventRouter skipInitialBootstrapNavigation={returningFromWelcome} />
           ) : null}
           {primaryEnvironmentAuthenticated ? <ProviderUpdateLaunchNotification /> : null}
-<<<<<<< a40d32fdc0
-=======
           {isElectron ? <DesktopUpdateLaunchNotice /> : null}
->>>>>>> 0bf265e2ba
           {appShell}
           {/* Above the router: a theme draft is judged by walking the app, so the
               editor has to survive navigation away from settings. */}
@@ -436,13 +420,9 @@ function HostedStaticEnvironmentBootstrap() {
 function RootRouteErrorView({ error }: ErrorComponentProps) {
   const router = useRouter();
   const message = errorMessage(error);
-<<<<<<< a40d32fdc0
-  const report = errorReport(error, window.location.pathname);
-=======
   // Router pathname rather than window.location: desktop uses hash history, where the window path is always "/".
   const pathname = useLocation({ select: (location) => location.pathname });
   const report = errorReport(error, pathname);
->>>>>>> 0bf265e2ba
 
   return (
     <StandalonePage tone="error">
@@ -511,30 +491,6 @@ function errorDetails(error: unknown): string {
   }
 }
 
-<<<<<<< a40d32fdc0
-=======
-const MAX_ERROR_CAUSE_DEPTH = 5;
-
-/**
- * Takes the pathname only so tokens in the query never land on the clipboard.
- */
-function errorReport(error: unknown, pathname: string): string {
-  const lines = [
-    `${APP_DISPLAY_NAME} ${APP_VERSION}`,
-    `Path: ${pathname}`,
-    `Time: ${new Date().toISOString()}`,
-    "",
-    errorDetails(error),
-  ];
-  let cause = error instanceof Error ? error.cause : undefined;
-  for (let depth = 0; cause !== undefined && depth < MAX_ERROR_CAUSE_DEPTH; depth += 1) {
-    lines.push("", "Caused by:", errorDetails(cause));
-    cause = cause instanceof Error ? cause.cause : undefined;
-  }
-  return lines.join("\n");
-}
-
->>>>>>> 0bf265e2ba
 function AuthenticatedTracingBootstrap() {
   useEffect(() => {
     void configureClientTracing();

@@ -1,12 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * The server's implementation of `ProviderHost.ProviderHost`, the only server surface
- * provider drivers and adapters may use.
- *
- * @module provider/ProviderHostLive
- */
-=======
->>>>>>> 0bf265e2ba
 import * as ProviderHost from "@d4research/provider-core/server/ProviderHost";
 import { ProviderCredentialError } from "@d4research/provider-core/server/errors";
 import * as Crypto from "effect/Crypto";

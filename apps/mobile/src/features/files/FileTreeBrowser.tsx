@@ -1,12 +1,7 @@
 import { LegendList } from "@legendapp/list/react-native";
 import type { ProjectEntry } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { AppActivityIndicator } from "../../components/AppActivityIndicator";
-import { SymbolView } from "../../components/AppSymbol";
-=======
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { SymbolView } from "../../components/ui/AppSymbol";
->>>>>>> 0bf265e2ba
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, Pressable, RefreshControl, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

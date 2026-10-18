@@ -1,3 +1,7 @@
+import {
+  NewTaskEnvironmentPickerRouteScreen,
+  NewTaskBranchPickerRouteScreen,
+} from "./features/threads/NewTaskContextPickerScreens";
 import { ComponentCatalogScreen } from "./features/development/ComponentCatalogScreen";
 import { PullRequestGuideStopScreen } from "./features/pull-requests/guide/PullRequestGuideScreen";
 import { PullRequestInlineCommentScreen } from "./features/pull-requests/PullRequestInlineCommentScreen";
@@ -407,11 +411,6 @@ const SettingsContentStack = createV5SheetStackNavigator({
   },
 });
 
-<<<<<<< a40d32fdc0
-// The outer stack never owns visible chrome. Settings routes render inside a
-// nested stack whose native header remains mounted.
-=======
->>>>>>> 0bf265e2ba
 // Keeping bar visibility invariant avoids iOS 26's headerless-to-headered jump.
 const SettingsSheetStack = createV5SheetStackNavigator({
   initialRouteName: "SettingsContent",
@@ -429,17 +428,6 @@ const SettingsSheetStack = createV5SheetStackNavigator({
         </SettingsEnvironmentFilterProvider>
       ),
     }),
-<<<<<<< a40d32fdc0
-=======
-    SettingsAuth: createNativeStackScreen({
-      screen: SettingsAuthRouteScreen,
-      linking: "auth",
-    }),
-    SettingsWaitlist: createNativeStackScreen({
-      screen: SettingsAuthRouteScreen,
-      linking: "waitlist",
-    }),
->>>>>>> 0bf265e2ba
   },
 });
 
@@ -474,10 +462,8 @@ const NewTaskSheetStack = createNativeStackNavigator({
         title: "",
       },
     }),
-<<<<<<< a40d32fdc0
     // The same file view the thread composer pushes. A draft has no thread, so it names its
     // own workspace through route params instead of resolving one from a selected thread.
-=======
     NewTaskEnvironment: createNativeStackScreen({
       screen: NewTaskEnvironmentPickerRouteScreen,
       linking: "draft/environment",
@@ -492,7 +478,6 @@ const NewTaskSheetStack = createNativeStackNavigator({
         title: "Branch",
       },
     }),
->>>>>>> 0bf265e2ba
     NewTaskFile: createNativeStackScreen({
       screen: ThreadFileScreen,
       linking: "draft/files/:path*",
@@ -599,11 +584,7 @@ function RootStackLayout(props: {
   const pathname = path.startsWith("/") ? path : `/${path}`;
   const workspaceLocation = workspaceLocationFromState(props.state);
   useAgentNotificationNavigation(workspaceLocation.pathname);
-<<<<<<< a40d32fdc0
   // Launcher app shortcuts: routes shortcut taps and tracks opened threads.
-=======
-  useConnectOnboardingNavigation();
->>>>>>> 0bf265e2ba
   useAppShortcuts(props.state);
   useEffect(() => {
     const topRouteName = props.state.routes[props.state.index]?.name;

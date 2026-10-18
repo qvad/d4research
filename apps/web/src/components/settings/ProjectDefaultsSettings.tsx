@@ -10,19 +10,6 @@ import { useNavigate } from "@tanstack/react-router";
 
 import { mergeEnvironmentSettings } from "../../hooks/useSettings";
 import { getCustomModelOptionsByInstance } from "../../modelSelection";
-<<<<<<< a40d32fdc0
-
-import { applyProviderInstanceSettings } from "../../providerInstances";
-
-import { deriveProviderInstanceEntries } from "../../providerInstances";
-
-import { resolveDefaultProviderModelSelection } from "../../providerInstances";
-
-import { sortProviderInstanceEntries } from "../../providerInstances";
-
-import { useEnvironments } from "../../state/environments";
-
-=======
 import {
   applyProviderInstanceSettings,
   deriveProviderInstanceEntries,
@@ -30,7 +17,6 @@ import {
   sortProviderInstanceEntries,
 } from "../../providerInstances";
 import { useEnvironmentProviders, useEnvironments } from "../../state/environments";
->>>>>>> 0bf265e2ba
 import { EMPTY_SERVER_PROVIDERS } from "../../state/server";
 import { resolveEnvModeLabel, WORKTREE_SUBMODULES_LABELS } from "../BranchToolbar.logic";
 import { ProviderModelPicker } from "../chat/ProviderModelPicker";

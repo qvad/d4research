@@ -1,19 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * The client half of a provider package.
- *
- * Every provider package exports a `ProviderClientDefinition` from its
- * `./client` entry point. Clients render settings, labels, and badges from
- * these definitions plus the server's `ServerProvider` snapshots, so a new
- * provider needs no per-driver branches in web or mobile.
- *
- * Definitions are browser- and React Native-safe: plain data and Effect
- * schemas, no platform UI imports.
- *
- * @module provider-core/client
- */
-=======
->>>>>>> 0bf265e2ba
 import type { ProviderDriverKind } from "@d4research/contracts";
 import type * as Schema from "effect/Schema";
 

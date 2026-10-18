@@ -1,13 +1,7 @@
 import { act, useEffect, useSyncExternalStore } from "react";
-<<<<<<< a40d32fdc0:apps/web/src/components/device/DeviceStreamView.test.tsx
-import { create, type ReactTestRenderer } from "react-test-renderer";
-import { EnvironmentId } from "@d4research/contracts";
-import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
-=======
 import { createRoot, type Root } from "react-dom/client";
 import { EnvironmentId } from "@d4research/contracts";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vite-plus/test";
->>>>>>> 0bf265e2ba:apps/web/src/components/device/DeviceStreamView.browser.test.tsx
 
 const accessStore = {
   value: { httpBase: "http://test", wsBase: "ws://test", query: {}, credentials: true },

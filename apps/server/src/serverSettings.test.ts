@@ -1,3 +1,4 @@
+// @effect-diagnostics preferSchemaOverJson:off - These tests construct and inspect raw JSON wire fixtures independently of production codecs.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   DEFAULT_SERVER_SETTINGS,
@@ -647,13 +648,8 @@ it.layer(NodeServices.layer)("server settings", (it) => {
         });
         const change = Option.getOrUndefined(yield* Stream.runHead(changes));
         const raw = yield* fileSystem.readFileString(serverConfig.settingsPath);
-<<<<<<< a40d32fdc0
         // Inspect raw persisted JSON before schema decoding can apply defaults.
         const persisted = (yield* decodeJsonRecord(raw)) as Record<string, unknown>;
-=======
-
-        const persisted = JSON.parse(raw) as Record<string, unknown>;
->>>>>>> 0bf265e2ba
 
         assert.strictEqual(next.sidebarAutoSettleAfterDays, null);
         assert.isFalse(next.sidebarAutoSettleOnMerge);
@@ -1072,7 +1068,6 @@ it.layer(NodeServices.layer)("server settings", (it) => {
           config: {},
         },
       });
-<<<<<<< a40d32fdc0
       // Legacy adapters still read the provider map; the new instances coexist with it.
       const persisted = yield* decodeJsonRecord(
         yield* fileSystem.readFileString(serverConfig.settingsPath),
@@ -1081,11 +1076,6 @@ it.layer(NodeServices.layer)("server settings", (it) => {
         codex: { binaryPath: "/opt/guard/bin/codex" },
         claudeAgent: { enabled: false },
       });
-=======
-
-      const persisted = JSON.parse(yield* fileSystem.readFileString(serverConfig.settingsPath));
-      assert.isUndefined(persisted.providers);
->>>>>>> 0bf265e2ba
       assert.equal(persisted.addProjectBaseDirectory, "~/Development");
       assert.deepNestedPropertyVal(persisted, "providerInstances.codex", {
         driver: "codex",
@@ -1671,17 +1661,15 @@ it.layer(NodeServices.layer)("server settings", (it) => {
         "apiKey",
         "legacy-api-key",
       );
-<<<<<<< a40d32fdc0
       assert.notInclude(yield* fs.readFileString(config.settingsPath), "legacy-api-key");
       assert.notInclude(
         yield* encodeJson(ServerSettingsModule.redactServerSettingsForClient(saved)),
         "legacy-api-key",
-=======
+      );
       assert.propertyVal(
         saved.providerInstances[opencode]?.config,
         "serverPassword",
         "legacy-password",
->>>>>>> 0bf265e2ba
       );
       const client = ServerSettingsModule.redactServerSettingsForClient(saved);
       for (const value of ["legacy-api-key", "legacy-password"]) {

@@ -1,9 +1,4 @@
 import type { ConnectionCatalogEntry } from "@d4research/client-runtime/connection";
-<<<<<<< a40d32fdc0
-import type { ServerConfig } from "@d4research/contracts";
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import {
   useEnvironmentProviders,

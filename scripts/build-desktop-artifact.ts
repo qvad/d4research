@@ -17,10 +17,6 @@ import {
 
 import { fromYaml } from "@d4research/shared/schemaYaml";
 import * as HostProcess from "@d4research/shared/HostProcess";
-<<<<<<< a40d32fdc0
-=======
-import { clerkFrontendApiHostnameFromPublishableKey } from "@d4research/shared/relayAuth";
->>>>>>> 0bf265e2ba
 import { resolveSpawnCommand } from "@d4research/shared/shell";
 import rootPackageJson from "../package.json" with { type: "json" };
 import desktopPackageJson from "../apps/desktop/package.json" with { type: "json" };
@@ -2568,14 +2564,10 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
         readonly entitlementsPath: string;
         readonly provisioningProfilePath: string;
       }
-<<<<<<< a40d32fdc0
     | undefined = undefined,
   // Windows only, and false when no Linux CLI archive was handed to the build:
   // staging skips the archive in that case, and listing a resource whose
   // source file was never written fails the electron-builder step.
-=======
-    | undefined,
->>>>>>> 0bf265e2ba
   wslRuntimeBundled = false,
   arch?: typeof BuildArch.Type,
 ) {
@@ -2705,15 +2697,11 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       icon: "icons",
       category: "Development",
       synopsis: "Desktop GUI for coding agents",
-<<<<<<< a40d32fdc0
       // Required by the .deb control file.
       maintainer: "DIMAGGI",
       // electron-builder turns these into MimeType=x-scheme-handler/<scheme>;
       // in the .desktop entry (Exec already gets %U), so browsers can hand
       // t3code:// OAuth callbacks to the app.
-=======
-      maintainer: "T3 Tools <hello@t3.codes>",
->>>>>>> 0bf265e2ba
       protocols: [
         {
           name: "d4research",
@@ -3642,14 +3630,9 @@ const buildDesktopArtifact = Effect.fn("buildDesktopArtifact")(function* (
     packageManager: rootPackageJson.packageManager,
     description: "d4research desktop build",
     license: "MIT",
-<<<<<<< a40d32fdc0
     // Required by the .deb control file.
     homepage: "https://github.com/dimaggi-ai/d4research",
     author: "DIMAGGI",
-=======
-    homepage: "https://t3.codes",
-    author: "T3 Tools",
->>>>>>> 0bf265e2ba
     main: "apps/desktop/dist-electron/boot.cjs",
     build: yield* createBuildConfig(
       options.platform,

@@ -2,11 +2,6 @@ import { useEffect, useState } from "react";
 
 import { isMacPlatform } from "../lib/utils";
 
-<<<<<<< a40d32fdc0
-// A released hold hint lingers for the original hold duration. Double-press
-// hints disappear as their acceptance window closes.
-=======
->>>>>>> 0bf265e2ba
 const HOLD_HINT_LINGER_MS = 1200;
 
 export function QuitHoldOverlay() {

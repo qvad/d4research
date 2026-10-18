@@ -4,11 +4,7 @@ import {
   type EnvironmentConnectionPhase,
   type EnvironmentConnectionPresentation,
 } from "@d4research/client-runtime/connection";
-<<<<<<< a40d32fdc0
-import { SymbolView } from "../../components/AppSymbol";
-=======
 import { SymbolView } from "../../components/ui/AppSymbol";
->>>>>>> 0bf265e2ba
 import { Pressable, View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";

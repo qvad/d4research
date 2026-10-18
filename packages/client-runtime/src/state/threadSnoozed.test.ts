@@ -1,9 +1,4 @@
 // @effect-diagnostics globalDate:off -- Tests exercise local calendar snooze boundaries.
-<<<<<<< a40d32fdc0
-=======
-import { ThreadId } from "@d4research/contracts";
-import { TurnId } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { describe, expect, it } from "vite-plus/test";
 
 import {

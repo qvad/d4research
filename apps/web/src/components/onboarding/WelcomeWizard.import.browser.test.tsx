@@ -8,14 +8,9 @@ import {
   type AuthEnvironmentScope,
   type AuthSessionState,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0:apps/web/src/components/onboarding/WelcomeWizard.import.test.tsx
-import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
-import { act, create, type ReactTestInstance, type ReactTestRenderer } from "react-test-renderer";
-=======
 import { AsyncResult, Atom } from "effect/reactivity";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
->>>>>>> 0bf265e2ba:apps/web/src/components/onboarding/WelcomeWizard.import.browser.test.tsx
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";
@@ -43,26 +38,6 @@ const state = vi.hoisted(() => ({
   refreshScan: vi.fn(),
 }));
 
-<<<<<<< a40d32fdc0:apps/web/src/components/onboarding/WelcomeWizard.import.test.tsx
-vi.mock("../../connection/runtime", () => ({ connectionAtomRuntime: undefined }));
-vi.mock("@d4research/client-runtime/state/session", () => ({
-  createEnvironmentSessionAtoms: () => ({
-    sessionStateAtom: (id: EnvironmentId) => state.sessions.get(id)!,
-  }),
-}));
-vi.mock("../../rpc/atomRegistry", () => ({
-  get appAtomRegistry() {
-    return state.registry;
-  },
-}));
-vi.mock("../../hooks/useTheme", () => ({ mountOnboardingTheme: () => () => {} }));
-vi.mock("../../hooks/useLocalStorage", () => ({ useLocalStorage: () => [false, () => {}] }));
-vi.mock("../../hooks/useCopyToClipboard", () => ({
-  useCopyToClipboard: () => ({ copyToClipboard: vi.fn(), copied: false }),
-}));
-vi.mock("../../cloud/publicConfig", () => ({ hasCloudPublicConfig: () => false }));
-vi.mock("../../onboarding/firstRun", () => ({
-=======
 // Session grants come from per-test atoms so a test can revoke or regrant mid-flow; the
 // real scope checks in ~/state/session read them through the app registry, which the
 // wizard is also rendered with.
@@ -76,13 +51,8 @@ vi.mock(import("@d4research/client-runtime/state/session"), async (original) => 
     })) as never,
   };
 });
-vi.mock(import("../../cloud/publicConfig"), async (original) => ({
-  ...(await original()),
-  hasCloudPublicConfig: () => false,
-}));
 vi.mock(import("../../onboarding/firstRun"), async (original) => ({
   ...(await original()),
->>>>>>> 0bf265e2ba:apps/web/src/components/onboarding/WelcomeWizard.import.browser.test.tsx
   useCompleteOnboarding: () => state.completeOnboarding,
 }));
 vi.mock(import("../../state/environments"), async (original) => {

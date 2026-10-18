@@ -25,10 +25,7 @@ import {
   resolveThreadCurrentPullRequestLink,
   resolveThreadPullRequestChains,
   type ThreadPullRequestBadge,
-<<<<<<< a40d32fdc0
-=======
   visibleThreadPullRequests,
->>>>>>> 0bf265e2ba
 } from "@d4research/shared/threadPullRequests";
 import { useRender } from "@base-ui/react/use-render";
 import {

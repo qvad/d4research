@@ -61,15 +61,6 @@ export function createAppUpdateDeferral(): AppUpdateDeferral {
 const appUpdateDeferral = createAppUpdateDeferral();
 
 interface AppUpdateCheckOptions {
-<<<<<<< a40d32fdc0
-  /**
-   * "background" (default) installs silently at the next backgrounding,
-   * asking only if the app then stays foregrounded so long that the install
-   * never gets its chance. "immediate" restarts as the download
-   * lands — reserved for flows where the user explicitly requested the update.
-   */
-=======
->>>>>>> 0bf265e2ba
   readonly applyMode?: "background" | "immediate";
   readonly client?: AppUpdateClient;
   readonly deferral?: AppUpdateDeferral;

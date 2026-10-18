@@ -4,15 +4,10 @@ import {
   ProviderInstanceId,
   type ServerProvider,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0:apps/web/src/components/chat/ProviderModelPicker.test.tsx
-import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vite-plus/test";
-=======
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
->>>>>>> 0bf265e2ba:apps/web/src/components/chat/ProviderModelPicker.browser.test.tsx
 import { deriveProviderInstanceEntries } from "../../providerInstances";
 import { ProviderModelPicker } from "./ProviderModelPicker";
 import { type ModelEsque } from "./providerIconUtils";
@@ -89,32 +84,6 @@ describe("ProviderModelPicker", () => {
     expect(label).not.toContain("Unavailable");
   });
 
-<<<<<<< a40d32fdc0:apps/web/src/components/chat/ProviderModelPicker.test.tsx
-  it("shows a missing model slug for a custom OpenCode instance", () => {
-    const markup = renderPicker({
-      instanceId: "team_runtime",
-      driver: "opencode",
-      model: "openrouter/missing-model",
-      options: [{ slug: "openrouter/fallback", name: "Fallback model" }],
-    });
-
-    expect(markup).toContain("openrouter/missing-model");
-    expect(markup).not.toContain("Fallback model");
-  });
-
-  it.each(["opencode", "antigravity"])(
-    "keeps the selected model label when the %s account catalog does not contain it",
-    (driver) => {
-      const markup = renderPicker({
-        instanceId: "team_runtime",
-        driver,
-        model: "missing-model",
-        options: [{ slug: "fallback", name: "Fallback model" }],
-      });
-
-      expect(markup).toContain("missing-model");
-      expect(markup).not.toContain("Fallback model");
-=======
   it.each(["", ANTIGRAVITY_DEFAULT_MODEL])(
     "shows a choice prompt before Antigravity has an account catalog for %s",
     async (model) => {
@@ -127,7 +96,6 @@ describe("ProviderModelPicker", () => {
 
       expect(label).toContain("Choose model");
       expect(label).not.toContain(ANTIGRAVITY_DEFAULT_MODEL);
->>>>>>> 0bf265e2ba:apps/web/src/components/chat/ProviderModelPicker.browser.test.tsx
     },
   );
 
@@ -150,20 +118,6 @@ describe("ProviderModelPicker", () => {
     },
   );
 
-<<<<<<< a40d32fdc0:apps/web/src/components/chat/ProviderModelPicker.test.tsx
-  it.each(["", ANTIGRAVITY_DEFAULT_MODEL])(
-    "shows a choice prompt before Antigravity has an account catalog for %s",
-    (model) => {
-      const markup = renderPicker({
-        instanceId: "antigravity",
-        driver: "antigravity",
-        model,
-        options: [],
-      });
-
-      expect(markup).toContain("Choose model");
-      expect(markup).not.toContain(ANTIGRAVITY_DEFAULT_MODEL);
-=======
   it.each(["opencode", "antigravity"])(
     "keeps the selected model label when the %s account catalog does not contain it",
     async (driver) => {
@@ -176,7 +130,6 @@ describe("ProviderModelPicker", () => {
 
       expect(label).toContain("missing-model");
       expect(label).not.toContain("Fallback model");
->>>>>>> 0bf265e2ba:apps/web/src/components/chat/ProviderModelPicker.browser.test.tsx
     },
   );
   it.each(["codex", "claudeAgent", "cursor", "grok"])(

@@ -1,14 +1,10 @@
-<<<<<<< a40d32fdc0
-import { shouldRetargetThreadPullRequestPanel } from "./ChatView.logic";
-import { findRecordedWorktreeSetup, resolveVisibleWorktreeSetup } from "./ChatView.logic";
-=======
 import {
+  shouldRetargetThreadPullRequestPanel,
   findRecordedWorktreeSetup,
   isThreadWokeUnseen,
   mergeDirectPreviewAnnotation,
   resolveVisibleWorktreeSetup,
 } from "./ChatView.logic";
->>>>>>> 0bf265e2ba
 import {
   recallCheckoutIsRepo,
   rememberCheckoutIsRepo,

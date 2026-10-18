@@ -1,3 +1,4 @@
+// @effect-diagnostics preferSchemaOverJson:off - These tests construct and inspect raw JSON wire fixtures independently of production codecs.
 import { SourceControlProviderKind } from "@d4research/contracts";
 import { limitRecoveryCommand } from "./UsageLimitRecoveryWorker.ts";
 import * as McpProviderSessions from "@d4research/provider-core/server/McpProviderSessions";

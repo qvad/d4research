@@ -25,10 +25,7 @@ import type {
   ProviderOptionDescriptor,
   ServerProviderModel,
   ServerProviderSkill,
-<<<<<<< a40d32fdc0
   ServerProviderUsage,
-=======
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import { PREFERRED_DEFAULT_CODEX_MODELS, ServerSettingsError } from "@d4research/contracts";
 
@@ -416,7 +413,6 @@ export function buildCodexInitializeParams(): CodexSchema.V1InitializeParams {
   };
 }
 
-<<<<<<< a40d32fdc0
 function makeCodexUsageStatus(
   support: Exclude<ServerProviderUsage["support"], "supported">,
   checkedAt: string,
@@ -485,8 +481,6 @@ export function mapCodexRateLimits(
  * the caller's scope closes. Shared by the status probe, the skills probe,
  * and account-level requests such as reset-credit redemption.
  */
-=======
->>>>>>> 0bf265e2ba
 export const withCodexAppServerClient = Effect.fn("withCodexAppServerClient")(function* (input: {
   readonly binaryPath: string;
   readonly homePath?: string | undefined;

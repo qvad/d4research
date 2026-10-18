@@ -1,4 +1,3 @@
-<<<<<<< a40d32fdc0
 /**
  * A review being written, held until it is sent.
  *
@@ -12,9 +11,6 @@ import type {
   PullRequestRef,
   PullRequestReviewCommentDraft,
 } from "@d4research/contracts";
-=======
-import type { PullRequestRef, PullRequestReviewCommentDraft } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { create } from "zustand";
 
 export type PendingReviewComment = PullRequestReviewCommentDraft & { readonly id: string };

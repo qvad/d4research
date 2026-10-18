@@ -11,10 +11,7 @@ import {
   type ThreadLinkedPullRequest,
 } from "@d4research/contracts";
 import { makeDrainableWorker } from "@d4research/shared/DrainableWorker";
-<<<<<<< a40d32fdc0
-=======
 import * as NodeSqliteClient from "@d4research/shared/nodeSqliteClient";
->>>>>>> 0bf265e2ba
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Crypto from "effect/Crypto";

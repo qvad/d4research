@@ -1,8 +1,5 @@
 import type { PreviewAnnotationPayload } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
 import { buildElementContextBlock, normalizeElementContextSelection } from "./elementContext";
-=======
->>>>>>> 0bf265e2ba
 
 import { dataUrlToFile } from "./imageCompression";
 

@@ -1,12 +1,11 @@
-<<<<<<< a40d32fdc0
-import type { EnvironmentId, PullRequestRef } from "@d4research/contracts";
-import { useMemo } from "react";
-=======
 import { useAtomValue } from "@effect/atom-react";
-import { ThreadPullRequestLink, type EnvironmentId, type PullRequestRef } from "@d4research/contracts";
+import {
+  ThreadPullRequestLink,
+  type EnvironmentId,
+  type PullRequestRef,
+} from "@d4research/contracts";
 import { Atom } from "effect/reactivity";
 import * as Schema from "effect/Schema";
->>>>>>> 0bf265e2ba
 import {
   savedPullRequestStack,
   pullRequestStackView,

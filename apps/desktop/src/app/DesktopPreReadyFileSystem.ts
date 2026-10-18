@@ -33,13 +33,6 @@ const syncFs = <A>(method: string, path: string, run: () => A) =>
   });
 
 /**
-<<<<<<< a40d32fdc0
- * A synchronous FileSystem for startup work that runs before Electron's ready.
- * Electron emits ready as startup yields to the event loop. Only the
- * operations userData resolution needs are implemented.
- *
-=======
->>>>>>> 0bf265e2ba
  * @public Service construction is part of the canonical Effect module API.
  */
 export const make = FileSystem.makeNoop({

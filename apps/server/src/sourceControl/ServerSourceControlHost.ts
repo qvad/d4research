@@ -1,12 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * The server's implementation of `SourceControlHost.SourceControlHost`, the only server surface
- * source control provider packages may use.
- *
- * @module sourceControl/ServerSourceControlHost
- */
-=======
->>>>>>> 0bf265e2ba
 import * as SourceControlHost from "@d4research/source-control-core/server/SourceControlHost";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

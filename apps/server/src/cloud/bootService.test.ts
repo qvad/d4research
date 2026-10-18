@@ -772,15 +772,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(commands.some((command) => command.startsWith("systemctl "))).toBe(false);
       // A bootout can block up to the plist's 90s ExitTimeOut; the runner's
       // 60s default would cancel it and let bootstrap race a loaded job.
-<<<<<<< a40d32fdc0
       expect(
         timeouts.get("launchctl bootout --wait gui/501/ai.dimaggi.d4research.service"),
       ).toEqual(Duration.seconds(120));
-=======
-      expect(timeouts.get("launchctl bootout --wait gui/501/ai.dimaggi.d4research.service")).toEqual(
-        Duration.seconds(120),
-      );
->>>>>>> 0bf265e2ba
     }),
   );
 

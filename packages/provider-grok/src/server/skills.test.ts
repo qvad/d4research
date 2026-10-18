@@ -145,13 +145,8 @@ describe("discoverGrokSkills", () => {
     }),
   );
 
-<<<<<<< a40d32fdc0
   it.effect("spawns in the configured cwd and recovers a failed probe", () => {
-    const spawnCwds: Array<string | undefined> = [];
-=======
-  it.effect("spawns in the configured cwd and rejects a failed probe", () => {
     const spawnOptions: Array<ChildProcess.CommandOptions | undefined> = [];
->>>>>>> 0bf265e2ba
     const stdout = inspectPayload([
       {
         name: "kept",

@@ -1,19 +1,8 @@
-<<<<<<< a40d32fdc0
 import { CONFIGURED_LOCAL_SERVER_URLS_MAX_ITEMS } from "@d4research/contracts";
 import { PREVIEW_URL_MAX_LENGTH } from "@d4research/contracts";
 import { isLoopbackHost } from "@d4research/shared/preview";
 import type { DiscoveredLocalServer, EnvironmentId, ThreadId } from "@d4research/contracts";
 import { useMemo } from "react";
-=======
-import {
-  CONFIGURED_LOCAL_SERVER_URLS_MAX_ITEMS,
-  PREVIEW_URL_MAX_LENGTH,
-  type DiscoveredLocalServer,
-  type EnvironmentId,
-  type ThreadId,
-} from "@d4research/contracts";
-import { isLoopbackHost } from "@d4research/shared/preview";
->>>>>>> 0bf265e2ba
 
 import { previewEnvironment } from "./state/preview";
 import { useEnvironmentQuery } from "./state/query";
@@ -50,15 +39,19 @@ export function boundConfiguredLocalServerUrls(
 
 export function useDiscoveredPorts(
   environmentId: EnvironmentId | null,
+  configuredUrls?: ReadonlyArray<string>,
 ): ReadonlyArray<DiscoveredLocalServer> {
+  return useDiscoveredPortsState(environmentId, configuredUrls).servers;
+}
+
+export function useDiscoveredPortsState(
+  environmentId: EnvironmentId | null,
+  configuredUrls?: ReadonlyArray<string>,
+): DiscoveredPortsState {
+  const boundedConfiguredUrls = boundConfiguredLocalServerUrls(configuredUrls);
   const query = useEnvironmentQuery(
     environmentId === null
       ? null
-<<<<<<< a40d32fdc0
-      : previewEnvironment.discoveredServers({ environmentId, input: {} }),
-  );
-  return query.data?.servers ?? EMPTY_PORTS;
-=======
       : previewEnvironment.discoveredServers({
           environmentId,
           input: boundedConfiguredUrls.length ? { configuredUrls: boundedConfiguredUrls } : {},
@@ -68,7 +61,6 @@ export function useDiscoveredPorts(
     servers: query.data?.servers ?? EMPTY_PORTS,
     configuredUrlProbing: query.data?.configuredUrlProbing === true,
   };
->>>>>>> 0bf265e2ba
 }
 
 export function useThreadDiscoveredPorts(input: {

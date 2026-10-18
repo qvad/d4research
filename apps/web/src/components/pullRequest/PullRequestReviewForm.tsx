@@ -1,19 +1,9 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-<<<<<<< a40d32fdc0
-/**
- * The review half of the floating composer: the summary and the verdict that sends it, together
- * with whatever line comments the review is holding. The count of those lives on the composer's
- * trigger and mode toggle, and each pending card can be dropped from the diff, so neither is
- * repeated here. The popover around it belongs to PullRequestComposer.
- */
 import type {
   EnvironmentId,
   PullRequestRef,
   PullRequestReviewVerdict,
 } from "@d4research/contracts";
-=======
-import type { EnvironmentId, PullRequestRef, PullRequestReviewVerdict } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { CheckIcon, MessageSquareIcon, XCircleIcon } from "lucide-react";
 import { useState, type ReactNode, type RefObject } from "react";
 

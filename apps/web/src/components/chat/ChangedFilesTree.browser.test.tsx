@@ -44,6 +44,9 @@ describe("ChangedFilesCard", () => {
   it("summarizes a single file with a singular label", async () => {
     await render(
       <ChangedFilesCard
+        expanded
+        showCompactPreview={false}
+        onExpandedChange={() => {}}
         runId={RunId.make("run-1")}
         files={[file("README.md", 2, 1)]}
         allDirectoriesExpanded
@@ -61,6 +64,9 @@ describe("ChangedFilesCard", () => {
     const onOpenTurnDiff = vi.fn();
     await render(
       <ChangedFilesCard
+        expanded
+        showCompactPreview={false}
+        onExpandedChange={() => {}}
         runId={RunId.make("run-1")}
         files={[
           file("apps/web/src/App.tsx", 120, 20),

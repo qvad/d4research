@@ -1,20 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * ClaudeDriver — `ProviderDriver` for the Claude Agent SDK runtime.
- *
- * Mirrors `CodexDriver`: a plain value whose `create()` returns one
- * `ProviderInstance` bundling `snapshot` / `adapter` / `textGeneration`
- * closures captured over the per-instance `ClaudeSettings`.
- *
- * Unlike Codex, the Claude snapshot probe may invoke a secondary probe
- * (`probeClaudeCapabilities`) to read Anthropic account + slash-command
- * metadata. That probe is per-instance and keyed by binary + resolved HOME so
- * two concurrent Claude instances don't cross-contaminate account metadata.
- *
- * @module provider/Drivers/ClaudeDriver
- */
-=======
->>>>>>> 0bf265e2ba
 import { ClaudeSettings, ProviderDriverKind } from "@d4research/contracts";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
@@ -225,9 +208,6 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
         processEnv,
       );
 
-<<<<<<< a40d32fdc0
-      // Start the TTL-gated refresh without delaying provider readiness. The
-      // next check observes a remote manifest after the background fetch lands.
       const checkProvider = catalogService.refreshInBackground
         .pipe(
           Effect.andThen(
@@ -237,7 +217,7 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
                   effectiveConfig,
                   () => Cache.get(capabilitiesProbeCache, capabilitiesCacheKey),
                   processEnv,
-                  cwd,
+                  stateDir,
                   catalog,
                   scopedLimitNames,
                   (version) =>
@@ -247,25 +227,6 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
                       Effect.provideService(Path.Path, path),
                     ),
                 ),
-=======
-      const checkProvider = catalogService.refreshInBackground.pipe(
-        Effect.andThen(
-          modelCatalog.pipe(
-            Effect.flatMap((catalog) =>
-              checkClaudeProviderStatus(
-                effectiveConfig,
-                () => Cache.get(capabilitiesProbeCache, capabilitiesCacheKey),
-                processEnv,
-                stateDir,
-                catalog,
-                scopedLimitNames,
-                (version) =>
-                  ClaudeResetCredits.readClaudeResetCredits(configDir, version).pipe(
-                    Effect.provideService(HttpClient.HttpClient, httpClient),
-                    Effect.provideService(FileSystem.FileSystem, fileSystem),
-                    Effect.provideService(Path.Path, path),
-                  ),
->>>>>>> 0bf265e2ba
               ),
               Effect.map(stampIdentity),
             ),

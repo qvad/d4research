@@ -1,13 +1,8 @@
-<<<<<<< a40d32fdc0
-import { pullRequestHostOf, type ScopedThreadRef } from "@d4research/contracts";
-import { sourceControlClients } from "@d4research/client-runtime/source-control-clients";
-=======
 import type { ScopedThreadRef } from "@d4research/contracts";
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
 } from "@d4research/client-runtime/pull-request-link-input";
->>>>>>> 0bf265e2ba
 import { useAtomValue } from "@effect/atom-react";
 import { settlePromise, squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
 import { useEffect, useRef, useState } from "react";

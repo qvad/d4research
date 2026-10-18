@@ -1,15 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { PendingThreadRequests } from "@d4research/client-runtime/state/thread-requests";
 import type { EnvironmentThread } from "@d4research/client-runtime/state/shell";
-<<<<<<< a40d32fdc0
 import type {
   EnvironmentId,
   OrchestrationV2ThreadProjection,
   ThreadId,
 } from "@d4research/contracts";
-=======
-import type { EnvironmentId, OrchestrationV2ThreadProjection, ThreadId } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { Atom } from "effect/reactivity";
 
 import { environmentThreadDetails, useEnvironmentThread } from "./threads";

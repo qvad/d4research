@@ -1,12 +1,4 @@
 // @effect-diagnostics globalDate:off -- Usage windows are calendar days in the viewer's zone, derived from wall-clock "now" via Intl.
-<<<<<<< a40d32fdc0
-/**
- * Display formatting for the usage page.
- *
- * @module usageFormat
- */
-=======
->>>>>>> 0bf265e2ba
 import { UsageDay, type UsageResolution, type UsageSummaryInput } from "@d4research/contracts";
 
 import type { UsageContractMismatch } from "./usageMerge.ts";

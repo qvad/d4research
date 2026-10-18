@@ -6,10 +6,6 @@ import {
   type EnvironmentId,
   sessionGrantsScope,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

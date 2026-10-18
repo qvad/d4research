@@ -18,13 +18,7 @@ import {
 import * as ServerConfig from "../config.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
-<<<<<<< a40d32fdc0
-import * as ServerSettings from "../serverSettings.ts";
-import { isFilesystemRoot, managedWorktreesDirectories } from "../worktreesDirectory.ts";
-import * as HostProcess from "@d4research/shared/HostProcess";
-=======
 import * as KnownWorkspaces from "../workspace/KnownWorkspaces.ts";
->>>>>>> 0bf265e2ba
 
 export class ReviewService extends Context.Service<
   ReviewService,

@@ -17,8 +17,6 @@ import * as WorkspaceFileSystem from "./WorkspaceFileSystem.ts";
 import * as WorkspacePaths from "./WorkspacePaths.ts";
 import * as HostProcess from "@d4research/shared/HostProcess";
 import { symlinksSupported } from "@d4research/shared/testing/symlinks";
-<<<<<<< a40d32fdc0
-=======
 
 // Temp folders count as known workspaces unless named as unknown.
 const UNKNOWN_WORKSPACE_PREFIX = "t3code-unknown-workspace-";
@@ -28,7 +26,6 @@ const layerKnownWorkspacesTest = Layer.mock(KnownWorkspaces.KnownWorkspaces)({
       ? Effect.fail(new KnownWorkspaces.UnknownWorkspaceError({ cwd }))
       : Effect.void,
 });
->>>>>>> 0bf265e2ba
 
 const layerProject = WorkspaceFileSystem.layer.pipe(
   Layer.provide(layerKnownWorkspacesTest),

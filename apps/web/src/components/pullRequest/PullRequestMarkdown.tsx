@@ -2,11 +2,7 @@ import { ExternalLinkIcon, PaperclipIcon } from "lucide-react";
 import { markdownImageSourceFragment } from "@d4research/client-runtime/markdown-images";
 import { githubMediaFetchUrl } from "@d4research/shared/githubMedia";
 import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { createContext, useContext, useMemo } from "react";
-=======
 import { createContext, useContext } from "react";
->>>>>>> 0bf265e2ba
 import type { Options as ReactMarkdownOptions } from "react-markdown";
 
 import { useAssetUrlRefresh, useAssetUrlState } from "~/assets/assetUrls";

@@ -7,10 +7,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 
 import { migrationEntries, runMigrations } from "../Migrations.ts";
 import * as NodeSqliteClient from "@d4research/shared/nodeSqliteClient";
-<<<<<<< a40d32fdc0
 import OrchestrationV2 from "./055_OrchestrationV2.ts";
-=======
->>>>>>> 0bf265e2ba
 
 const layer = it.layer(Layer.mergeAll(NodeSqliteClient.layer({ filename: ":memory:" })));
 
@@ -19,13 +16,9 @@ layer("055_OrchestrationV2", (it) => {
     Effect.sync(() => {
       assert.deepStrictEqual(
         migrationEntries.map(([id]) => id),
-<<<<<<< a40d32fdc0
-        Array.from({ length: 68 }, (_, index) => index + 1).filter(
+        Array.from({ length: 70 }, (_, index) => index + 1).filter(
           (id) => ![37, 38, 45, 46].includes(id),
         ),
-=======
-        Array.from({ length: 63 }, (_, index) => index + 1),
->>>>>>> 0bf265e2ba
       );
     }),
   );
@@ -37,7 +30,6 @@ layer("055_OrchestrationV2", (it) => {
 
       const executed = yield* runMigrations();
       assert.deepStrictEqual(executed, [
-<<<<<<< a40d32fdc0
         [62, "OrchestrationV2"],
         [63, "RemoveRedundantProjectionIndexes"],
         [64, "ScheduledTaskWebhooks"],
@@ -45,18 +37,8 @@ layer("055_OrchestrationV2", (it) => {
         [66, "McpAppModelContext"],
         [67, "ThreadSnapshotWindowIndexes"],
         [68, "PullRequestReviewGuides"],
-=======
-        [54, "ProjectionThreadsAutoSettleDisabledAt"],
-        [55, "OrchestrationV2"],
-        [56, "RemoveRedundantProjectionIndexes"],
-        [57, "ScheduledTaskWebhooks"],
-        [58, "WebhookRelayDeliveries"],
-        [59, "McpAppModelContext"],
-        [60, "ThreadSnapshotWindowIndexes"],
-        [61, "PullRequestReviewGuides"],
-        [62, "ThreadFailureLookupIndex"],
-        [63, "DropUnusedV1Projections"],
->>>>>>> 0bf265e2ba
+        [69, "ThreadFailureLookupIndex"],
+        [70, "DropUnusedV1Projections"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
 
@@ -70,7 +52,6 @@ layer("055_OrchestrationV2", (it) => {
         ORDER BY migration_id
       `;
       assert.deepStrictEqual(migrations, [
-<<<<<<< a40d32fdc0
         { migration_id: 54, name: "ProjectionThreadBranchPullRequest" },
         { migration_id: 55, name: "ProjectionThreadsActiveOrderKey" },
         { migration_id: 56, name: "ProjectionThreadPullRequests" },
@@ -86,24 +67,8 @@ layer("055_OrchestrationV2", (it) => {
         { migration_id: 66, name: "McpAppModelContext" },
         { migration_id: 67, name: "ThreadSnapshotWindowIndexes" },
         { migration_id: 68, name: "PullRequestReviewGuides" },
-=======
-        { migration_id: 48, name: "ProjectionThreadBranchPullRequest" },
-        { migration_id: 49, name: "ProjectionThreadsActiveOrderKey" },
-        { migration_id: 50, name: "ProjectionThreadPullRequests" },
-        { migration_id: 51, name: "ProjectionThreadMessageContext" },
-        { migration_id: 52, name: "ProjectionThreadTitleState" },
-        { migration_id: 53, name: "PullRequestFilesViewed" },
-        { migration_id: 54, name: "ProjectionThreadsAutoSettleDisabledAt" },
-        { migration_id: 55, name: "OrchestrationV2" },
-        { migration_id: 56, name: "RemoveRedundantProjectionIndexes" },
-        { migration_id: 57, name: "ScheduledTaskWebhooks" },
-        { migration_id: 58, name: "WebhookRelayDeliveries" },
-        { migration_id: 59, name: "McpAppModelContext" },
-        { migration_id: 60, name: "ThreadSnapshotWindowIndexes" },
-        { migration_id: 61, name: "PullRequestReviewGuides" },
-        { migration_id: 62, name: "ThreadFailureLookupIndex" },
-        { migration_id: 63, name: "DropUnusedV1Projections" },
->>>>>>> 0bf265e2ba
+        { migration_id: 69, name: "ThreadFailureLookupIndex" },
+        { migration_id: 70, name: "DropUnusedV1Projections" },
       ]);
 
       const tables = yield* sql<{ readonly name: string }>`

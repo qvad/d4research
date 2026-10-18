@@ -112,12 +112,8 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
 
       expect((yield* command.uninstall).installedPath).toBeNull();
       expect(yield* fs.exists(link)).toBe(false);
-<<<<<<< a40d32fdc0
       // The launcher itself stays for setup commands.
       expect(yield* fs.exists(path.join(home, ".t3", "bin", "d4research"))).toBe(true);
-=======
-      expect(yield* fs.exists(path.join(home, ".t3", "bin", "t3"))).toBe(true);
->>>>>>> 0bf265e2ba
     }).pipe(Effect.scoped),
   );
 
@@ -152,12 +148,8 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       const command = yield* commandIn({ home });
       const theirs = path.join(home, ".local", "bin", "d4research");
       yield* fs.makeDirectory(path.dirname(theirs), { recursive: true });
-<<<<<<< a40d32fdc0
       yield* fs.writeFileString(theirs, "npm's d4research\n");
       // Even a broken link in the next folder is someone else's.
-=======
-      yield* fs.writeFileString(theirs, "npm's t3\n");
->>>>>>> 0bf265e2ba
       yield* fs.makeDirectory(path.join(home, "bin"), { recursive: true });
       yield* fs.symlink(path.join(home, "gone"), path.join(home, "bin", "d4research"));
 

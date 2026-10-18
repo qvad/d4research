@@ -1,11 +1,8 @@
 import { DeviceToolVersions } from "../device/DeviceToolVersions";
-<<<<<<< a40d32fdc0
-=======
 import { DeviceHostAvailability } from "../device/DeviceHostAvailability";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
->>>>>>> 0bf265e2ba
 import { AuthSettingsWriteScope } from "@d4research/contracts";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { Tooltip, TooltipTrigger, TooltipPopup } from "../ui/tooltip";

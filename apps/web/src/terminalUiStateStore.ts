@@ -1,13 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Single Zustand store for terminal UI state keyed by scoped thread identity.
- *
- * Terminal UI transition helpers are intentionally private to keep the public
- * API constrained to store actions/selectors.
- */
-
-=======
->>>>>>> 0bf265e2ba
 import { parseScopedThreadKey, scopedThreadKey } from "@d4research/client-runtime/environment";
 import { type ScopedThreadRef } from "@d4research/contracts";
 import { create } from "zustand";

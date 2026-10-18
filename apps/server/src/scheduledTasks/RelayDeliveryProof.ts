@@ -1,20 +1,3 @@
-<<<<<<< a40d32fdc0
-=======
-/**
- * The relay's delivery id, receive time and trace context arrive as plain
- * headers, and the webhook URL can also be called directly, so they are only
- * trusted alongside a proof the relay signed with its mint key. A request
- * without a valid proof is handled as a direct request.
- */
-import { RelayHookDeliveryProofPayload } from "@d4research/contracts/relay";
-import {
-  normalizeRelayIssuer,
-  RELAY_HOOK_DELIVERY_HEADER,
-  RELAY_HOOK_DELIVERY_TYP,
-  verifyRelayJwt,
-} from "@d4research/shared/relayJwt";
-import * as Clock from "effect/Clock";
->>>>>>> 0bf265e2ba
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -32,7 +15,6 @@ export class RelayDeliveryProof extends Context.Service<
   }
 >()("d4research/scheduledTasks/RelayDeliveryProof") {}
 
-<<<<<<< a40d32fdc0
 // d4research does not link environments to T3 Connect. Forwarded headers
 // never establish a trusted delivery identity on this release line.
 export const layer = Layer.succeed(
@@ -41,49 +23,3 @@ export const layer = Layer.succeed(
     verify: () => Effect.succeed(Option.none()),
   }),
 );
-=======
-const make = Effect.gen(function* () {
-  const secrets = yield* ServerSecretStore.ServerSecretStore;
-  const environment = yield* ServerEnvironment.ServerEnvironment;
-  const verify: RelayDeliveryProof["Service"]["verify"] = (input) =>
-    Effect.gen(function* () {
-      const proof = input.headers[RELAY_HOOK_DELIVERY_HEADER];
-      const deliveryId = input.headers["x-t3-relay-delivery-id"];
-      const receivedAt = input.headers["x-t3-relay-received-at"];
-      if (proof === undefined || deliveryId === undefined || receivedAt === undefined) {
-        return Option.none();
-      }
-      const publicKey = text(yield* secrets.get(CLOUD_MINT_PUBLIC_KEY));
-      const issuer = Option.orElse(text(yield* secrets.get(RELAY_ISSUER_SECRET)), () =>
-        Option.none<string>(),
-      );
-      const relayUrl = text(yield* secrets.get(RELAY_URL_SECRET));
-      const relayIssuer = Option.isSome(issuer) ? issuer : relayUrl;
-      if (Option.isNone(publicKey) || Option.isNone(relayIssuer)) return Option.none();
-      const environmentId = yield* environment.getEnvironmentId;
-      const payload = yield* verifyRelayJwt({
-        publicKey: publicKey.value,
-        token: proof,
-        typ: RELAY_HOOK_DELIVERY_TYP,
-        issuer: normalizeRelayIssuer(relayIssuer.value),
-        audience: `t3-env:${environmentId}`,
-        nowEpochSeconds: Math.floor((yield* Clock.currentTimeMillis) / 1_000),
-        maxTokenAge: MAX_PROOF_AGE_SECONDS,
-      }).pipe(Effect.map(decodePayload), Effect.orElseSucceed(Option.none));
-      // The proof must name exactly this delivery, so it cannot be lifted onto another one.
-      if (
-        Option.isNone(payload) ||
-        payload.value.environmentId !== environmentId ||
-        payload.value.deliveryId !== deliveryId ||
-        payload.value.receivedAt !== receivedAt ||
-        payload.value.hookId !== input.hookId
-      ) {
-        return Option.none();
-      }
-      return Option.some({ deliveryId, receivedAt });
-    }).pipe(Effect.orElseSucceed(Option.none), Effect.withSpan("webhook.verifyRelayDelivery"));
-  return RelayDeliveryProof.of({ verify });
-});
-
-export const layer = Layer.effect(RelayDeliveryProof, make);
->>>>>>> 0bf265e2ba

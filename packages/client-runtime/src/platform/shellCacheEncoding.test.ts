@@ -1,3 +1,4 @@
+// @effect-diagnostics preferSchemaOverJson:off - These tests construct and inspect raw JSON wire fixtures independently of production codecs.
 import {
   CommandId,
   EnvironmentId,

@@ -1,11 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Azure DevOps's client definition. Browser- and React Native-safe.
- *
- * @module source-control-azure-devops/client/definition
- */
-=======
->>>>>>> 0bf265e2ba
 import { SourceControlProviderKind } from "@d4research/contracts";
 import { canonicalRepositoryKey } from "@d4research/shared/sourceControl";
 import {

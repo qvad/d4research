@@ -1,8 +1,4 @@
-<<<<<<< a40d32fdc0
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-=======
 import { createContext, useContext, useEffect, useState } from "react";
->>>>>>> 0bf265e2ba
 import { type PanelAnimationDurationMs } from "@d4research/contracts/settings";
 
 import { useMediaQuery } from "./hooks/useMediaQuery";

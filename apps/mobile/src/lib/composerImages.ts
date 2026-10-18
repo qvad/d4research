@@ -20,10 +20,7 @@ import {
 } from "./composerAttachmentFiles";
 import { imageMimeType } from "@d4research/shared/image";
 import { videoMimeType } from "@d4research/shared/video";
-<<<<<<< a40d32fdc0
-=======
 import { fitComposerImage, renderPhoto } from "./composerImageFit";
->>>>>>> 0bf265e2ba
 import { beginForegroundHandoff } from "./foreground-handoff";
 import { uuidv4 } from "./uuid";
 import { writeFileAtomically } from "./atomic-file";

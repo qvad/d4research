@@ -7,10 +7,6 @@ import {
   type EditorId,
   type ThreadLinkedPullRequest,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0:apps/web/src/components/ChatMarkdown.permissions.test.tsx
-import { DEFAULT_CLIENT_SETTINGS } from "@d4research/contracts/settings";
-=======
->>>>>>> 0bf265e2ba:apps/web/src/components/ChatMarkdown.permissions.browser.test.tsx
 import { AsyncResult } from "effect/reactivity";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";

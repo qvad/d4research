@@ -1,12 +1,8 @@
-<<<<<<< a40d32fdc0
-import { presentThreadShell } from "@d4research/client-runtime/state/models";
-=======
 import {
   type PendingSubagentRequest,
   presentThreadShell,
 } from "@d4research/client-runtime/state/models";
 import { pendingSubagentRequestsByThread } from "@d4research/client-runtime/state/threads";
->>>>>>> 0bf265e2ba
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@d4research/contracts";

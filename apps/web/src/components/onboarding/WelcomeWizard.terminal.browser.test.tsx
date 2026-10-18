@@ -51,13 +51,6 @@ const state = vi.hoisted(() => ({
   done: vi.fn(),
 }));
 
-<<<<<<< a40d32fdc0:apps/web/src/components/onboarding/WelcomeWizard.terminal.test.tsx
-vi.mock("../../connection/runtime", () => ({ connectionAtomRuntime: undefined }));
-vi.mock("@d4research/client-runtime/state/session", () => ({
-  createEnvironmentSessionAtoms: () => ({
-    sessionStateAtom: (id: EnvironmentId) => state.sessions.get(id)!,
-  }),
-=======
 // Session grants come from per-test atoms so a test can revoke or regrant mid-flow; the
 // real scope checks in ~/state/session read them through the app registry, which the
 // wizard is also rendered with.
@@ -75,7 +68,6 @@ vi.mock(import("../../state/environments"), async (original) => ({
   ...(await original()),
   useEnvironments: (() => ({ environments: [remoteEnvironment] })) as never,
   usePrimaryEnvironment: (() => primaryEnvironment) as never,
->>>>>>> 0bf265e2ba:apps/web/src/components/onboarding/WelcomeWizard.terminal.browser.test.tsx
 }));
 vi.mock(import("../../state/server"), async (original) => {
   const actual = await original();
@@ -116,27 +108,13 @@ vi.mock(import("../../state/entities"), async (original) => ({
   readProjects: () => [],
   useProjects: () => [],
 }));
-<<<<<<< a40d32fdc0:apps/web/src/components/onboarding/WelcomeWizard.terminal.test.tsx
-vi.mock("../../cloud/publicConfig", () => ({ hasCloudPublicConfig: () => false }));
-vi.mock("../../env", () => ({ isElectron: false }));
-vi.mock("../../providerInstances", () => ({ resolveDefaultProviderModelSelection: vi.fn() }));
-vi.mock("../settings/ChatGptWelcomeCoordinator", () => ({ ChatGptWelcomeCoordinator: () => null }));
-vi.mock("../settings/CodexSetupSection", () => ({
-  CodexSetupSection: () => null,
-  AddManagedCodexAccountDialog: () => null,
-=======
 vi.mock(import("../../onboarding/useProjectScans"), async (original) => ({
   ...(await original()),
   useProjectScans: () => [],
->>>>>>> 0bf265e2ba:apps/web/src/components/onboarding/WelcomeWizard.terminal.browser.test.tsx
 }));
 vi.mock(import("../../onboarding/firstRun"), async (original) => ({
   ...(await original()),
   useCompleteOnboarding: () => state.complete,
-}));
-vi.mock(import("../../cloud/publicConfig"), async (original) => ({
-  ...(await original()),
-  hasCloudPublicConfig: () => false,
 }));
 vi.mock(import("../settings/ChatGptWelcomeCoordinator"), async (original) => ({
   ...(await original()),

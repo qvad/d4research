@@ -6,10 +6,6 @@ import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import { useNavigation } from "@react-navigation/native";
 import { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
-<<<<<<< a40d32fdc0
-import { ProjectId } from "@d4research/contracts";
-=======
->>>>>>> 0bf265e2ba
 import { useAtomValue } from "@effect/atom-react";
 import {
   Keyboard,

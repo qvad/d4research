@@ -21,12 +21,8 @@ import * as AzureDevOpsCli from "@d4research/source-control-azure-devops/server/
 import * as AzureDevOpsPullRequestCli from "@d4research/source-control-azure-devops/server/AzureDevOpsPullRequestCli";
 import * as BitbucketApi from "@d4research/source-control-bitbucket/server/BitbucketApi";
 import * as BitbucketPullRequestApi from "@d4research/source-control-bitbucket/server/BitbucketPullRequestApi";
-<<<<<<< a40d32fdc0
-import * as GitHubApi from "@d4research/source-control-github/server/GitHubApi";
-=======
 import * as GitHubRest from "@d4research/source-control-github/server/GitHubRest";
 import * as GitHubRequestPolicy from "@d4research/source-control-github/server/GitHubRequestPolicy";
->>>>>>> 0bf265e2ba
 import * as GitHubPullRequestApi from "@d4research/source-control-github/server/GitHubPullRequestApi";
 import * as GitLabCli from "@d4research/source-control-gitlab/server/GitLabCli";
 import * as GitLabPullRequestCli from "@d4research/source-control-gitlab/server/GitLabPullRequestCli";
@@ -39,15 +35,12 @@ import * as SourceControlDiscovery from "./SourceControlDiscovery.ts";
 import * as SourceControlProviderRegistry from "./SourceControlProviderRegistry.ts";
 import * as ServerSourceControlHost from "./ServerSourceControlHost.ts";
 import * as SourceControlHost from "@d4research/source-control-core/server/SourceControlHost";
-<<<<<<< a40d32fdc0
 
 const layerSourceControlHostTest = ServerSourceControlHost.layer.pipe(
   Layer.provide(ServerSettings.layerTest()),
   Layer.provide(Layer.mock(GitVcsDriver.GitVcsDriver)({})),
   Layer.provide(Layer.mock(VcsDriverRegistry.VcsDriverRegistry)({})),
 );
-=======
->>>>>>> 0bf265e2ba
 
 const layerSourceControlProviderRegistryTest = (input: {
   readonly bitbucket: Partial<BitbucketApi.BitbucketApi["Service"]>;

@@ -420,15 +420,6 @@ export function ThemeEditorPanel({
     }
   }
 
-<<<<<<< a40d32fdc0
-  // A name an installed theme already uses combines instead of failing:
-  // creating adds the new palette to that theme, and renaming an existing
-  // theme onto it folds the edited palette in and retires the old entry —
-  // light "My Theme" plus a dark "My Theme" become one theme with both modes.
-  // Labels are matched as derived ids: a rename keeps a theme's
-  // original id, so its label is the only name a user can see and retype.
-=======
->>>>>>> 0bf265e2ba
   const nameTargetId = themeIdFromName(name);
   const normalizedName = name.trim().toLowerCase();
   const mergeTarget =

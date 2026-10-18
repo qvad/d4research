@@ -5,10 +5,7 @@ import type {
   ProviderInteractionMode,
   ServerProvider,
   ThreadId,
-<<<<<<< a40d32fdc0
-=======
   ThreadPullRequestLink,
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import { matchComposerThreadItems } from "@d4research/client-runtime/composerThreadItems";
 import type { EnvironmentThreadShell } from "@d4research/client-runtime/state/models";
@@ -18,10 +15,6 @@ import {
   COMPOSER_CONTEXT_MAX_RECORDS,
   PROVIDER_WORKSPACE_SNAPSHOT_TTL_MS,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { Alert } from "react-native";
-=======
->>>>>>> 0bf265e2ba
 import { formatComposerContextReference } from "@d4research/shared/composerContextReferences";
 import { pullRequestComposerContext, threadComposerContext } from "../../lib/composerContext";
 import { uuidv4 } from "../../lib/uuid";

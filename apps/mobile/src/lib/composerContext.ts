@@ -20,10 +20,7 @@ import {
   isImageReferencesOnly,
   replaceComposerContextReferences,
   sanitizeComposerContextLabel,
-<<<<<<< a40d32fdc0
-=======
   toKindScopedComposerContextId,
->>>>>>> 0bf265e2ba
 } from "@d4research/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,

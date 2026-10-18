@@ -327,23 +327,6 @@ export const ClientSettingsSchema = Schema.Struct({
   browserRecordingShowMousePresses: Schema.Boolean.pipe(
     Schema.withDecodingDefault(Effect.succeed(false)),
   ),
-<<<<<<< a40d32fdc0
-  browserLinkTarget: BrowserLinkTarget.pipe(
-    Schema.withDecodingDefault(Effect.succeed(DEFAULT_BROWSER_LINK_TARGET)),
-  ),
-  /**
-   * Whether an agent opening a preview pops the floating mini player into
-   * view. Only applies when the agent didn't ask either way — an explicit
-   * `open`/`show` on `preview_open` still wins, since that is the agent
-   * deliberately showing or hiding its work.
-   */
-  browserAutoShowFloatingPreview: Schema.Boolean.pipe(
-    Schema.withDecodingDefault(Effect.succeed(DEFAULT_BROWSER_AUTO_SHOW_FLOATING_PREVIEW)),
-  ),
-  browserProfiles: Schema.Array(BrowserProfile).pipe(
-    Schema.withDecodingDefault(Effect.succeed([])),
-  ),
-=======
 
   browserLinkTarget: BrowserLinkTarget.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_BROWSER_LINK_TARGET)),
@@ -357,7 +340,6 @@ export const ClientSettingsSchema = Schema.Struct({
     Schema.withDecodingDefault(Effect.succeed([])),
   ),
 
->>>>>>> 0bf265e2ba
   browserDefaultProfileId: BrowserProfileId.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_BROWSER_PROFILE_ID)),
   ),
@@ -423,10 +405,7 @@ export const ClientSettingsSchema = Schema.Struct({
 
   planModeEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   contextWindowMeterEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
-<<<<<<< a40d32fdc0
   composerCollapseOnBlur: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
-=======
->>>>>>> 0bf265e2ba
   composerCollapseOnScroll: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   composerRichTextEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   sendShortcut: Schema.Literals(["enter", "mod-enter-multiline", "mod-enter"]).pipe(
@@ -438,15 +417,12 @@ export const ClientSettingsSchema = Schema.Struct({
   proactivePanelsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   showSkillsInSlashMenu: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   legacySidebarEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
-<<<<<<< a40d32fdc0
   sidebarAutoSettleAfterDays: Schema.NullOr(SidebarAutoSettleAfterDays).pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_SIDEBAR_AUTO_SETTLE_AFTER_DAYS)),
   ),
   // Beta: working and monitoring threads fold into a Working shelf and return
   // to the top of the inbox once they need the user. The inbox then orders by
   // time, so manual placement there is ignored (and kept) while it is on.
-=======
->>>>>>> 0bf265e2ba
   sidebarWorkingShelfEnabled: Schema.Boolean.pipe(
     Schema.withDecodingDefault(Effect.succeed(false)),
   ),
@@ -526,10 +502,7 @@ export interface ProviderSettingsFormAnnotation {
   readonly placeholder?: string | undefined;
   readonly hidden?: boolean | undefined;
   readonly clearWhenEmpty?: "omit" | "persist" | undefined;
-<<<<<<< a40d32fdc0
-=======
 
->>>>>>> 0bf265e2ba
   readonly options?: ReadonlyArray<ProviderSettingsFormOption> | undefined;
 }
 
@@ -715,7 +688,6 @@ export const ClaudeSettings = makeProviderSettingsSchema(
 );
 export type ClaudeSettings = typeof ClaudeSettings.Type;
 
-<<<<<<< a40d32fdc0
 export const AgySettings = makeProviderSettingsSchema(
   {
     enabled: Schema.Boolean.pipe(
@@ -898,8 +870,6 @@ export type MuseSettings = typeof MuseSettings.Type;
  * in the browser. The API key and Agent Platform methods take credentials from
  * the instance config and never open a browser.
  */
-=======
->>>>>>> 0bf265e2ba
 export const ANTIGRAVITY_AUTH_METHODS = [
   { value: "oauth-personal", label: "Google account" },
   { value: "oauth-business", label: "Gemini Enterprise" },
@@ -974,7 +944,6 @@ export const AntigravitySettings = makeProviderSettingsSchema(
 );
 export type AntigravitySettings = typeof AntigravitySettings.Type;
 
-<<<<<<< a40d32fdc0
 export const JunieSettings = makeProviderSettingsSchema(
   {
     enabled: Schema.Boolean.pipe(
@@ -1165,8 +1134,6 @@ export type OpenCodeSettings = typeof OpenCodeSettings.Type;
  * windows of every pooled account. The key travels in settings for now, like
  * provider environment secrets; it is redacted before reaching a client.
  */
-=======
->>>>>>> 0bf265e2ba
 export const UsageLimitSourceConfig = Schema.Struct({
   kind: Schema.Literal("cliproxy"),
   label: Schema.optional(TrimmedNonEmptyString),
@@ -1259,7 +1226,6 @@ export const BackgroundActivitySettings = Schema.Struct({
 }).pipe(Schema.withDecodingDefault(Effect.succeed({})));
 export type BackgroundActivitySettings = typeof BackgroundActivitySettings.Type;
 
-<<<<<<< a40d32fdc0
 // ── Handoff settings ────────────────────────────────────────────────────
 // The local compressor is the resident bonsai2 stack (100K-token slots), so
 // the input budget is sized for whole conversations rather than a tail slice.
@@ -1508,8 +1474,6 @@ export const DEFAULT_MEMORY_CONNECTOR_SETTINGS: MemoryConnectorSettings = Schema
  * - `turn`: hold the whole message until the turn finishes or pauses.
  * - `paragraph`: deliver each finished paragraph or closed code block.
  */
-=======
->>>>>>> 0bf265e2ba
 export const ResponseStreamingMode = Schema.Literals(["turn", "paragraph"]);
 export type ResponseStreamingMode = typeof ResponseStreamingMode.Type;
 
@@ -1870,7 +1834,6 @@ export const ServerSettings = Schema.Struct({
     Schema.withDecodingDefault(Effect.succeed(null)),
   ),
 
-<<<<<<< a40d32fdc0
   // Retained for fork adapters that still consume legacy settings. Extracted
   // drivers own their schemas and read providerInstances; migrate remaining
   // fork consumers before removing this compatibility view.
@@ -1892,12 +1855,6 @@ export const ServerSettings = Schema.Struct({
   // is `Schema.Unknown` at this layer so envelopes with unknown drivers
   // (forks, downgrades, in-flight PR branches) round-trip without loss.
   // See providerInstance.ts for the forward/backward compatibility invariant.
-=======
-  // The driver-specific config blob is `Schema.Unknown` at this layer so
-  // envelopes with unknown drivers (forks, downgrades, in-flight PR branches)
-  // round-trip without loss. See providerInstance.ts for the forward/backward
-  // compatibility invariant.
->>>>>>> 0bf265e2ba
   providerInstances: Schema.Record(ProviderInstanceId, ProviderInstanceConfig).pipe(
     Schema.withDecodingDefault(Effect.succeed({})),
   ),
@@ -1910,7 +1867,6 @@ export const ServerSettings = Schema.Struct({
   usageLimitSources: Schema.Record(UsageLimitSourceId, UsageLimitSourceConfig).pipe(
     Schema.withDecodingDefault(Effect.succeed({})),
   ),
-<<<<<<< a40d32fdc0
   memory: MemoryConnectorSettings,
   handoff: HandoffSettings,
   skills: SkillsSettings,
@@ -1920,8 +1876,6 @@ export const ServerSettings = Schema.Struct({
     Schema.withDecodingDefault(Effect.succeed("labeled-fallback")),
   ),
   /** Allows this server to read the Cursor CLI's macOS Keychain login for account usage. */
-=======
->>>>>>> 0bf265e2ba
   cursorKeychainUsageEnabled: Schema.Boolean.pipe(
     Schema.withDecodingDefault(Effect.succeed(false)),
   ),
@@ -2176,12 +2130,9 @@ export const ServerSettingsPatch = Schema.Struct({
     }),
   ),
   worktreesDirectory: Schema.optionalKey(TrimmedString),
-<<<<<<< a40d32fdc0
   // Server settings
   enableAssistantStreaming: Schema.optionalKey(Schema.Boolean),
   autoResumeAfterUsageLimit: Schema.optionalKey(Schema.Boolean),
-=======
->>>>>>> 0bf265e2ba
   responseStreamingMode: Schema.optionalKey(ResponseStreamingMode),
   enableLegacyTokenStreaming: Schema.optionalKey(Schema.Boolean),
   enableProviderUpdateChecks: Schema.optionalKey(Schema.Boolean),

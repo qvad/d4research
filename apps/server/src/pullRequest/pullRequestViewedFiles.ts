@@ -38,14 +38,6 @@ interface FileRevisionsDependencies {
 
 const makeFileRevisions = (dependencies: FileRevisionsDependencies) => {
   const { runFork, refEpoch, fileRevisionsEpoch, toPullRequestError } = dependencies;
-<<<<<<< a40d32fdc0
-  /**
-   * What the head has of the files a reader has marked, held between reads. The entry tracks what
-   * has been asked as what was heard, since a path missing from an answer keeps whatever
-   * version was last given for it rather than being cleared.
-   */
-=======
->>>>>>> 0bf265e2ba
   interface HeldFileRevisions {
     readonly at: number;
     readonly asked: ReadonlySet<string>;

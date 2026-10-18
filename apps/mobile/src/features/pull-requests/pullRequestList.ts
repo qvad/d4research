@@ -1,10 +1,3 @@
-<<<<<<< a40d32fdc0
-import type {
-  EnvironmentId,
-  PullRequestListEntry,
-  PullRequestListInput,
-  PullRequestListResult,
-=======
 import { parsePullRequestQuery } from "@d4research/client-runtime/pull-request-query";
 import {
   ProjectId,
@@ -13,7 +6,6 @@ import {
   type PullRequestListEntry,
   type PullRequestListInput,
   type PullRequestListResult,
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import type { PullRequestListControls } from "../../persistence/mobile-preferences";
 

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-<<<<<<< a40d32fdc0
-import { ProviderDriverKind } from "@d4research/contracts";
-=======
-import { makeProviderSettingsSchema, ProviderDriverKind, TrimmedString } from "@d4research/contracts";
+import {
+  makeProviderSettingsSchema,
+  ProviderDriverKind,
+  TrimmedString,
+} from "@d4research/contracts";
 import * as Schema from "effect/Schema";
->>>>>>> 0bf265e2ba
 
 import { providerClients } from "./providerDriverMeta";
 import {

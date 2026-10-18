@@ -28,15 +28,6 @@ import {
   PullRequestReviewDecisionGlyph,
 } from "./pullRequestPresentation";
 
-<<<<<<< a40d32fdc0
-/**
- * Each slot past the first only appears once the meta line is wide enough to hold it, so a
- * narrow row shows one label and a "+N" while a wide one spreads out up to three. The "+N"
- * rides on whichever pill is the last visible one, and is hidden as the next slot shows.
- */
-// Each slot's pill appears at a wider row, and its overflow count yields to the next slot.
-=======
->>>>>>> 0bf265e2ba
 const LABEL_SLOTS = [
   { overflow: "@xl/pr-row-meta:hidden" },
   { overflow: "@3xl/pr-row-meta:hidden" },
@@ -144,11 +135,6 @@ function PullRequestRowImpl({
         />
         <PullRequestRowLines
           number={
-<<<<<<< a40d32fdc0
-            // The number carries the link, here as on the detail: a right-click on it
-            // copies the pull request's own address rather than opening the editing menu.
-=======
->>>>>>> 0bf265e2ba
             <span
               className={PULL_REQUEST_ROW_NUMBER_CLASS}
               onContextMenu={(event) => {

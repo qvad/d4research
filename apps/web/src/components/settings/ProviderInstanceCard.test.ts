@@ -1,19 +1,13 @@
-<<<<<<< a40d32fdc0
+import { ProviderDriverKind } from "@d4research/contracts";
+import { ProviderInstanceId } from "@d4research/contracts";
+import { type ServerProvider } from "@d4research/contracts";
+import { ProviderInstanceCard } from "./ProviderInstanceCard";
 import { vi } from "vite-plus/test";
 import { ProviderDetailsButton } from "./ProviderInstanceCard";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
-import {
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-  type ServerProviderModel,
-} from "@d4research/contracts";
-=======
-import { describe, expect, it } from "vite-plus/test";
 import type { ServerProviderModel } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 
 import {
   deriveProviderModelsForDisplay,
@@ -92,7 +86,6 @@ describe("deriveProviderModelsForDisplay", () => {
       capabilities: customCapabilities,
     });
   });
-<<<<<<< a40d32fdc0
 });
 
 describe("ProviderDetailsButton", () => {
@@ -197,8 +190,6 @@ describe("ProviderInstanceCard status", () => {
       expect(markup).toContain("is not a symlink");
     }
   });
-=======
->>>>>>> 0bf265e2ba
 });
 
 describe("provider environment helpers", () => {

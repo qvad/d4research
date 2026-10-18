@@ -777,17 +777,9 @@ export const make = Effect.fn("cloud.boot_service.make")(function* (input: {
       .pipe(Effect.mapError((cause) => new BootServiceInstallError({ cause })));
     // With start=false the service keeps running while its files change. The
     // launcher reads the state file once at startup and the unit only matters
-<<<<<<< a40d32fdc0
-    // on the next start, so that is safe as the launcher is not in
-    // the middle of a remote update, which is the one time it writes the
-    // state file itself. That case is refused below, before anything is
-    // written, from the same read the downgrade check uses; the stop that
-    // normally serialises against the launcher is skipped on purpose.
-=======
     // on the next start, so that is safe as long as the launcher is not in the
     // middle of a remote update, which is the one time it writes the state file
     // itself.
->>>>>>> 0bf265e2ba
     const start = options?.start !== false;
     if (installed && start) {
       yield* runSteps(manager.stop);

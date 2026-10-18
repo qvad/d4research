@@ -1,10 +1,6 @@
 import { PROVIDER_DISPLAY_NAMES } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useMemo, useRef, useState } from "react";
-=======
 import { settlePromise } from "@d4research/client-runtime/state/runtime";
 import { useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 
 import { useEnvironmentProviders, useEnvironments } from "~/state/environments";
 import { serverEnvironment } from "~/state/server";

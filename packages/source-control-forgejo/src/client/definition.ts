@@ -1,11 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Forgejo's client definition, which covers Gitea as well. Browser- and React Native-safe.
- *
- * @module source-control-forgejo/client/definition
- */
-=======
->>>>>>> 0bf265e2ba
 import { SourceControlProviderKind } from "@d4research/contracts";
 import {
   type ChangeRequestProjectIdentity,

@@ -1,3 +1,4 @@
+import { AuthAdministrativeScopes } from "@d4research/contracts";
 import {
   AuthSessionId,
   AuthStandardClientScopes,
@@ -507,7 +508,7 @@ export const make = Effect.gen(function* () {
       .createIfAbsent({
         sessionId: devAuth.sessionId,
         subject: "reusable-dev-token",
-        scopes: AuthStandardClientScopes,
+        scopes: AuthAdministrativeScopes,
         method: "browser-session-cookie",
         client: {
           label: devAuth.label,

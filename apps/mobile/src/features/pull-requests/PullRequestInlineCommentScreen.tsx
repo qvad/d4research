@@ -1,17 +1,10 @@
 import * as Dialog from "../../components/ui/Dialog";
 import { useFocusEffect, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { useCallback, useRef, useState } from "react";
-<<<<<<< a40d32fdc0
-import { Alert, View } from "react-native";
-import type { PullRequestReviewPosition } from "@d4research/contracts";
-import { AppText as Text, AppTextInput as TextInput } from "../../components/AppText";
-import { MaterialButton } from "../../components/MaterialButton";
-=======
 import { View } from "react-native";
 import type { PullRequestReviewPosition } from "@d4research/contracts";
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
->>>>>>> 0bf265e2ba
 import { uuidv4 } from "../../lib/uuid";
 import { composerPullRequests } from "../../state/pull-requests";
 import { useEnvironmentQuery } from "../../state/query";

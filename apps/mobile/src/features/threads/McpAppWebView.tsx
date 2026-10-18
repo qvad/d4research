@@ -1,8 +1,5 @@
-<<<<<<< a40d32fdc0
-=======
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import * as Dialog from "../../components/ui/Dialog";
->>>>>>> 0bf265e2ba
 import type { EnvironmentId, ThreadId, TurnItemId } from "@d4research/contracts";
 import {
   makeMcpAppHost,

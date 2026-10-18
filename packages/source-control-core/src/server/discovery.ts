@@ -1,12 +1,4 @@
 import * as NodeUtil from "node:util";
-<<<<<<< a40d32fdc0
-import type {
-  SourceControlProviderAuth,
-  SourceControlProviderDiscoveryItem,
-  SourceControlProviderInfo,
-  SourceControlProviderKind,
-} from "@d4research/contracts";
-=======
 import {
   VcsProcessSpawnError,
   type SourceControlProviderAuth,
@@ -15,7 +7,6 @@ import {
   type SourceControlProviderKind,
 } from "@d4research/contracts";
 import type * as Cause from "effect/Cause";
->>>>>>> 0bf265e2ba
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as PlatformError from "effect/PlatformError";

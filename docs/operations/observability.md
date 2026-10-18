@@ -95,9 +95,9 @@ the loop stalled for more than 2 s since the previous sample, it records a root
 `T3CODE_TRACE_MIN_LEVEL` is `Warn`. The warning shows in Settings > Diagnostics. The span time
 is when the sample ran, not when the stall happened.
 
-The trace file rotates in well under an hour on a busy server, so each stall is also appended as one
-NDJSON line to `event-loop-stalls.ndjson`, next to the trace file. A line has `time` and the span
-attributes. The file keeps the last 1000 or more stalls, with one rotated backup
+Each stall is also appended as one NDJSON line to `event-loop-stalls.ndjson`,
+next to the trace file, so the stall record survives trace-file rotation. A line has `time` and the span
+attributes. The file rotates at 256 KiB and keeps one backup
 (`event-loop-stalls.ndjson.1`). Use it to see how often a server stalls over days.
 
 Some delay is not recorded:
@@ -142,11 +142,7 @@ You do not need any extra env vars. Just run the app normally and inspect `serve
 Examples:
 
 ```bash
-<<<<<<< a40d32fdc0
 node apps/server/src/bin.ts
-=======
-npx d4research
->>>>>>> 0bf265e2ba
 ```
 
 ```bash
@@ -157,97 +153,6 @@ node --run dev
 node --run dev:desktop
 ```
 
-<<<<<<< a40d32fdc0
-=======
-### Option 2: Run With A Local LGTM Stack
-
-#### 1. Start Grafana LGTM
-
-```bash
-docker run --name lgtm \
-  -p 3000:3000 \
-  -p 4317:4317 \
-  -p 4318:4318 \
-  --rm -ti \
-  grafana/otel-lgtm
-```
-
-Then open `http://localhost:3000`.
-
-Default Grafana login:
-
-- username: `admin`
-- password: `admin`
-
-#### 2. Export OTLP env vars
-
-For endpoint settings and startup precedence, see the
-[user telemetry guide](../user/telemetry.md#export-diagnostics-to-your-own-receiver).
-In a worktree, use `vp run dev` instead of `npx d4research` to keep state isolated.
-
-```bash
-export T3CODE_OTLP_TRACES_URL=http://localhost:4318/v1/traces
-export T3CODE_OTLP_METRICS_URL=http://localhost:4318/v1/metrics
-export T3CODE_OTLP_LOGS_URL=http://localhost:4318/v1/logs
-export OTEL_RESOURCE_ATTRIBUTES=deployment.environment.name=development
-```
-
-Optional:
-
-```bash
-export T3CODE_TRACE_MIN_LEVEL=Info
-export T3CODE_TRACE_TIMING_ENABLED=true
-```
-
-#### 3. Launch the app from that same shell
-
-CLI:
-
-```bash
-npx d4research
-```
-
-Monorepo web/server dev:
-
-```bash
-node --run dev
-```
-
-Monorepo desktop dev:
-
-```bash
-node --run dev:desktop
-```
-
-Packaged desktop app:
-
-Launch the actual app executable from the same shell so the desktop app and embedded backend inherit `T3CODE_OTLP_*`.
-
-macOS app bundle example:
-
-```bash
-T3CODE_OTLP_TRACES_URL=http://localhost:4318/v1/traces \
-T3CODE_OTLP_METRICS_URL=http://localhost:4318/v1/metrics \
-T3CODE_OTLP_LOGS_URL=http://localhost:4318/v1/logs \
-"/Applications/T3 Code.app/Contents/MacOS/T3 Code"
-```
-
-Direct binary example:
-
-```bash
-T3CODE_OTLP_TRACES_URL=http://localhost:4318/v1/traces \
-T3CODE_OTLP_METRICS_URL=http://localhost:4318/v1/metrics \
-T3CODE_OTLP_LOGS_URL=http://localhost:4318/v1/logs \
-./path/to/your/desktop-app-binary
-```
-
-Do not rely on launching from Finder, Spotlight, the dock, or the Start menu after setting shell env vars. Those launches usually will not pick them up.
-
-#### 4. Fully restart after changing env
-
-The backend reads observability config at process start. If you change OTLP env vars, stop the app completely and start it again.
-
->>>>>>> 0bf265e2ba
 ## How To Use Traces And Metrics To Debug The Server
 
 ### Start With The Local Trace File

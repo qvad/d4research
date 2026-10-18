@@ -4,11 +4,7 @@ import {
   type MediaReference,
 } from "@d4research/client-runtime/media-reference";
 import { resolveAssetUrl } from "@d4research/client-runtime/state/assets";
-<<<<<<< a40d32fdc0
-import { squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
-=======
 import { settlePromise, squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
->>>>>>> 0bf265e2ba
 import {
   AuthFilesystemReadScope,
   type AssetResource,

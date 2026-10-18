@@ -1,20 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * SourceControlHost — what a source control provider package may ask of the server it runs in.
- *
- * Providers run inside a T3 server but must not import it. The server provides this one
- * service; everything a provider needs from its environment (settings, the process runner)
- * goes through it, so a provider package depends only on `@d4research/source-control-core` and
- * its own API and CLI code. HTTP, the filesystem, and paths come from Effect's platform
- * services directly.
- *
- * `git` is the subset of the server's git driver that checking out a change request needs; it
- * grows only when a provider needs another operation.
- *
- * @module source-control-core/server/SourceControlHost
- */
-=======
->>>>>>> 0bf265e2ba
 import type {
   GitCommandError,
   ServerSettings,

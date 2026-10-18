@@ -35,11 +35,6 @@ import type {
 } from "@d4research/contracts";
 import { quoteGitPatchPath } from "@d4research/shared/gitPatchPath";
 import { decodeJsonResult } from "@d4research/shared/schemaJson";
-<<<<<<< a40d32fdc0
-
-import { aliasedGraphQlDocument, type GraphQlDocument } from "./githubGraphQl.ts";
-import { dedupeChecks } from "@d4research/source-control-core/server/pullRequestChecks";
-=======
 import { dedupeChecks } from "@d4research/source-control-core/server/pullRequestChecks";
 
 import type * as GitHubSchema from "../../schema/github.graphql.ts";
@@ -82,7 +77,6 @@ interface ActorFields {
   readonly name?: string | null | undefined;
   readonly avatarUrl?: string | null | undefined;
 }
->>>>>>> 0bf265e2ba
 
 /**
  * A listing row before mapping. Optional where a selection leaves a field out (the search's line
@@ -1663,10 +1657,6 @@ export interface GitHubViewerAccess {
   readonly canWrite: boolean;
   readonly canDeleteBranch?: boolean;
   readonly canTriage: boolean;
-<<<<<<< a40d32fdc0
-  /** GitHub's own `viewerCanUpdate`, true for the author as for anyone with write. */
-=======
->>>>>>> 0bf265e2ba
   readonly canUpdate: boolean;
   readonly didAuthor: boolean;
   /**

@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0
-=======
 import * as Dialog from "../../components/ui/Dialog";
->>>>>>> 0bf265e2ba
 import { resolveAssetUrl } from "@d4research/client-runtime/state/assets";
 import type { EnvironmentId, ThreadId } from "@d4research/contracts";
 import * as Option from "effect/Option";

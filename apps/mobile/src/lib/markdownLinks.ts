@@ -1,15 +1,6 @@
-<<<<<<< a40d32fdc0
 import {
   inlineCodeFilePathCandidate,
   isConventionalFilePosition,
-=======
-import { fileBasename } from "@d4research/shared/path";
-import { formatFilePathPosition } from "@d4research/shared/fileLinks";
-import {
-  inlineCodeFilePathCandidate,
-  normalizeMarkdownLinkDestination,
-  parseMarkdownFileLink,
->>>>>>> 0bf265e2ba
 } from "@d4research/shared/markdownLinks";
 import { parseThreadLinkHref } from "@d4research/shared/threadLinks";
 import { videoMimeType } from "@d4research/shared/video";

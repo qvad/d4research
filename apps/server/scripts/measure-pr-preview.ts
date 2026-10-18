@@ -13,18 +13,9 @@ import { FetchHttpClient, HttpClient } from "effect/http";
 
 import * as GitHubPullRequestApi from "@d4research/source-control-github/server/GitHubPullRequestApi";
 import * as GitHubPullRequestProvider from "@d4research/source-control-github/server/GitHubPullRequestProvider";
-<<<<<<< a40d32fdc0
-import * as GitHubApi from "@d4research/source-control-github/server/GitHubApi";
-import * as GitHubCredentials from "@d4research/source-control-github/server/GitHubCredentials";
-import * as ServerConfig from "../src/config.ts";
-import * as ServerSettings from "../src/serverSettings.ts";
-import * as GitHubQuota from "@d4research/source-control-github/server/GitHubQuota";
-import * as SourceControlRateLimit from "@d4research/source-control-core/server/SourceControlRateLimit";
-=======
 import * as GitHubRest from "@d4research/source-control-github/server/GitHubRest";
 import * as ServerConfig from "../src/config.ts";
 import * as ServerSettings from "../src/serverSettings.ts";
->>>>>>> 0bf265e2ba
 import * as ServerSourceControlHost from "../src/sourceControl/ServerSourceControlHost.ts";
 import * as GitVcsDriver from "../src/vcs/GitVcsDriver.ts";
 import * as VcsDriverRegistry from "../src/vcs/VcsDriverRegistry.ts";

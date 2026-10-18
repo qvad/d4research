@@ -1,13 +1,11 @@
+// @effect-diagnostics preferSchemaOverJson:off - These tests construct and inspect raw JSON wire fixtures independently of production codecs.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as PlatformError from "effect/PlatformError";
-<<<<<<< a40d32fdc0
-=======
 import * as SqlClient from "effect/sql/SqlClient";
->>>>>>> 0bf265e2ba
 import { ProjectId } from "@d4research/contracts";
 
 import * as ServerConfig from "../config.ts";

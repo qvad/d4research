@@ -1,17 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * ProviderHost — what a provider package may ask of the server it runs in.
- *
- * Drivers and adapters run inside a T3 server but must not import it. The
- * server provides this one service; everything a provider needs from its
- * environment (directories, server settings, background demand, attachment
- * files) goes through it, so a provider package depends only on
- * `@d4research/provider-core` and its own protocol code.
- *
- * @module provider-core/server/host
- */
-=======
->>>>>>> 0bf265e2ba
 import type {
   BackgroundScope,
   ChatAttachment,

@@ -1,12 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * GitCafe's REST bodies, and their conversion into the neutral `Provider*` shapes. Every
- * conversion takes the repository's host, so a staging repository's links stay on staging.
- *
- * @module source-control-gitcafe/server/gitCafePullRequestJson
- */
-=======
->>>>>>> 0bf265e2ba
 import { quoteGitPatchPath } from "@d4research/shared/gitPatchPath";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";

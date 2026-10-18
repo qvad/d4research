@@ -9,14 +9,10 @@ import {
 import { defaultAnimateLayoutChanges, type AnimateLayoutChanges } from "@dnd-kit/sortable";
 import { threadSearchMatchKey } from "@d4research/client-runtime/state/thread-search";
 import type { ContextMenuItem, EnvironmentId, ThreadId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
 import type {
   SidebarProjectSortOrder,
   SidebarThreadSortOrder,
 } from "@d4research/contracts/settings";
-=======
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@d4research/contracts/settings";
->>>>>>> 0bf265e2ba
 import type { AsyncResult } from "effect/reactivity";
 import { planPinnedReorder } from "@d4research/client-runtime/state/thread-sort";
 import {
@@ -65,19 +61,10 @@ export function resolveSidebarRowAccessibility(input: {
   };
 }
 
-<<<<<<< a40d32fdc0
-// Visible sidebar rows are prewarmed into the thread-detail cache so opening a
-// nearby thread usually reuses an already-hot subscription. Each prewarmed
-// thread holds a live, fully hydrated detail subscription (all messages and
-// activities, growing as agents work) for as the row stays visible,
-// so this limit is a direct renderer-heap and server-load multiplier — keep
-// it small; cold opens still render instantly from the cached snapshot.
-=======
 // Each prewarmed thread holds a live, fully hydrated detail subscription (all
 // messages and activities, growing as agents work) for as long as the row stays
 // visible, so this limit is a direct renderer-heap and server-load multiplier —
 // keep it small; cold opens still render instantly from the cached snapshot.
->>>>>>> 0bf265e2ba
 const SIDEBAR_THREAD_PREWARM_LIMIT = 3;
 const SIDEBAR_ROW_SUBSCRIPTION_OVERSCAN_PX = 160;
 
@@ -993,21 +980,12 @@ export function firstValidTimestampMs(
 }
 
 export { sortActiveThreadsByOrderKey as sortThreadsForSidebar } from "@d4research/client-runtime/state/thread-sort";
-<<<<<<< a40d32fdc0
-// The Working section beta folds and orders the inbox the same way on mobile.
-=======
->>>>>>> 0bf265e2ba
 export {
   isThreadWorking as isSidebarThreadWorking,
   sortInboxThreadsByReturn,
   sortWorkingThreadsBySend,
 } from "@d4research/client-runtime/state/thread-inbox";
 
-<<<<<<< a40d32fdc0
-// Pinned-reorder key math and the keyed sort live in client-runtime
-// (state/thread-sort) so web and mobile compute identical pinned orders.
-=======
->>>>>>> 0bf265e2ba
 export { pinOrderKeyBetween } from "@d4research/client-runtime/state/thread-sort";
 export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@d4research/client-runtime/state/thread-sort";
 

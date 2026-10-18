@@ -52,7 +52,6 @@ const withEnvironmentCredentials = <A, E, R>(
     ? request.pipe(Effect.provideService(FetchHttpClient.RequestInit, { credentials: "include" }))
     : request;
 
-<<<<<<< a40d32fdc0
 /**
  * Build request-bound headers from the current environment credential:
  * - primary/local connections carry no credential,
@@ -65,9 +64,6 @@ const withEnvironmentCredentials = <A, E, R>(
  * signer is available.
  */
 export const buildEnvironmentAuthHeaders = (
-=======
-const buildEnvironmentAuthHeaders = (
->>>>>>> 0bf265e2ba
   authorization: PreparedHttpAuthorization | null,
   method: HttpMethod.HttpMethod,
   url: string,

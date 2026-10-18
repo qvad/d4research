@@ -1,12 +1,8 @@
 import type { FileDiffMetadata } from "@pierre/diffs";
-<<<<<<< a40d32fdc0
 import type {
   PullRequestReviewGuideExcerpt,
   PullRequestReviewGuideStop,
 } from "@d4research/contracts";
-=======
-import type { PullRequestReviewGuideExcerpt, PullRequestReviewGuideStop } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 
 export function stepTourPosition(current: number, delta: 1 | -1, stopCount: number): number {
   return Math.max(Math.min(current + delta, stopCount - 1), 0);

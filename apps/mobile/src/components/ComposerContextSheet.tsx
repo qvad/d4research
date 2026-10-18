@@ -11,11 +11,7 @@ import type {
 } from "@d4research/contracts";
 import { formatAttachmentSize } from "@d4research/client-runtime/state/attachments";
 import { videoMimeType } from "@d4research/shared/video";
-<<<<<<< a40d32fdc0
-import { Alert, Platform, Pressable, ScrollView, View } from "react-native";
-=======
 import { Platform, Pressable, ScrollView, View } from "react-native";
->>>>>>> 0bf265e2ba
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { REVIEW_MONO_FONT_FAMILY } from "../features/review/reviewDiffRendering";
 import { ReviewCommentCard, useReviewCommentColors } from "../features/review/ReviewCommentCard";

@@ -1,16 +1,10 @@
-<<<<<<< a40d32fdc0
-=======
 import * as Dialog from "../components/ui/Dialog";
->>>>>>> 0bf265e2ba
 import { AuthOrchestrationOperateScope } from "@d4research/contracts";
 import { readEnvironmentScope } from "./session";
 import type { ComposerTextPaste } from "../native/T3ComposerEditor.types";
 import { useAtomValue } from "@effect/atom-react";
 import { threadRuntimeIsActive } from "@d4research/client-runtime/state/shell";
-<<<<<<< a40d32fdc0
-=======
 import { resolvePendingHandoff } from "@d4research/client-runtime/handoff";
->>>>>>> 0bf265e2ba
 import {
   deriveProviderSubagentStatus,
   deriveRunlessWorkStartedAt,
@@ -34,14 +28,10 @@ import {
 } from "@d4research/contracts";
 import { safeErrorLogAttributes } from "@d4research/client-runtime/errors";
 import { clampFileAttachmentUploadBytes } from "@d4research/client-runtime/state/attachments";
-<<<<<<< a40d32fdc0
 import {
   nextPastedTextFileName,
   pastedTextDisposition,
 } from "@d4research/client-runtime/text-paste";
-=======
-import { nextPastedTextFileName, pastedTextDisposition } from "@d4research/client-runtime/text-paste";
->>>>>>> 0bf265e2ba
 import {
   parseCodexFeedbackCommand,
   submitCodexFeedback,
@@ -337,7 +327,6 @@ export function useThreadComposerState() {
   const draftAttachments = editedDraft?.attachments ?? [];
   const selectedThreadQueueCount = selectedThreadQueuedMessages.length;
   const selectedThread = selectedThreadShell;
-<<<<<<< a40d32fdc0
   const synchronizedComposerSelectionRef = useRef<string | null>(null);
   useEffect(() => {
     if (!selectedThreadShell || selectedThreadCreation) {
@@ -359,8 +348,6 @@ export function useThreadComposerState() {
     selectedThread?.composerModelSelection ??
     selectedThread?.modelSelection ??
     null;
-=======
-  const modelSelection = selectedDraft?.modelSelection ?? selectedThread?.modelSelection ?? null;
   const pendingHandoff = useMemo(
     () =>
       resolvePendingHandoff(
@@ -370,7 +357,6 @@ export function useThreadComposerState() {
       ),
     [modelSelection, selectedThreadProjection, selectedEnvironmentRuntime?.serverConfig?.providers],
   );
->>>>>>> 0bf265e2ba
   const runtimeMode = selectedDraft?.runtimeMode ?? selectedThread?.runtimeMode ?? null;
   const selectedProvider = selectedEnvironmentRuntime?.serverConfig?.providers.find(
     (provider) => provider.instanceId === modelSelection?.instanceId,

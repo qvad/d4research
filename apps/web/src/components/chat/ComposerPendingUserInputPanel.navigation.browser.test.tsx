@@ -1,12 +1,6 @@
-<<<<<<< a40d32fdc0:apps/web/src/components/chat/ComposerPendingUserInputPanel.navigation.test.tsx
-import { RuntimeRequestId } from "@d4research/contracts";
-import { act, useState, type ReactNode } from "react";
-import { create, type ReactTestRenderer } from "react-test-renderer";
-=======
 import { EnvironmentId, RuntimeRequestId, ThreadId } from "@d4research/contracts";
 import { act, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
->>>>>>> 0bf265e2ba:apps/web/src/components/chat/ComposerPendingUserInputPanel.navigation.browser.test.tsx
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 
 import {

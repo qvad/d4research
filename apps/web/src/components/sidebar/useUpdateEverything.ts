@@ -1,10 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
 import { PROVIDER_DISPLAY_NAMES } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { Atom } from "effect/reactivity";
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { APP_VERSION } from "~/branding";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";

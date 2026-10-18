@@ -4,11 +4,7 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   type ScopedThreadRef,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useEffect, useRef } from "react";
-=======
 import { useEffect, useEffectEvent, useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 
 import {
   type DraftId,

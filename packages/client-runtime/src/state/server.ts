@@ -374,11 +374,6 @@ export const makeEnvironmentServerConfigState = Effect.fn("EnvironmentServerConf
       ),
     );
     const state = yield* SubscriptionRef.make<Option.Option<ServerConfigProjection>>(
-<<<<<<< a40d32fdc0
-      // Stripped on load as on save: a cache written by an earlier
-      // build can still carry published themes.
-=======
->>>>>>> 0bf265e2ba
       Option.map(cachedConfig, (cached) => ({
         config: withoutEnvironmentThemes(cached),
         latestEvent: cachedConfigSnapshotEvent(withoutEnvironmentThemes(cached)),

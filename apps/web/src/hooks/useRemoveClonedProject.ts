@@ -1,10 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import { squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
 import type { ScopedProjectRef } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { useComposerDraftStore } from "../composerDraftStore";
 import { resolveThreadRouteTarget } from "../threadRoutes";

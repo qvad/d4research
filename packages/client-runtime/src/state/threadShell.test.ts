@@ -5,13 +5,9 @@ import {
   RuntimeRequestId,
   ThreadId,
   type OrchestrationV2ShellSnapshot,
-<<<<<<< a40d32fdc0
-} from "@d4research/contracts";
-=======
   type OrchestrationV2ThreadShell,
 } from "@d4research/contracts";
 import * as DateTime from "effect/DateTime";
->>>>>>> 0bf265e2ba
 import * as Option from "effect/Option";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";

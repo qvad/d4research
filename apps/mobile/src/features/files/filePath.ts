@@ -23,10 +23,6 @@ export function isAbsolutePath(value: string): boolean {
   return value.startsWith("/") || isWindowsAbsolutePath(value);
 }
 
-<<<<<<< a40d32fdc0
-/** Keep the leading root when a file path travels through route segments. */
-=======
->>>>>>> 0bf265e2ba
 export function fileRoutePathSegments(path: string): string[] {
   const segments = path.split("/").filter((segment) => segment.length > 0);
   return path.startsWith("/") ? ["", ...segments] : segments;
@@ -99,15 +95,11 @@ export function resolveWorkspaceRelativeFilePath(
     return null;
   }
 
-<<<<<<< a40d32fdc0
-  return normalizeRelativePath(normalizedTarget.slice(normalizedRoot.length + 1));
-=======
   const relativePath = normalizedTarget.slice(normalizedRoot.length + 1);
   if (relativePath.split("/").includes("..")) {
     return null;
   }
   return normalizeRelativePath(relativePath);
->>>>>>> 0bf265e2ba
 }
 
 export function isBrowserPreviewFile(path: string): boolean {

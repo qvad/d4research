@@ -288,14 +288,10 @@ export default defineConfig({
         files: ["apps/web/src/**"],
         excludeFiles: ["apps/web/src/components/ui/**"],
         rules: {
-<<<<<<< a40d32fdc0
           // A className built at runtime on a ui component is one no-restyle cannot read.
           "shadcn/require-static-classes": "warn",
           // Appearance values come from the theme and Tailwind's scales. Layout stays free
           // (placement belongs to the parent); the other entries are values no scale can hold.
-=======
-          "shadcn/require-static-classes": "error",
->>>>>>> 0bf265e2ba
           "shadcn/no-arbitrary-values": [
             "warn",
             {

@@ -51,7 +51,6 @@ export interface ThreadSettledShell extends QueuedThreadShell {
 export const QUEUED_TURN_START_GRACE_MS = 2 * 60 * 1_000;
 const DAY_MS = 24 * 60 * 60 * 1_000;
 
-<<<<<<< a40d32fdc0
 export function threadLastActivityAt(shell: QueuedThreadShell): string | null {
   const candidates = [
     shell.latestUserMessageAt,
@@ -83,8 +82,6 @@ export function threadLastActivityAt(shell: QueuedThreadShell): string | null {
  * requestedAt equals the message time, clearing the condition — and only
  * within the adoption grace window.
  */
-=======
->>>>>>> 0bf265e2ba
 export function hasQueuedTurnStart(
   shell: QueuedThreadShell,
   options: { readonly now: string },
@@ -114,7 +111,6 @@ export function hasQueuedTurnStart(
   );
 }
 
-<<<<<<< a40d32fdc0
 /**
  * A thread may be settled only when none of effectiveSettled's activity
  * blockers hold. This is deliberately the same list: anything the partition
@@ -145,8 +141,6 @@ export function canSettle(
  * "active" in the data model and is only suppressed from the inbox until
  * its wake time passes or the thread demands attention.
  */
-=======
->>>>>>> 0bf265e2ba
 export interface ThreadSnoozeShell extends QueuedThreadShell {
   readonly snoozedUntil?: string | null;
   readonly snoozedAt?: string | null;

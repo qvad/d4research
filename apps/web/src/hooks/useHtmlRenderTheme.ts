@@ -1,9 +1,5 @@
 import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@d4research/shared/htmlRender";
-<<<<<<< a40d32fdc0
-import { useMemo, useSyncExternalStore } from "react";
-=======
 import { useSyncExternalStore } from "react";
->>>>>>> 0bf265e2ba
 
 import { appearanceFontStack } from "../appearanceFonts";
 import {

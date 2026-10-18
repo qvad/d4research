@@ -1,18 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * `t3 browser setup` - prepares a Linux host for T3's headless browser, which
- * server browser tabs and HTML render previews share. It is the fix every
- * browser host error names, so it does the whole job in one run:
- *
- * - installs the AppArmor profile that lets Chrome's sandbox run where the host
- *   restricts unprivileged user namespaces (Ubuntu 23.10+), and
- * - installs the Debian packages for any libraries the browser cannot load.
- *
- * Both need root. Without it, the command prints what it would change and the
- * `sudo` line to run. It is safe to run again; it skips what is already done.
- */
-=======
->>>>>>> 0bf265e2ba
 import * as HostProcess from "@d4research/shared/HostProcess";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";

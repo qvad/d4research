@@ -35,18 +35,6 @@ import {
   type PullRequestGlyphIcon,
 } from "./pullRequestIcons";
 
-<<<<<<< a40d32fdc0
-/**
- * A host label as a flat tinted tag in the label's own color: a wash of it behind, the name
- * in a mix of it and the theme foreground. The mix leans to the foreground because hosts hand
- * out any color at all: at 30% of the label on light and 45% on dark, white, black and
- * GitHub's pale yellows all clear 4.5:1 on their wash, selected row included, and
- * saturated colors sit well above.
- * A label with no usable color falls back to the muted tag. Children ride after the name,
- * for an overflow count. The height is pinned so a labeled row is as one without.
- */
-=======
->>>>>>> 0bf265e2ba
 export function PullRequestLabelChip({
   label,
   size = "sm",

@@ -1,21 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * CheckpointStore - Repository interface for filesystem-backed workspace checkpoints.
- *
- * Owns hidden Git-ref checkpoint capture/restore and diff computation for a
- * workspace thread timeline. It does not store user-facing checkpoint metadata
- * and does not coordinate provider conversation rollback.
- *
- * The live adapter resolves the active VCS driver once per checkpoint operation
- * and delegates to the driver's optional checkpoint capability.
- *
- * Uses Effect `Context.Service` for dependency injection and exposes typed
- * domain errors for checkpoint storage operations.
- *
- * @module CheckpointStore
- */
-=======
->>>>>>> 0bf265e2ba
 import { VcsUnsupportedOperationError, type CheckpointRef } from "@d4research/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

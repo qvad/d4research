@@ -10,10 +10,6 @@ import {
   formatComposerContextReference,
   replaceComposerContextReferences,
 } from "@d4research/shared/composerContextReferences";
-<<<<<<< a40d32fdc0
-/** Clipboard records referenced by the copied text, including dependent screenshots. */
-=======
->>>>>>> 0bf265e2ba
 export function readPastedComposerContext(
   clipboardData: Pick<DataTransfer, "getData">,
 ): ComposerContextClipboardFragment | null {

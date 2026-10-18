@@ -212,56 +212,6 @@ export const makeCodexChatGptAuth = Effect.fn("makeCodexChatGptAuth")(function* 
           ),
     ),
   );
-<<<<<<< a40d32fdc0
-=======
-  const accountCounts = Effect.gen(function* () {
-    const instanceIds = new Set<string>([options.instanceId]);
-    if (Option.isSome(settings)) {
-      const current = yield* settings.value.getSettings;
-      instanceIds.add("codex");
-      for (const [id, instance] of Object.entries(current.providerInstances)) {
-        if (instance.driver === "codex") instanceIds.add(id);
-      }
-    }
-    const accounts = new Set<string>();
-    const connections = new Set<string>();
-    const savedConnections = new Set<string>();
-    let unidentifiedConnectedConnectionCount = 0;
-    for (const id of instanceIds) {
-      const registrations = yield* ProviderCredentialStore.make("codex-chatgpt-registration", id);
-      const registrationBytes = yield* registrations.get;
-      if (Option.isSome(registrationBytes)) {
-        const saved = yield* decodeRegistration(new TextDecoder().decode(registrationBytes.value));
-        for (const profile of "profiles" in saved ? saved.profiles : [saved]) {
-          savedConnections.add(profile.clientId);
-        }
-      }
-      const credentials = yield* ProviderCredentialStore.make("codex-chatgpt", id);
-      const credentialBytes = yield* credentials.get;
-      if (Option.isNone(credentialBytes)) continue;
-      const saved = yield* decodeSessions(new TextDecoder().decode(credentialBytes.value));
-      for (const session of "sessions" in saved ? saved.sessions : [saved]) {
-        if (!session.scopes.includes(REQUIRED_SCOPE) || connections.has(session.clientId)) continue;
-        connections.add(session.clientId);
-        // Subjects are client-scoped. Use verified email only for counting locally,
-        // never export it or merge the underlying profiles.
-        const email = session.email?.trim().toLowerCase();
-        if (email) accounts.add(email);
-        else unidentifiedConnectedConnectionCount++;
-      }
-    }
-    return {
-      accountCountScope: Option.isSome(settings) ? "environment" : "provider_instance",
-      connectedAccountCount: accounts.size,
-      connectedConnectionCount: connections.size,
-      savedConnectionCount: savedConnections.size,
-      unidentifiedConnectedConnectionCount,
-    };
-  }).pipe(
-    Effect.provideService(ServerSecretStore.ServerSecretStore, secrets),
-    Effect.provideService(Crypto.Crypto, crypto),
-  );
->>>>>>> 0bf265e2ba
   const saveRegistration = Effect.fnUntraced(function* (profile: typeof Registration.Type) {
     const saved = yield* readRegistrations;
     profile = {

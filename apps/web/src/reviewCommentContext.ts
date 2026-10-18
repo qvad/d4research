@@ -1,9 +1,5 @@
 import { PullRequestContextMetadata, type PullRequestReviewPosition } from "@d4research/contracts";
 import type { FileDiffMetadata, SelectedLineRange, SelectionSide } from "@pierre/diffs";
-<<<<<<< a40d32fdc0
-=======
-import { PullRequestContextMetadata, type PullRequestReviewPosition } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import * as Schema from "effect/Schema";
 
 const ReviewCommentSelectionSchema = Schema.Struct({

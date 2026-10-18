@@ -50,30 +50,6 @@ function stringifyYaml(options?: YamlStringifyOptions): SchemaGetter.Getter<stri
   );
 }
 
-<<<<<<< a40d32fdc0
-/**
- * Decodes a YAML string and encodes a value as YAML text.
- *
- * **When to use**
- *
- * Use when you need a schema transformation to decode YAML stored or
- * transmitted as a string before validating the parsed structure.
- *
- * **Details**
- *
- * Decode and encode failures become `InvalidValue` schema issues.
- *
- * **Example** (Parsing YAML)
- *
- * ```ts
- * import * as Schema from "effect/Schema"
- * import { fromYamlString } from "@d4research/shared/schemaYaml"
- *
- * const schema = Schema.String.pipe(Schema.decodeTo(Schema.Unknown, fromYamlString))
- * ```
- */
-=======
->>>>>>> 0bf265e2ba
 export const fromYamlString = new SchemaTransformation.Transformation<unknown, string>(
   parseYaml(),
   stringifyYaml(),

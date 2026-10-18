@@ -1,13 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Cursor account usage from its dashboard API, read with the saved CLI or
- * Keychain login. The dashboard covers CLI, desktop and headless usage from
- * every machine on the account.
- *
- * @module provider-cursor/server/accountUsage
- */
-=======
->>>>>>> 0bf265e2ba
 import type { UsageRecord } from "@d4research/provider-core/server/usage";
 import * as Crypto from "effect/Crypto";
 import * as Duration from "effect/Duration";

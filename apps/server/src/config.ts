@@ -11,10 +11,7 @@ import * as Schema from "effect/Schema";
 import { sweepStalePendingAttachments } from "./attachmentStore.ts";
 import { DEFAULT_SIGNAL_EXPORT, type SignalExport } from "@d4research/shared/observability";
 import * as OtelEnvironment from "@d4research/shared/otelEnvironment";
-<<<<<<< a40d32fdc0
-=======
 import packageJson from "../package.json" with { type: "json" };
->>>>>>> 0bf265e2ba
 
 export const DEFAULT_PORT = 3773;
 
@@ -90,10 +87,6 @@ export class ServerConfig extends Context.Service<
     readonly tailscaleServePort: number;
   }
 >()("d4research/config/ServerConfig") {
-<<<<<<< a40d32fdc0
-  /** @deprecated Import and use `layerTest` from this module. */
-=======
->>>>>>> 0bf265e2ba
   static readonly layerTest = (
     cwd: string,
     baseDirOrPrefix: string | { readonly prefix: string },

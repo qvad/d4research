@@ -2,11 +2,7 @@ import {
   commandHighlightLanguage,
   withVisibleControlCharacters,
 } from "@d4research/client-runtime/work-log/command-label";
-<<<<<<< a40d32fdc0
-import { Suspense, use, useMemo } from "react";
-=======
 import { Suspense, use } from "react";
->>>>>>> 0bf265e2ba
 
 import { useTheme } from "../../hooks/useTheme";
 import { RenderErrorBoundary } from "../RenderErrorBoundary";

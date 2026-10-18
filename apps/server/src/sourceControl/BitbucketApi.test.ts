@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0
 // @effect-diagnostics preferSchemaOverJson:off -- Fixtures assert raw JSON wire values and provider output.
-=======
->>>>>>> 0bf265e2ba
 import { SourceControlProviderKind } from "@d4research/contracts";
 import { assert, it, vi } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";

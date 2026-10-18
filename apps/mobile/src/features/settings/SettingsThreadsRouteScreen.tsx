@@ -10,11 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DEFAULT_SERVER_SETTINGS } from "@d4research/contracts";
 import { supportsSharedSettingsSync } from "@d4research/client-runtime/state/shared-settings";
-<<<<<<< a40d32fdc0
-import { AppText as Text } from "../../components/AppText";
-=======
 import { AppText as Text } from "../../components/ui/AppText";
->>>>>>> 0bf265e2ba
 import { mobilePreferencesAtom, updateMobilePreferencesAtom } from "../../state/preferences";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";

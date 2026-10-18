@@ -141,23 +141,6 @@ export function ProviderUpdatePrimaryNotification() {
     canOneClickUpdateProviderCandidate(provider, providers),
   );
 
-<<<<<<< a40d32fdc0
-  const openProviderSettings = useCallback(
-    (toastId?: ProviderUpdateToastId) => {
-      const activeToast = activeToastRef.current;
-      if (toastId !== undefined) {
-        toastManager.close(toastId);
-      } else if (activeToast) {
-        toastManager.close(activeToast.toastId);
-      }
-      if (activeToast && (toastId === undefined || activeToast.toastId === toastId)) {
-        activeToastRef.current = null;
-      }
-      void navigate({ to: "/settings/providers" });
-    },
-    [navigate],
-  );
-=======
   const openProviderSettings = (toastId?: ProviderUpdateToastId) => {
     const activeToast = activeToastRef.current;
     if (toastId !== undefined) {
@@ -173,7 +156,6 @@ export function ProviderUpdatePrimaryNotification() {
     }
     void navigate({ to: "/settings/providers" });
   };
->>>>>>> 0bf265e2ba
 
   useEffect(() => {
     const activeToast = activeToastRef.current;

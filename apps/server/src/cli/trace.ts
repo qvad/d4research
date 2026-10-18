@@ -1,11 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * `t3 trace summary` - per-span counts, rates, and latency percentiles from
- * the local server trace file and its rotated backups. It reads the files
- * directly, so it works while the server is stalled or stopped.
- */
-=======
->>>>>>> 0bf265e2ba
 import { PositiveInt } from "@d4research/contracts";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";

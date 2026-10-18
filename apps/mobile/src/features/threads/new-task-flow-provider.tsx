@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0
-=======
 import * as Dialog from "../../components/ui/Dialog";
->>>>>>> 0bf265e2ba
 import { resolveFilesystemReadAccess } from "@d4research/client-runtime/state/filesystem";
 import { useEnvironmentPresentation } from "../../state/presentation";
 import { environmentSession } from "../../state/session";
@@ -27,14 +24,10 @@ import {
   ThreadId,
 } from "@d4research/contracts";
 import { sanitizeNewRefName } from "@d4research/shared/git";
-<<<<<<< a40d32fdc0
 import {
   resolveNewThreadEnvMode,
   resolveProjectSettings,
 } from "@d4research/shared/projectSettings";
-=======
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@d4research/shared/projectSettings";
->>>>>>> 0bf265e2ba
 import { parseT3ProjectFile } from "@d4research/shared/t3ProjectFile";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";

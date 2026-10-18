@@ -1,12 +1,7 @@
-<<<<<<< a40d32fdc0
-import { scopeThreadRef, scopedThreadKey } from "@d4research/client-runtime/environment";
-import { useEffect } from "react";
-=======
 import { RegistryContext } from "@effect/atom-react";
 import { scopeThreadRef, scopedThreadKey } from "@d4research/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@d4research/client-runtime/state/shell";
 import { useContext, useEffect, useEffectEvent } from "react";
->>>>>>> 0bf265e2ba
 
 import { environmentThreadShells, threadEnvironment } from "../state/threads";
 import { useAtomCommand } from "../state/use-atom-command";

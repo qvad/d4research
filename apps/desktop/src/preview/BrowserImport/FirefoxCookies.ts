@@ -1,17 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Firefox cookie extraction.
- *
- * Firefox stores cookies unencrypted in `cookies.sqlite`, so there is no key
- * to fetch and no consent prompt — the file is readable by anything running as
- * the user. That is Mozilla's design choice, not a control being circumvented,
- * which is why this path works identically on macOS, Windows, and Linux while
- * the Chromium one needs a per-platform credential store.
- *
- * @module FirefoxCookies
- */
-=======
->>>>>>> 0bf265e2ba
 import * as NodeSqliteClient from "@d4research/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

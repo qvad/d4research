@@ -75,12 +75,8 @@ function ChecksBody({
     <>
       <ScrollArea className="max-h-64">
         <ul className="flex flex-col gap-1">
-<<<<<<< a40d32fdc0
           {/* Keyed by position as by name: the host is the one that decides how many runs
           share a name, and a repeated key is a rendering fault rather than a wrong list. */}
-=======
-          {}
->>>>>>> 0bf265e2ba
           {visibleChecks.map((check, index) => (
             <li key={`${index}:${check.name}`} className="flex items-center gap-2 text-xs">
               <PullRequestCheckStatusIcon status={check.status} />

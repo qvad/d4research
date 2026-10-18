@@ -1,8 +1,4 @@
 import type { ThreadPullRequestLink } from "@d4research/contracts";
-<<<<<<< a40d32fdc0:apps/web/src/components/pullRequest/pullRequestListLines.test.ts
-import { resolveThreadPullRequestChains } from "@d4research/shared/threadPullRequests";
-=======
->>>>>>> 0bf265e2ba:packages/shared/src/threadPullRequestListLines.test.ts
 import { describe, expect, it } from "vite-plus/test";
 
 import { pullRequestListLines, resolveThreadPullRequestChains } from "./threadPullRequests.ts";

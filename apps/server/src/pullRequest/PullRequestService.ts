@@ -4,10 +4,7 @@ import {
   sourceControlRepositorySelector,
 } from "@d4research/shared/sourceControl";
 import { normalizeGitRemoteUrl } from "@d4research/shared/git";
-<<<<<<< a40d32fdc0
-=======
 import { parseDiffFilePaths } from "@d4research/source-control-core/server/diffFileRevisions";
->>>>>>> 0bf265e2ba
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -160,10 +157,6 @@ const routingCredential = Context.Reference<{
   readonly credentialFingerprint: string;
   readonly viewer: string;
 } | null>("d4research/PullRequestService/routingCredential", { defaultValue: () => null });
-<<<<<<< a40d32fdc0
-// Internal only: the client cannot choose its cache's credential namespace.
-=======
->>>>>>> 0bf265e2ba
 const credentialNamespace = Symbol("pullRequestCredentialNamespace");
 type CredentialRef = PullRequestRef & { readonly [credentialNamespace]?: string };
 
@@ -358,18 +351,8 @@ function listCursorKey(host: string, repository: string): string {
 }
 
 /**
-<<<<<<< a40d32fdc0
- * Where a repository carries on, worked out from the slice just handed over. The boundary is the
- * instant of the oldest row in it: the next read asks for that instant and everything before it,
- * and names the rows already sent at it so none of them arrives twice.
- *
- * The names carry over when the boundary has not moved. A slice that ends on the same instant it
- * began on has to keep the earlier rows excluded as its own, or the read after it would
- * hand them over again.
-=======
  * A slice that ends on the same instant it began on has to keep the earlier rows excluded as
  * well as its own, or the read after it would hand them over again.
->>>>>>> 0bf265e2ba
  */
 function nextListCursor(
   previous: ListCursor | undefined,

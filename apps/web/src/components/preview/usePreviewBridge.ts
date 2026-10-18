@@ -6,10 +6,6 @@ import type {
   ScopedThreadRef,
   ThreadId,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { parseScopedThreadKey, scopedThreadKey } from "@d4research/client-runtime/environment";
-=======
->>>>>>> 0bf265e2ba
 import * as Option from "effect/Option";
 import { useEffect, useEffectEvent, useRef } from "react";
 

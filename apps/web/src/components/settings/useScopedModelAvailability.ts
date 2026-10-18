@@ -1,8 +1,4 @@
 import type { ProviderInstanceId, UnifiedSettings } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { mergeEnvironmentSettings } from "../../hooks/useSettings";
 import { getCustomModelOptionsByInstance } from "../../modelSelection";

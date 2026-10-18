@@ -38,7 +38,6 @@ function getProviderSnapshot(
   return providers.find((candidate) => candidate.instanceId === defaultInstanceId);
 }
 
-<<<<<<< a40d32fdc0
 export function getProviderDisplayName(
   providers: ReadonlyArray<ServerProvider>,
   provider: ProviderDriverKind,
@@ -66,8 +65,6 @@ export function isProviderEnabled(
 // Resolve an instance selection to the correlated live driver. If the
 // instance is absent, fall back to a live enabled provider instead of
 // inferring a driver from the missing instance id.
-=======
->>>>>>> 0bf265e2ba
 export function resolveSelectableProvider(
   providers: ReadonlyArray<ServerProvider>,
   provider: ProviderDriverKind | ProviderInstanceId | null | undefined,

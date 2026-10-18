@@ -1,20 +1,9 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-<<<<<<< a40d32fdc0
-/**
- * Putting a label on, and taking one off, from the row that says which it already wears.
- *
- * The repository's labels are read only once this menu opens, for the reason the reviewer menu
- * reads its people then: they are worth a request when somebody wants them and worth nothing on
- * every pull request they merely open.
- */
 import type {
   EnvironmentId,
   PullRequestLabelCandidate,
   PullRequestRef,
 } from "@d4research/contracts";
-=======
-import type { EnvironmentId, PullRequestLabelCandidate, PullRequestRef } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { CheckIcon, TagIcon } from "lucide-react";
 import { useState } from "react";
 

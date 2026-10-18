@@ -39,15 +39,6 @@ export interface SetPullRequestFilesViewedInput extends PullRequestFilesViewedSc
   readonly viewedAt: string;
 }
 
-<<<<<<< a40d32fdc0
-/**
- * How many marks one read of this store carries. Every one of them is a path held in a set and a
- * map for as the caller holds the read, so an unbounded read of a change request with
- * thousands of marks in it is paid for again per scope the caller is holding. Matched to what the
- * GitHub reader walks in one go, past what anyone reviews in a sitting.
- */
-=======
->>>>>>> 0bf265e2ba
 export const MAX_FILES_VIEWED_ROWS = 500;
 
 export interface PullRequestFilesViewedPage {

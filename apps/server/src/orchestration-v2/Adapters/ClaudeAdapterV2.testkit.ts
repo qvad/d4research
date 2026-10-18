@@ -33,10 +33,7 @@ import {
   resolveClaudeSdkExecutablePath,
 } from "../../provider/Drivers/ClaudeExecutable.ts";
 import * as ClaudeAdapterV2 from "./ClaudeAdapterV2.ts";
-<<<<<<< a40d32fdc0
-=======
 import { claudeTaskOutputRoot } from "./ClaudeTaskOutputTail.ts";
->>>>>>> 0bf265e2ba
 import * as IdAllocator from "@d4research/provider-core/server/IdAllocator";
 import { ProviderAdapterDriverCreateError } from "@d4research/provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";

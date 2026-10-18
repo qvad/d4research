@@ -1,13 +1,9 @@
-<<<<<<< a40d32fdc0
 import {
   T3_PROJECT_FILE_NAME,
   type EnvironmentId,
   type T3ProjectFile,
   type ThreadEnvMode,
 } from "@d4research/contracts";
-=======
-import { T3_PROJECT_FILE_NAME, type EnvironmentId, type T3ProjectFile } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { parseT3ProjectFile } from "@d4research/shared/t3ProjectFile";
 import { executeAtomQuery } from "@d4research/client-runtime/state/runtime";
 

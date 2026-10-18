@@ -1,3 +1,4 @@
+import { AuthAdministrativeScopes } from "@d4research/contracts";
 import {
   AuthStandardClientScopes,
   CommandId,
@@ -221,13 +222,8 @@ const withProjectCliSessionToken = <A, E, R>(
 ) =>
   Effect.acquireUseRelease(
     environmentAuth.issueSession({
-<<<<<<< a40d32fdc0
       scopes: AuthAdministrativeScopes,
       label: "d4research project cli",
-=======
-      scopes: AuthStandardClientScopes,
-      label: "t3 project cli",
->>>>>>> 0bf265e2ba
     }),
     (issued) => run(issued.token),
     (issued) => environmentAuth.revokeSession(issued.sessionId).pipe(Effect.ignore({ log: true })),

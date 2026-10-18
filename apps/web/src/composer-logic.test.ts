@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0
 import { describeStagedHandoffBanner } from "./composer-logic";
-=======
->>>>>>> 0bf265e2ba
 import { resolveComposerDispatchMode } from "@d4research/client-runtime/state/composer-dispatch";
 import { filterComposerPullRequestMatches } from "@d4research/shared/composerPullRequestMatches";
 import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@d4research/contracts";

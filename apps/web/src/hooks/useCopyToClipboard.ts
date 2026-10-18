@@ -4,10 +4,7 @@ import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
 } from "@d4research/shared/composerContextClipboard";
-<<<<<<< a40d32fdc0
-=======
 import { useStableCallback } from "./useStableCallback";
->>>>>>> 0bf265e2ba
 
 export class ClipboardApiUnavailableError extends Schema.TaggedError<ClipboardApiUnavailableError>()(
   "ClipboardApiUnavailableError",

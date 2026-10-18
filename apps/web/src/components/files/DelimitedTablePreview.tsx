@@ -1,9 +1,5 @@
 /* oxlint-disable react/no-array-index-key -- Table rows and columns have stable positions and may contain identical values. */
 import { parseDelimitedPreview } from "@d4research/shared/delimitedPreview";
-<<<<<<< a40d32fdc0
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { FileSurfaceNotice } from "./fileSurfaceChrome";
 

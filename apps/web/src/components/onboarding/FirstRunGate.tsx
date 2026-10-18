@@ -102,21 +102,10 @@ export function FirstRunGate({
   }));
   const { decision, stalled } = gateState;
   const settingsReadFailed = hydrationStatus === "failed" || hydrationStatus === "retrying";
-<<<<<<< a40d32fdc0
-  // A workspace still counts as fresh when its only content is the server's
-  // own cwd auto-bootstrap: web mode creates a project + thread from cwd at
-  // startup (`autoBootstrapProjectFromCwd` defaults on there), so "no
-  // projects at all" would mean `npx d4research` users never see the wizard. Any
-  // other project, more than one thread, or state in a non-primary
-  // environment is real user state — the aggregate hooks span every
-  // environment, and a saved remote's project must never read as "the
-  // bootstrap project" just because its root string matches the primary cwd.
-=======
   // A workspace still counts as fresh when its only content is the server's own
   // cwd auto-bootstrap: web mode creates a project + thread from cwd at startup
   // (`autoBootstrapProjectFromCwd` defaults on there), so "no projects at all"
   // would mean `npx d4research` users never see the wizard.
->>>>>>> 0bf265e2ba
   const serverCwd = serverConfig?.cwd ?? null;
   const primaryEnvironmentId = serverConfig?.environment.environmentId ?? null;
   const workspaceFresh =

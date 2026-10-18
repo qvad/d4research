@@ -1,15 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Host setup the shared headless browser needs, and the one command that does
- * it. Every failure here names that command, so the server log, an agent's tool
- * error, and the viewer all offer the same fix: `sudo t3 browser setup`.
- *
- * T3 never turns Chrome's sandbox off by itself. A host that cannot give it one
- * gets the command instead, and only the operator's explicit
- * `T3CODE_SERVER_BROWSER_SANDBOX=0` launches without it.
- */
-=======
->>>>>>> 0bf265e2ba
 import * as HostProcess from "@d4research/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

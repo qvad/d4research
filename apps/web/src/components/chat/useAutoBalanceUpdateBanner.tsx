@@ -1,11 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { ServerUpdateState } from "@d4research/client-runtime/state/server";
-<<<<<<< a40d32fdc0
-import { Atom } from "effect/reactivity";
-import { useMemo, useState } from "react";
-=======
 import { useState } from "react";
->>>>>>> 0bf265e2ba
 
 import { environmentIdsKey } from "~/state/environmentAtomList";
 import type { EnvironmentPresentation } from "~/state/environments";

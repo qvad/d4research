@@ -27,10 +27,7 @@ import {
   RunId,
   ThreadId,
   type OrchestrationV2ProviderThread,
-<<<<<<< a40d32fdc0
-=======
   type ProviderOptionDescriptor,
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import { GrokSettings } from "@d4research/provider-grok/settings";
 import * as HostProcess from "@d4research/shared/HostProcess";
@@ -62,15 +59,11 @@ import type * as EffectAcpSchema from "effect-acp/compat";
 import * as TestProviderHost from "@d4research/provider-testing/TestProviderHost";
 import * as McpProviderSessions from "@d4research/provider-core/server/McpProviderSessions";
 import * as AcpSessionRuntime from "@d4research/provider-acp/server/AcpSessionRuntime";
-<<<<<<< a40d32fdc0
-import { ACP_SESSION_MODE_OPTION_ID } from "@d4research/provider-acp/server/sessionConfig";
-=======
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_SESSION_MODE_OPTION_ID,
   acpProviderOptionDescriptors,
 } from "@d4research/provider-acp/server/sessionConfig";
->>>>>>> 0bf265e2ba
 import {
   extractXAiAcpSubagentEndNotice,
   extractXAiAcpSubagentUpdate,

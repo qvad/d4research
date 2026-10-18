@@ -315,10 +315,6 @@ export const DesktopUpdateStateSchema = Schema.Struct({
   notAppliedVersion: Schema.optionalKey(Schema.String),
 });
 
-<<<<<<< a40d32fdc0
-/** The desktop app's `d4research` command on PATH, managed from Settings. */
-=======
->>>>>>> 0bf265e2ba
 export const DesktopCliCommandStateSchema = Schema.Struct({
   supported: Schema.Boolean,
   installedPath: Schema.NullOr(Schema.String),
@@ -1130,10 +1126,6 @@ export interface DesktopBridge {
   downloadUpdate: () => Promise<DesktopUpdateActionResult>;
   installUpdate: () => Promise<DesktopUpdateActionResult>;
   onUpdateState: (listener: (state: DesktopUpdateState) => void) => () => void;
-<<<<<<< a40d32fdc0
-  /** Settings → `d4research` command. Optional: older desktop builds lack it. */
-=======
->>>>>>> 0bf265e2ba
   cliCommand?: {
     getState: () => Promise<DesktopCliCommandState>;
     install: () => Promise<DesktopCliCommandState>;

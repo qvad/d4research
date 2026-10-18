@@ -118,7 +118,6 @@ export type {
   RespondToThreadApprovalInput,
   RespondToThreadUserInputInput,
   DismissThreadUserInputInput,
-  RetryWorkspacePreparationInput,
   RevertThreadCheckpointInput,
   RetryWorkspacePreparationInput,
   SetThreadInteractionModeInput,

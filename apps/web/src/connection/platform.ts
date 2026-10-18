@@ -20,10 +20,6 @@ import {
 } from "@d4research/client-runtime/connection";
 import { bootstrapRemoteBearerSession } from "@d4research/client-runtime/authorization";
 import { fetchRemoteEnvironmentDescriptor } from "@d4research/client-runtime/environment";
-<<<<<<< a40d32fdc0
-=======
-import { managedRelayAccountChanges, managedRelaySessionAtom } from "@d4research/client-runtime/relay";
->>>>>>> 0bf265e2ba
 import { EnvironmentRpcRequestObserver } from "@d4research/client-runtime/rpc";
 import {
   AuthStandardClientScopes,
@@ -89,8 +85,6 @@ const layerConnectivity = Connectivity.layer({
   ),
 });
 
-<<<<<<< a40d32fdc0
-=======
 interface NetworkInformationLike extends EventTarget {
   readonly type?: string;
 }
@@ -124,7 +118,6 @@ const networkPathChanges = Stream.callback<"network-changed">((queue) =>
   ).pipe(Effect.asVoid),
 );
 
->>>>>>> 0bf265e2ba
 const layerWakeups = Wakeups.layer({
   changes: Stream.callback<"application-active">((queue) =>
     Effect.acquireRelease(

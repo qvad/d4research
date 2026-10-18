@@ -63,10 +63,7 @@ import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { WorktreeBaseBranchPicker } from "../WorktreeBaseBranchPicker";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
-<<<<<<< a40d32fdc0
-=======
 import { ConnectionStatusDot, connectionPhaseDotClassName } from "../ConnectionStatusDot";
->>>>>>> 0bf265e2ba
 import { AuthOrchestrationOperateScope } from "@d4research/contracts";
 import { readEnvironmentScope } from "~/state/session";
 import { useSettingsScope } from "./SettingsScopeContext";
@@ -909,24 +906,6 @@ function WebhookEndpointField({
   );
 }
 
-<<<<<<< a40d32fdc0
-=======
-function WebhookDeliveryMode({ environmentId }: { readonly environmentId: EnvironmentId }) {
-  const cloudLink = usePrimaryCloudLinkState();
-  if (cloudLink.target?.environmentId !== environmentId || cloudLink.data === null) return null;
-  return (
-    <p className="text-xs text-muted-foreground">
-      {cloudLink.data.holdWebhooksWhileOffline
-        ? "Held for up to 24 hours while this environment is offline. "
-        : "Forwarded live. Requests fail while this environment is offline. "}
-      <Link to="/settings/connections" className="underline underline-offset-2">
-        Change in Connections
-      </Link>
-    </p>
-  );
-}
-
->>>>>>> 0bf265e2ba
 function ScheduledTaskEditorDialog({
   initialEnvironmentId,
   task,

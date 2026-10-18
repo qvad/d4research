@@ -34,11 +34,7 @@ import * as Stream from "effect/Stream";
 import * as TestProviderHost from "@d4research/provider-testing/TestProviderHost";
 import * as McpProviderSessions from "@d4research/provider-core/server/McpProviderSessions";
 import type { MuseItem } from "./protocol.ts";
-<<<<<<< a40d32fdc0
 import type { MuseSdkHost, MuseSdkHostOptions } from "./sdk.ts";
-=======
-import type { MuseSdkHost } from "./sdk.ts";
->>>>>>> 0bf265e2ba
 import * as IdAllocator from "@d4research/provider-core/server/IdAllocator";
 import * as ProviderAdapter from "@d4research/provider-core/server/ProviderAdapter";
 import type * as ProviderContinuationRequests from "@d4research/provider-core/server/ProviderContinuationRequests";

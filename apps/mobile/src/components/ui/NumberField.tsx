@@ -11,13 +11,6 @@ import {
   presentationBackground,
   tag,
 } from "@expo/ui/swift-ui/modifiers";
-<<<<<<< a40d32fdc0:apps/mobile/src/features/settings/components/AutoSettleDaysField.ios.tsx
-import {
-  MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
-  MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
-} from "@d4research/contracts";
-=======
->>>>>>> 0bf265e2ba:apps/mobile/src/components/ui/NumberField.tsx
 import { useState } from "react";
 
 import { NativeThemeHost } from "./NativeThemeHost";

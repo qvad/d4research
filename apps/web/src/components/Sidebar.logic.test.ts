@@ -63,7 +63,6 @@ import {
 } from "./Sidebar.logic";
 import { threadSearchMatchKey } from "@d4research/client-runtime/state/thread-search";
 import { sortSettledThreads } from "@d4research/client-runtime/state/thread-sort";
-<<<<<<< a40d32fdc0
 import {
   EnvironmentId,
   ProjectId,
@@ -71,9 +70,6 @@ import {
   RunId,
   ThreadId,
 } from "@d4research/contracts";
-=======
-import { EnvironmentId, ProjectId, ProviderInstanceId, RunId, ThreadId } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 
 import {
   DEFAULT_INTERACTION_MODE,

@@ -1,10 +1,6 @@
 import {
   ORCHESTRATION_CACHE_SCHEMA_VERSION,
   ORCHESTRATION_THREAD_CACHE_SCHEMA_VERSION,
-<<<<<<< a40d32fdc0
-  StoredOrchestrationShellSnapshot,
-=======
->>>>>>> 0bf265e2ba
 } from "@d4research/client-runtime/platform";
 import {
   CommandId,

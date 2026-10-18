@@ -1,9 +1,5 @@
 import { scopeProjectRef } from "@d4research/client-runtime/environment";
 import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import {
   readPullRequestDetailSnapshot,

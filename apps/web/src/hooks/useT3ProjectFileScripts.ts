@@ -5,10 +5,6 @@ import {
   type T3ProjectFileScript,
 } from "@d4research/contracts";
 import { parseT3ProjectFile } from "@d4research/shared/t3ProjectFile";
-<<<<<<< a40d32fdc0
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { useProjectFileQuery } from "~/components/files/projectFilesQueryState";
 

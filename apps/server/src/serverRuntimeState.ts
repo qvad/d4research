@@ -5,10 +5,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { writeFileStringAtomically } from "@d4research/shared/atomicWrite";
-<<<<<<< a40d32fdc0
-=======
 import packageJson from "../package.json" with { type: "json" };
->>>>>>> 0bf265e2ba
 import type * as ServerConfig from "./config.ts";
 import { formatHostForUrl, isWildcardHost } from "./startupAccess.ts";
 

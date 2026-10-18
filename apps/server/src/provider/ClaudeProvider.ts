@@ -18,7 +18,6 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
-<<<<<<< a40d32fdc0
 import {
   createModelCapabilities,
   getModelSelectionStringOptionValue,
@@ -27,10 +26,6 @@ import {
 } from "@d4research/shared/model";
 import { resolveSpawnCommand } from "@d4research/shared/shell";
 import { compareSemverVersions } from "@d4research/shared/semver";
-=======
-import { createModelCapabilities } from "@d4research/shared/model";
-import { resolveSpawnCommand } from "@d4research/shared/shell";
->>>>>>> 0bf265e2ba
 import {
   query as claudeQuery,
   type Options as ClaudeQueryOptions,
@@ -763,25 +758,18 @@ export function buildClaudeCapabilitiesProbeQueryOptions(input: {
     // SDK combines this empty explicit map with --strict-mcp-config, which
     // Claude refuses next to a managed-mcp.json that already excludes them.
     mcpServers: {},
-<<<<<<< a40d32fdc0
-    strictMcpConfig: true,
-    settings: { disableAllHooks: true },
-=======
     ...(input.managedMcpConfig ? {} : { strictMcpConfig: true }),
->>>>>>> 0bf265e2ba
+    settings: { disableAllHooks: true },
     env: {
       ...input.environment,
       // Connected claude.ai MCP servers are discovered outside filesystem
       // config; disable them independently for this health check.
       ENABLE_CLAUDEAI_MCP_SERVERS: "false",
-<<<<<<< a40d32fdc0
-=======
       // Skipping it also avoids Claude spawning a Windows `tasklist | findstr` process tree on
       // every periodic refresh.
       FORCE_CODE_TERMINAL: undefined,
       CLAUDE_CODE_AUTO_CONNECT_IDE: "0",
       CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL: "1",
->>>>>>> 0bf265e2ba
     },
     ...(input.cwd ? { cwd: input.cwd } : {}),
     stderr: () => {},
@@ -960,11 +948,8 @@ const probeClaudeCapabilities = (
       claudeSettings.binaryPath,
       claudeEnvironment,
     );
-<<<<<<< a40d32fdc0
     const usageCheckedAt = DateTime.formatIso(yield* DateTime.now);
-=======
     const managedMcpConfig = yield* hasClaudeManagedMcpConfig();
->>>>>>> 0bf265e2ba
     return yield* Effect.tryPromise(async () => {
       const q = claudeQuery({
         // Never yield — we only need initialization data, not a conversation.

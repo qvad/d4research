@@ -560,16 +560,6 @@ const make = (options?: StartupOptions) =>
 
       yield* forkParked(
         Effect.gen(function* () {
-<<<<<<< a40d32fdc0
-=======
-          yield* Effect.logDebug("startup phase: recording startup heartbeat");
-          yield* recordStartupHeartbeat.pipe(
-            Effect.withSpan("server.startup.heartbeat.record", {
-              attributes: { "startup.phase": "heartbeat.record" },
-            }),
-            Effect.ignoreCause({ log: true }),
-          );
->>>>>>> 0bf265e2ba
           if (serverConfig.startupPresentation === "headless") {
             yield* Effect.logDebug("startup phase: headless access info");
             const accessInfo = yield* issueHeadlessServeAccessInfo();

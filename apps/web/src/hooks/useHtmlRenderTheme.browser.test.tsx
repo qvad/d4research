@@ -1,12 +1,7 @@
 import { HTML_RENDER_DEFAULT_FONTS, type HtmlRenderTheme } from "@d4research/shared/htmlRender";
 import { BUILT_IN_THEME_IDS } from "@d4research/shared/themePalettes";
-<<<<<<< a40d32fdc0:apps/web/src/hooks/useHtmlRenderTheme.test.ts
-import { act, createElement, useEffect } from "react";
-import { create, type ReactTestRenderer } from "react-test-renderer";
-=======
 import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
->>>>>>> 0bf265e2ba:apps/web/src/hooks/useHtmlRenderTheme.browser.test.tsx
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {

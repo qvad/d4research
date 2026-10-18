@@ -6,11 +6,8 @@ import {
   LOCAL_DEVICE_HOST_ID,
   ThreadId,
   type DeviceServiceState,
-<<<<<<< a40d32fdc0
-=======
   type ServerSettings as Settings,
   type SshDeviceHostConfig,
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";

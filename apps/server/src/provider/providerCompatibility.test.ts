@@ -25,12 +25,7 @@ import {
 const driver = ProviderDriverKind.make("codex");
 const policy: ProviderCompatibilityPolicy = {
   driver,
-<<<<<<< a40d32fdc0
-  // d4research: the server package is 0.2.x, so the window must include it.
-  t3CodeRange: ">=0.0.42 <1.0.0",
-=======
   t3CodeRange: ">=0.0.0",
->>>>>>> 0bf265e2ba
   recommendedVersion: "2.0.0",
   recommendedRange: ">=2.0.0 <3.0.0",
   ranges: [
@@ -60,12 +55,9 @@ const V2_RELEASE = "0.0.46";
 describe("provider compatibility", () => {
   it("bundles a compatibility policy for every built-in harness", () => {
     for (const builtIn of BUILT_IN_DRIVERS) {
-<<<<<<< a40d32fdc0
       // d4research: fork-only drivers have no upstream compatibility policy.
       if (["agy", "muse", "junie"].includes(builtIn.driverKind)) continue;
       // Registry entries are arbitrary external ACP agents, not one versioned harness.
-=======
->>>>>>> 0bf265e2ba
       if (builtIn.driverKind === "acpRegistry") continue;
       assert.isDefined(
         resolveProviderCompatibility(
@@ -228,9 +220,6 @@ describe("provider compatibility", () => {
     ] as const) {
       assert.strictEqual(resolveProviderCompatibility([policy], driver, version)?.status, expected);
     }
-<<<<<<< a40d32fdc0
-    assert.isUndefined(resolveProviderCompatibility([policy], driver, "0.9.0", "1.0.0"));
-=======
   });
 
   it("applies policies only within their T3 Code version range", () => {
@@ -244,7 +233,6 @@ describe("provider compatibility", () => {
     for (const version of ["0.0.41", "0.1.0"]) {
       assert.isUndefined(resolveProviderCompatibility([scopedPolicy], driver, "0.9.0", version));
     }
->>>>>>> 0bf265e2ba
   });
 
   it("supports every driver without inventing policies for uncovered adapters", () => {

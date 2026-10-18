@@ -8,10 +8,7 @@ import {
   USAGE_CONTRACT_VERSION,
   type EnvironmentId,
   type UsageProviderKind,
-<<<<<<< a40d32fdc0
-=======
   type UsageSummaryInput,
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import { CircleAlertIcon, ChevronDownIcon, InfoIcon, SlidersHorizontalIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -1479,14 +1476,6 @@ function UsageProviderFilter({
   );
 }
 
-<<<<<<< a40d32fdc0
-/**
- * Stand-in with the loaded page's shape, using the shared `Skeleton` bars so it
- * breathes with the same `animate-skeleton` pulse as every other loading state.
- * Replaced by results as the first environment answers.
- */
-=======
->>>>>>> 0bf265e2ba
 function UsageSkeleton() {
   return (
     <>

@@ -1,13 +1,4 @@
 import { SourceControlProviderKind } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-/**
- * The GitCafe driver: repository operations and discovery through `cafe` and git, and pull
- * requests through GitCafe's REST API on git.cafe and staging.git.cafe.
- *
- * @module source-control-gitcafe/server/driver
- */
-=======
->>>>>>> 0bf265e2ba
 import { defineSourceControlDriver } from "@d4research/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 

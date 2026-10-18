@@ -1,9 +1,5 @@
 import { type RunId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { type MouseEvent, memo, useCallback, useMemo, useState } from "react";
-=======
 import { type MouseEvent, memo, useState } from "react";
->>>>>>> 0bf265e2ba
 import { type TurnDiffFileChange } from "../../types";
 import {
   buildTurnDiffTree,
@@ -49,15 +45,11 @@ export const ChangedFilesCard = memo(function ChangedFilesCard(props: {
     onOpenTurnDiff,
     onFileContextMenu,
   } = props;
-<<<<<<< a40d32fdc0
-  const summaryStat = useMemo(() => summarizeTurnDiffStats(files), [files]);
-  const scopeSummary = useMemo(() => summarizeChangedFileScopes(files), [files]);
-  const previewFiles = useMemo(() => selectChangedFilePreview(files), [files]);
-  const compactPreviewVisible = showCompactPreview && !expanded;
-=======
   const summaryStat = summarizeTurnDiffStats(files);
+  const scopeSummary = summarizeChangedFileScopes(files);
+  const previewFiles = selectChangedFilePreview(files);
+  const compactPreviewVisible = showCompactPreview && !expanded;
   const hasDirectories = files.some((file) => /[/\\]/.test(file.path));
->>>>>>> 0bf265e2ba
 
   return (
     <div

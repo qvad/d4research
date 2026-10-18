@@ -6,17 +6,8 @@ import * as Option from "effect/Option";
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import { makeComponentLogger } from "./DesktopObservability.ts";
 
-<<<<<<< a40d32fdc0
-// A desktop install puts no `d4research` on PATH, so commands the server asks a person
-// to run (`sudo d4research browser setup`) had nothing to call. The app keeps a small
-// launcher for its bundled CLI in the T3 home, which is never on PATH and so
-// never shadows another `d4research`, and the server names it by absolute path in those
-// commands through T3CODE_CLI_PATH. An AppImage mounts somewhere new each run,
-// so its launcher mounts the AppImage itself instead of pointing into it.
-=======
 // An AppImage mounts somewhere new each run, so its launcher mounts the
 // AppImage itself instead of pointing into it.
->>>>>>> 0bf265e2ba
 const { logInfo, logWarning } = makeComponentLogger("desktop-cli-shim");
 
 export const MARKER = "Written by d4research: runs the desktop app's bundled d4research CLI.";
@@ -130,10 +121,6 @@ export const renderCliShim = (input: {
   ].join("\n");
 };
 
-<<<<<<< a40d32fdc0
-/** Where the packaged app keeps its launcher: `<T3 home>/bin/d4research`, `d4research.cmd` on Windows. */
-=======
->>>>>>> 0bf265e2ba
 export const launcherPath = (environment: DesktopEnvironment.DesktopEnvironment["Service"]) =>
   environment.path.join(
     environment.baseDir,
@@ -164,20 +151,12 @@ export const install = Effect.gen(function* () {
   return yield* Effect.gen(function* () {
     const existing = yield* fs.readFileString(shimPath).pipe(Effect.option);
     if (Option.isSome(existing) && !existing.value.includes(MARKER)) {
-<<<<<<< a40d32fdc0
       // Someone else's file; leave it, and let commands fall back to plain `d4research`.
       yield* logWarning("leaving a d4research launcher the app did not write", { shimPath });
-=======
-      yield* logWarning("leaving a t3 launcher the app did not write", { shimPath });
->>>>>>> 0bf265e2ba
       return Option.none<string>();
     }
     if (Option.getOrUndefined(existing) !== content) {
       yield* fs.makeDirectory(path.dirname(shimPath), { recursive: true });
-<<<<<<< a40d32fdc0
-      // Written beside the launcher and renamed over it, so a running `d4research` never reads half a file.
-=======
->>>>>>> 0bf265e2ba
       const staging = `${shimPath}.${process.pid}.tmp`;
       yield* fs.writeFileString(staging, content, { mode: 0o755 });
       yield* fs.rename(staging, shimPath);
@@ -185,10 +164,6 @@ export const install = Effect.gen(function* () {
     }
     return Option.some(shimPath);
   }).pipe(
-<<<<<<< a40d32fdc0
-    // Best-effort: nothing here may block the backend's start; commands then fall back to plain `d4research`.
-=======
->>>>>>> 0bf265e2ba
     Effect.catchCause((cause) =>
       logWarning("could not install d4research launcher", {
         shimPath,

@@ -36,14 +36,10 @@ import {
   isProjectFaviconPath,
   PROJECT_FAVICON_FALLBACK_MARKER,
 } from "@d4research/shared/projectFavicon";
-<<<<<<< a40d32fdc0
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   toolOutputImages,
 } from "@d4research/shared/toolOutput";
-=======
-import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@d4research/shared/toolOutput";
->>>>>>> 0bf265e2ba
 import * as Clock from "effect/Clock";
 import * as Crypto from "effect/Crypto";
 import * as Effect from "effect/Effect";

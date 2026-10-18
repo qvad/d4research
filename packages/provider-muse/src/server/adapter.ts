@@ -1760,15 +1760,11 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
                   ...(config ? { config } : {}),
                   ...(startModel ? { modelId: startModel } : {}),
                   providerId: "meta",
-<<<<<<< a40d32fdc0
                   approvalMode: museApprovalMode(
                     args.runtimePolicy.runtimeMode,
                     options.settings.approvalMode,
                   ),
-=======
-                  approvalMode: museApprovalMode(args.runtimePolicy.runtimeMode),
                   permissionProfile,
->>>>>>> 0bf265e2ba
                 },
           ).pipe(
             Effect.catch((error) => {
@@ -1887,7 +1883,6 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
           );
         if (turnInput.runtimePolicy.runtimeMode !== input.runtimePolicy.runtimeMode)
           return yield* protocolError("Runtime policy changes require a fresh Muse host");
-<<<<<<< a40d32fdc0
         if (turnInput.runtimePolicy.interactionMode !== interactionMode) {
           // Host flags enforce plan mode. Retire its callbacks before closing it.
           hostEpoch++;
@@ -1908,8 +1903,6 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
           });
         }
         // A continuation run takes the turn Muse already started; it sends no prompt.
-=======
->>>>>>> 0bf265e2ba
         const continuation =
           turnInput.message.createdBy === "agent" &&
           turnInput.message.creationSource === "provider";

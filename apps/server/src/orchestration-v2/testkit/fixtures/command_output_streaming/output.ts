@@ -1,6 +1,9 @@
 import { assert } from "@effect/vitest";
 import type { ProviderReplayTranscript } from "@d4research/contracts";
-import { normalizeTerminalOutput, terminalOutputPlainText } from "@d4research/shared/terminalOutput";
+import {
+  normalizeTerminalOutput,
+  terminalOutputPlainText,
+} from "@d4research/shared/terminalOutput";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

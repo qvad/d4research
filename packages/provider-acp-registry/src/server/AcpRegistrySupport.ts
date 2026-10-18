@@ -12,10 +12,7 @@ import {
 } from "@d4research/contracts";
 import type { AcpRegistryDistributionPreference } from "../settings.ts";
 import type { AcpRegistrySettings } from "../settings.ts";
-<<<<<<< a40d32fdc0
-=======
 import { cliArchiveTarCommand } from "@d4research/shared/cliRelease";
->>>>>>> 0bf265e2ba
 import * as HostProcess from "@d4research/shared/HostProcess";
 import {
   mergePathEntries,

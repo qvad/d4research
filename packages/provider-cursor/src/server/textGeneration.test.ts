@@ -1,8 +1,4 @@
-<<<<<<< a40d32fdc0
-import type { RunResult } from "@cursor/sdk";
-=======
 import type { RunResult, SdkCredentialStore, StoredSdkCredentials } from "@cursor/sdk";
->>>>>>> 0bf265e2ba
 import { ProviderInstanceId, TextGenerationError } from "@d4research/contracts";
 import { CursorSettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";

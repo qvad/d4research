@@ -1,9 +1,6 @@
 import { EnvironmentId, type DeviceDetail, type DeviceSummary } from "@d4research/contracts";
 import type { DeviceHubAccess } from "@d4research/client-runtime/device/hub-access";
-<<<<<<< a40d32fdc0:apps/web/src/components/device/useDeviceControls.test.tsx
-=======
 import * as Cause from "effect/Cause";
->>>>>>> 0bf265e2ba:apps/web/src/components/device/useDeviceControls.browser.test.tsx
 import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";

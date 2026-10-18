@@ -6,12 +6,7 @@ import {
   type ProjectIconColor,
   type ProjectIconOverride,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { DynamicIcon, type IconName } from "lucide-react/dynamic";
-import { useEffect, useMemo, useRef, useState } from "react";
-=======
 import { createElement, useEffect, useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 import {
   filterProjectIconNames,
   firstEmoji,

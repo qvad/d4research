@@ -1,29 +1,17 @@
-<<<<<<< a40d32fdc0
-// @effect-diagnostics nodeBuiltinImport:off - Vite build hooks run outside the Effect server runtime.
-import babel from "@rolldown/plugin-babel";
-import tailwindcss from "@tailwindcss/vite";
-=======
+// @effect-diagnostics nodeBuiltinImport:off - Build plugins use Node filesystem APIs before the runtime exists.
+import { tailwindPlugins } from "./vite/tailwind";
 import * as NodeZlib from "node:zlib";
 
 import react from "@vitejs/plugin-react";
->>>>>>> 0bf265e2ba
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
-import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import compression from "compression";
-<<<<<<< a40d32fdc0
 import * as NodeFSP from "node:fs/promises";
-import * as NodeZlib from "node:zlib";
-import { defineConfig, type Connect, type Plugin } from "vite-plus";
-import "vite-plus/test/config";
-import { defineProject, type TestProjectInlineConfiguration } from "vite-plus/test/config";
-=======
 import { playwright } from "vite-plus/test/browser-playwright";
 import { defineProject, type TestProjectInlineConfiguration } from "vite-plus/test/config";
 import "vite-plus/test/config";
 import { defineConfig, type Connect, type Plugin } from "vite-plus";
 import * as Hash from "effect/Hash";
 import pkg from "./package.json" with { type: "json" };
->>>>>>> 0bf265e2ba
 
 import {
   DEV_PROXIED_ORIGIN_PRESERVING_PREFIXES,
@@ -32,7 +20,7 @@ import {
 
 import { loadRepoEnv } from "../../scripts/lib/repo-env";
 import { thirdPartyLicensesPlugin } from "../../scripts/lib/third-party-licenses";
-import pkg from "./package.json";
+
 import { stampPwaServiceWorker } from "./src/pwaServiceWorkerBuild";
 
 const repoEnv = loadRepoEnv();
@@ -203,17 +191,8 @@ export default defineConfig(() => {
         ],
       }),
       tanstackRouter({ autoCodeSplitting: true }),
-<<<<<<< a40d32fdc0
-      react(),
-      babel({
-        // We need to be explicit about the parser options after moving to @vitejs/plugin-react v6.0.0
-        // This is because the babel plugin only automatically parses typescript and jsx based on relative paths (e.g. "**/*.ts")
-        // whereas the previous version of the plugin parsed all files with a .ts extension.
-        // This is causing our packages/ directory to fail to parse, as they are not relative to the CWD.
-        parserOpts: { plugins: ["typescript", "jsx"] },
-        presets: [reactCompilerPreset()],
-      }),
-      tailwindcss(),
+      react({ compiler: true }),
+      tailwindPlugins(bundledDev),
       {
         name: "t3code-pwa-build-stamp",
         apply: "build",
@@ -224,10 +203,6 @@ export default defineConfig(() => {
           await NodeFSP.writeFile(outputUrl, stampPwaServiceWorker(source, pwaBuildId), "utf8");
         },
       },
-=======
-      react({ compiler: true }),
-      tailwindPlugins(bundledDev),
->>>>>>> 0bf265e2ba
     ],
     optimizeDeps: {
       include: [

@@ -5,11 +5,7 @@ import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { CheckIcon } from "lucide-react";
-<<<<<<< a40d32fdc0
-import { useMemo, useState } from "react";
-=======
 import { useState } from "react";
->>>>>>> 0bf265e2ba
 import { squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
 import {
   type AcpRegistrySearchAgent,
@@ -61,16 +57,8 @@ import { AddManagedCodexAccountDialog } from "./CodexSetupSection";
 import { ProviderEnvironmentSection } from "./ProviderInstanceCard";
 
 /**
-<<<<<<< a40d32fdc0
- * Normalize a user-provided label into a slug suffix for the instance id.
- * The full id is formed by prefixing the driver slug. For example, label "Work" on
- * driver "codex" becomes `codex_work`. Output is trimmed to 48 chars so the
- * final composed id stays under the 64-char slug cap enforced by
- * `ProviderInstanceId` in `@d4research/contracts`.
-=======
  * Output is trimmed to 48 chars so the final composed id stays under the 64-char slug cap
  * enforced by `ProviderInstanceId` in `@d4research/contracts`.
->>>>>>> 0bf265e2ba
  */
 function slugifyLabel(value: string): string {
   return value

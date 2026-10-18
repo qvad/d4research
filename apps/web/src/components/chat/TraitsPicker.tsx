@@ -16,11 +16,7 @@ import {
   isClaudeUltrathinkPrompt,
   normalizeModelSlug,
 } from "@d4research/shared/model";
-<<<<<<< a40d32fdc0
-import { memo, useCallback } from "react";
-=======
 import { memo } from "react";
->>>>>>> 0bf265e2ba
 import { BrainIcon } from "lucide-react";
 import {
   Menu,

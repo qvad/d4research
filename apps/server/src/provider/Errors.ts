@@ -1,6 +1,5 @@
 import * as Schema from "effect/Schema";
 
-<<<<<<< a40d32fdc0
 /**
  * ProviderAdapterValidationError - Invalid adapter API input.
  */
@@ -100,8 +99,6 @@ export type ProviderAdapterError =
  * settings, or because routing is asked for an instance before the registry
  * has finished its first reload.
  */
-=======
->>>>>>> 0bf265e2ba
 export class ProviderInstanceNotFoundError extends Schema.TaggedError<ProviderInstanceNotFoundError>()(
   "ProviderInstanceNotFoundError",
   {

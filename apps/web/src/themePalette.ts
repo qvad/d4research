@@ -304,7 +304,6 @@ function legacyThemeMode(theme: ThemePreference): ThemeAppearance | null {
   return theme === LEGACY_T3_CHAT_DARK_THEME_ID ? "dark" : null;
 }
 
-<<<<<<< a40d32fdc0
 /**
  * The palette T3 Code wears with no theme installed, captured from the app's
  * stock tokens (index.css) so a draft seeded from the default look paints the
@@ -446,8 +445,6 @@ const T3_CODE_DARK_THEME_COLORS: ThemeColors = {
  * carries the flagship T3 Chat palette used to fill roles omitted by theme
  * files.
  */
-=======
->>>>>>> 0bf265e2ba
 export function getStandardThemeColors(appearance: ThemeAppearance): ThemeColors {
   if (appearance === "dark") {
     return (standardDarkThemeColors ??= decodeThemeColors(T3_CODE_DARK_THEME_COLORS));

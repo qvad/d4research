@@ -201,14 +201,6 @@ export type PullRequestReviewerKind = typeof PullRequestReviewerKind.Type;
 
 export const PullRequestReviewerCandidate = Schema.Struct({
   ...PullRequestActor.fields,
-<<<<<<< a40d32fdc0
-  /**
-   * How the host addresses this reviewer when a review is requested, which is not always the
-   * handle it shows: GitHub takes a login or a team slug, while GitLab takes a numeric user id.
-   * Opaque to the page, which sends back whatever the candidate arrived with.
-   */
-=======
->>>>>>> 0bf265e2ba
   id: TrimmedNonEmptyString,
   kind: PullRequestReviewerKind,
   isRequested: Schema.Boolean,
@@ -267,16 +259,6 @@ export type PullRequestReviewerCapabilities = typeof PullRequestReviewerCapabili
 export const PullRequestViewedFilesStore = Schema.Literals(["host", "environment"]);
 export type PullRequestViewedFilesStore = typeof PullRequestViewedFilesStore.Type;
 
-<<<<<<< a40d32fdc0
-/**
- * What a provider can actually do, so a surface can hide what is missing rather than offer an
- * action that would fail. Every provider fills this in for itself; nothing is assumed.
- *
- * Hosts differ more than they look: Azure DevOps exposes no patch through its CLI. Provider
- * capabilities keep unsupported actions from becoming dead buttons.
- */
-=======
->>>>>>> 0bf265e2ba
 export const PullRequestCapabilities = Schema.Struct({
   diff: Schema.Boolean,
   comment: Schema.Boolean,

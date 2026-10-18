@@ -119,18 +119,10 @@ export const isValidHandoffMemoryText = (text: string): boolean =>
   text.length > 0 && text.length <= MAX_HANDOFF_MEMORY_CHARACTERS;
 const LOOPBACK_HOSTNAMES = new Set(["127.0.0.1", "::1", "localhost"]);
 const SVG_CONTENT_SECURITY_POLICY = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
-<<<<<<< a40d32fdc0
-// HTML previews are agent output, not the app. The sandbox gives the document an
-// opaque origin: scripts run, but same-origin cookies, storage, and API calls are
-// out of reach. Relative sibling assets still load through their signed URLs.
-// No modals: agent HTML can open without a click (inline renders, and mobile
-// loads it as the top document), and must not raise blocking dialogs.
-=======
 // The sandbox gives the document an opaque origin: scripts run, but same-origin
 // cookies, storage, and API calls are out of reach. No modals: agent HTML can
 // open without a click (inline renders, and mobile loads it as the top document),
 // and must not raise blocking dialogs.
->>>>>>> 0bf265e2ba
 const HTML_CONTENT_SECURITY_POLICY =
   "sandbox allow-scripts allow-forms allow-popups allow-modals allow-downloads";
 
@@ -417,13 +409,7 @@ class DecodeOtlpTraceRecordsError extends Data.TaggedError("DecodeOtlpTraceRecor
 }> {}
 
 // Renderers export up to once a second while they have spans buffered, so
-<<<<<<< a40d32fdc0
-// tracing this proxy would add more server spans than it records.
-// withTracerEnabled(false) drops the handler's spans.
-// layerUntracedRequests drops the HTTP server span.
-=======
 // tracing this proxy would add more server spans than it forwards.
->>>>>>> 0bf265e2ba
 export const layerOtlpTracesProxyRoute = HttpRouter.add(
   "POST",
   OTLP_TRACES_PROXY_PATH,
@@ -1258,7 +1244,6 @@ export const handoffPrepareRouteLayer = HttpRouter.add(
 
 const UNTRACED_REQUEST_PATHS: ReadonlySet<string> = new Set([OTLP_TRACES_PROXY_PATH]);
 
-<<<<<<< a40d32fdc0
 // Skips the HTTP server span for UNTRACED_REQUEST_PATHS. That span starts
 // before routing, so a route handler cannot skip it. TracerDisabledWhen is one
 // predicate for the whole server, and HttpRouter.serve builds its routes
@@ -1266,12 +1251,6 @@ const UNTRACED_REQUEST_PATHS: ReadonlySet<string> = new Set([OTLP_TRACES_PROXY_P
 // routes. Add paths here instead of providing it again. The query string is
 // ignored, as in routing.
 export const layerUntracedRequests = Layer.succeed(HttpMiddleware.TracerDisabledWhen)((request) => {
-=======
-// TracerDisabledWhen is one predicate for the whole server, and
-// HttpRouter.serve builds its routes privately, so it is provided to the served
-// layer, never merged into the routes.
-const layerUntracedRequests = Layer.succeed(HttpMiddleware.TracerDisabledWhen)((request) => {
->>>>>>> 0bf265e2ba
   const queryIndex = request.url.indexOf("?");
   const path = queryIndex === -1 ? request.url : request.url.slice(0, queryIndex);
   // Webhook URLs carry their secret token in the path, so they never reach a trace.

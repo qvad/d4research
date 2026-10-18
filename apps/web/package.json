@@ -1,10 +1,6 @@
 {
   "name": "@d4research/web",
-<<<<<<< a40d32fdc0
   "version": "0.2.0",
-=======
-  "version": "0.1.0",
->>>>>>> 0bf265e2ba
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,7 +13,6 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
-<<<<<<< a40d32fdc0
     "@d4research/client-runtime": "workspace:*",
     "@d4research/contracts": "workspace:*",
     "@d4research/provider-acp-registry": "workspace:*",
@@ -28,11 +23,6 @@
     "@d4research/provider-opencode": "workspace:*",
     "@d4research/provider-pi": "workspace:*",
     "@d4research/shared": "workspace:*",
-=======
-    "@clerk/clerk-js": "catalog:",
-    "@clerk/electron": "catalog:",
-    "@clerk/react": "catalog:",
->>>>>>> 0bf265e2ba
     "@daypicker/react": "^10.0.1",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/modifiers": "^9.0.0",
@@ -44,19 +34,6 @@
     "@noble/hashes": "catalog:",
     "@pierre/diffs": "catalog:",
     "@pierre/trees": "1.0.0-beta.6",
-<<<<<<< a40d32fdc0
-=======
-    "@d4research/client-runtime": "workspace:*",
-    "@d4research/contracts": "workspace:*",
-    "@d4research/provider-acp-registry": "workspace:*",
-    "@d4research/provider-core": "workspace:*",
-    "@d4research/provider-cursor": "workspace:*",
-    "@d4research/provider-grok": "workspace:*",
-    "@d4research/provider-muse": "workspace:*",
-    "@d4research/provider-opencode": "workspace:*",
-    "@d4research/provider-pi": "workspace:*",
-    "@d4research/shared": "workspace:*",
->>>>>>> 0bf265e2ba
     "@tanstack/react-pacer": "^0.19.4",
     "@tanstack/react-router": "^1.160.2",
     "@tiptap/core": "^3.31.3",
@@ -109,14 +86,11 @@
     "@vitejs/plugin-react": "^6.1.2",
     "@vitest/browser-playwright": "5.0.1",
     "compression": "^1.8.2",
-<<<<<<< a40d32fdc0
     "jsdom": "^30.0.1",
-    "playwright-core": "1.60.0",
-    "react-test-renderer": "19.2.6",
-=======
     "oxc-transform-react": "~0.152.0",
     "playwright": "1.60.0",
->>>>>>> 0bf265e2ba
+    "playwright-core": "1.60.0",
+    "react-test-renderer": "19.2.6",
     "tailwindcss": "^4.0.0",
     "unified": "catalog:",
     "vite": "catalog:",

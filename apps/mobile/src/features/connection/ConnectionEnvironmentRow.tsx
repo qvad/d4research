@@ -1,11 +1,6 @@
 import * as Dialog from "../../components/ui/Dialog";
 import { ConnectionTraceId } from "./ConnectionTraceId";
-<<<<<<< a40d32fdc0
-import { SymbolView } from "../../components/AppSymbol";
-import { connectionStatusText } from "@d4research/client-runtime/connection";
-=======
 import { SymbolView } from "../../components/ui/AppSymbol";
->>>>>>> 0bf265e2ba
 import type { AtomCommandResult } from "@d4research/client-runtime/state/runtime";
 import { type EnvironmentId, resolveEnvironmentMachineKind } from "@d4research/contracts";
 import { useAtomValue } from "@effect/atom-react";

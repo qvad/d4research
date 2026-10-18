@@ -3,14 +3,10 @@ import * as NodeFSP from "node:fs/promises";
 
 import type { AntigravityAuthMethod, ProviderInstanceId } from "@d4research/contracts";
 import * as HostProcess from "@d4research/shared/HostProcess";
-<<<<<<< a40d32fdc0
 import {
   resolveNodeExecutable,
   nodeRuntimeUnavailableMessage,
 } from "@d4research/shared/nodeRuntime";
-=======
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@d4research/shared/nodeRuntime";
->>>>>>> 0bf265e2ba
 import * as Crypto from "effect/Crypto";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";

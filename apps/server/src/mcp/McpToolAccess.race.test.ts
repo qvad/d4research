@@ -28,13 +28,6 @@ import * as McpHttpServer from "./McpHttpServer.ts";
 import * as McpInvocationContext from "./McpInvocationContext.ts";
 import * as McpToolAccess from "./McpToolAccess.ts";
 import type * as ProviderAdapter from "@d4research/provider-core/server/ProviderAdapter";
-<<<<<<< a40d32fdc0
-
-// A Supervised outside agent renames a thread through a `writesThreads` tool.
-// The thread's user raises it to full access after the tool's check but
-// before its write: the race the orchestrator closes under the thread's lock.
-=======
->>>>>>> 0bf265e2ba
 
 const instanceId = ProviderInstanceId.make("codex");
 const adapter = {

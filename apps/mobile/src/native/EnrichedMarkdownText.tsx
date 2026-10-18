@@ -4,15 +4,9 @@ import {
   formatComposerContextHref,
   formatComposerContextReference,
 } from "@d4research/shared/composerContextReferences";
-<<<<<<< a40d32fdc0
-import { markdownWithHtml } from "../lib/markdownDocument";
-import { useCallback, useMemo, useState } from "react";
-import { ActionSheetIOS, Platform, Share, StyleSheet, View } from "react-native";
-=======
 import { markdownWithHtml, markdownWithTableBreaks } from "../lib/markdownDocument";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { Platform, Share, StyleSheet, View } from "react-native";
->>>>>>> 0bf265e2ba
 import {
   EnrichedMarkdownText,
   type DocumentAssetsEvent,

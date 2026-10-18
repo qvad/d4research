@@ -400,12 +400,6 @@ export const make = Effect.gen(function* () {
         if (next === null || collected.length >= input.limit || input.page >= MAX_LIST_PAGES) {
           return Effect.succeed({
             items: collected.slice(0, input.limit),
-<<<<<<< a40d32fdc0
-            // Bitbucket pages in fifties whatever was asked for, so a walk that stopped on the
-            // count rather than on the last page is holding rows it is about to drop. Those are
-            // more results just as another page would be.
-=======
->>>>>>> 0bf265e2ba
             truncated: next !== null || collected.length > input.limit,
           });
         }
@@ -544,11 +538,6 @@ export const make = Effect.gen(function* () {
     },
     {
       capacity: REVISION_PATCH_CAPACITY,
-<<<<<<< a40d32fdc0
-      // A failure is not held: the tick after it should reach Bitbucket rather than be handed the
-      // same error for as a good patch would have lasted.
-=======
->>>>>>> 0bf265e2ba
       timeToLive: (exit) => (Exit.isSuccess(exit) ? REVISION_PATCH_TTL : Duration.zero),
     },
   );

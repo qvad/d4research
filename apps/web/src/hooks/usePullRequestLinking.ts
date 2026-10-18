@@ -1,7 +1,3 @@
-<<<<<<< a40d32fdc0
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 import { sourceControlRepositorySelector } from "@d4research/shared/sourceControl";
 import type {
   EnvironmentId,

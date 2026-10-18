@@ -1,5 +1,4 @@
 import { modelSelectionsEqual } from "@d4research/shared/model";
-<<<<<<< a40d32fdc0
 import {
   deriveDevProviderCandidates,
   parseDevTrigger,
@@ -21,8 +20,6 @@ import { withPersistedSkillsContext } from "./ConfiguredSkills.ts";
 import { extractTrailingEnabledSkillsContext } from "@d4research/shared/enabledSkillsContext";
 import * as McpProviderSessions from "@d4research/provider-core/server/McpProviderSessions";
 import { setActiveMcpTurn } from "../mcp/McpSessionRegistry.ts";
-=======
->>>>>>> 0bf265e2ba
 import { projectComposerContextForProvider } from "@d4research/shared/composerContextReferences";
 import {
   CommandId,
@@ -35,10 +32,7 @@ import {
   type OrchestrationV2TurnItem,
   RunId,
   ThreadId,
-<<<<<<< a40d32fdc0
   TurnId,
-=======
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import * as Context from "effect/Context";
 import * as Cause from "effect/Cause";
@@ -153,15 +147,11 @@ export const layer: Layer.Layer<
     const mcpProviderSessions = yield* McpProviderSessions.McpProviderSessions;
     const runExecution = yield* RunExecutionService.RunExecutionServiceV2;
     const runtimePolicy = yield* RuntimePolicy.RuntimePolicyV2;
-<<<<<<< a40d32fdc0
-    const serverSettings = yield* ServerSettingsService;
     const providerRegistry = yield* ProviderRegistry;
     const researchServices = yield* Effect.context<
       InlineDelegationRunner | OrchestrationEventStore
     >();
-=======
     const isManagedWorktreePath = yield* makeIsManagedWorktreePath;
->>>>>>> 0bf265e2ba
 
     // These callbacks outlive startup while a run drains background work. Build
     // them outside start's scope so they cannot retain its full thread history.
@@ -1405,15 +1395,11 @@ export const layer: Layer.Layer<
         !noteContinuation
           ? session
           : makeDeliverySession(session, startWithHandoffs);
-<<<<<<< a40d32fdc0
       const mcpSession = yield* mcpProviderSessions.read(message.threadId);
       if (mcpSession !== undefined) {
         yield* setActiveMcpTurn(mcpSession.providerSessionId, TurnId.make(run.id));
       }
-      yield* runExecution.startRootRun({
-=======
       return runExecution.startRootRun({
->>>>>>> 0bf265e2ba
         commandId: CommandId.make(`command:effect:provider-turn.start:${run.id}`),
         appThread: projection.thread,
         providerSessionId,

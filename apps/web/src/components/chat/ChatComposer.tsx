@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { useCallback } from "react";
 import { formatProviderSkillDisplayName } from "@d4research/shared/inlineSkills";
 import { useComposerTypingGuard } from "./useComposerTypingGuard";
 import { DESKTOP_PASTE_AS_TEXT_EVENT } from "../../lib/desktopPasteAsText";
@@ -7,14 +9,10 @@ import { usePrimaryEnvironmentId } from "../../state/environments";
 import { useRightPanelStore } from "~/rightPanelStore";
 import { AttachmentFilePreview } from "../files/AttachmentFilePreview";
 import { Dialog, DialogPopup, DialogTitle } from "../ui/dialog";
-<<<<<<< a40d32fdc0
-import { filterComposerPullRequestMatches } from "@d4research/shared/composerPullRequestMatches";
-=======
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
 } from "@d4research/shared/composerPullRequestMatches";
->>>>>>> 0bf265e2ba
 import { importPastedComposerText, readPastedComposerContext } from "../composerInlineTokenPaste";
 import {
   elementContextToPreviewAnnotation,
@@ -60,11 +58,8 @@ import {
   PROVIDER_WORKSPACE_SNAPSHOT_TTL_MS,
 } from "@d4research/contracts";
 import type { EnvironmentConnectionPresentation } from "@d4research/client-runtime/connection";
-<<<<<<< a40d32fdc0
-=======
 import { settlePromise, squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
->>>>>>> 0bf265e2ba
 import {
   isPasteAsTextShortcut,
   nextPastedTextFileName,
@@ -75,15 +70,12 @@ import { serializeComposerFileLink } from "@d4research/shared/composerTrigger";
 import { folderDropTarget, resolveDroppedFolderPath } from "./folderDrop";
 import { createModelSelection, normalizeModelSlug } from "@d4research/shared/model";
 import { USAGE_LIMITS_COMMAND } from "@d4research/shared/usageLimits";
-<<<<<<< a40d32fdc0
 import { createPortal, flushSync } from "react-dom";
 import { useOpenPrLink } from "~/lib/openPullRequestLink";
 import { cn, isMacPlatform, randomUUID } from "~/lib/utils";
 import { useDebouncedValue } from "~/state/queries";
 import { useEnvironmentQuery } from "~/state/query";
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
-=======
->>>>>>> 0bf265e2ba
 import {
   memo,
   type ComponentProps,
@@ -232,14 +224,10 @@ import {
 } from "../../lib/terminalContext";
 import { buildPullRequestReferenceContext } from "../pullRequest/pullRequestDetail.logic";
 import { useComposerPathSearch } from "../../lib/composerPathSearchState";
-<<<<<<< a40d32fdc0
-import { replaceComposerContextReferences } from "@d4research/shared/composerContextReferences";
-=======
 import {
   replaceComposerContextReferences,
   toKindScopedComposerContextId,
 } from "@d4research/shared/composerContextReferences";
->>>>>>> 0bf265e2ba
 import {
   getRestingComposerImagePreviewCounts,
   resolveRestingComposerControlsLayout,
@@ -289,21 +277,14 @@ import {
   threadContextReference,
 } from "~/lib/composerContextRecords";
 import { matchComposerThreadItems } from "@d4research/client-runtime/composerThreadItems";
-<<<<<<< a40d32fdc0
-import { THREAD_CONTEXT_DROP_EVENT, threadContextDropTargetProps } from "./threadContextDrag";
-=======
 import { useThreadContextDrop, threadContextDropTargetProps } from "./threadContextDrag";
->>>>>>> 0bf265e2ba
 import { readThreadShell, useThreadShells } from "~/state/entities";
 import { requestConfirmDialog } from "~/confirmDialog";
 import { encodeComposerContextFragment } from "@d4research/shared/composerContextClipboard";
 import type {
   ComposerContextClipboardFragment,
   ComposerContextRecord,
-<<<<<<< a40d32fdc0
-=======
   ThreadPullRequestLink,
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import { resolveAssetUrl } from "~/assets/assetUrls";
 import { assetEnvironment } from "~/state/assets";
@@ -331,7 +312,6 @@ import {
   ComposerControlSeparator,
   ComposerSelectControl,
 } from "./ComposerControl";
-<<<<<<< a40d32fdc0
 import { ComposerPendingApprovalPanel } from "./ComposerPendingApprovalPanel";
 import { ComposerPendingPastedContexts } from "./ComposerPendingPastedContexts";
 import { ComposerPendingUserInputPanel } from "./ComposerPendingUserInputPanel";
@@ -339,9 +319,8 @@ import { ComposerPlanFollowUpBanner } from "./ComposerPlanFollowUpBanner";
 import { ComposerPrimaryActions } from "./ComposerPrimaryActions";
 import { ComposerPromptLengthValidation } from "./ComposerPromptLengthValidation";
 import { ComposerSessionSkillsControl } from "./ComposerSessionSkillsControl";
-=======
 import { resolveComposerMenuActiveItemId } from "./composerMenuHighlight";
-import { buildPullRequestReferenceContext } from "../pullRequest/pullRequestDetail.logic";
+
 import {
   matchesPullRequestQuery,
   rankPullRequestMatches,
@@ -357,7 +336,6 @@ import {
   renderProviderTraitsMenuContent,
   renderProviderTraitsPicker,
 } from "./composerProviderState";
->>>>>>> 0bf265e2ba
 import { ContextWindowMeter, ContextWindowMeterPlaceholder } from "./ContextWindowMeter";
 import {
   providerSupportsManualCompaction,
@@ -378,24 +356,13 @@ import {
 } from "./SnapShotAttachmentDetails";
 import { VoiceConversationBanner, VoiceConversationButton } from "./VoiceConversationControl";
 import { composerDraftOperationKey } from "./composerDraftOperationKey";
-import { resolveComposerMenuActiveItemId } from "./composerMenuHighlight";
-import {
-  getComposerPromptInjectionState,
-  getComposerProviderState,
-  renderProviderTraitsMenuContent,
-  renderProviderTraitsPicker,
-} from "./composerProviderState";
-import {
-  searchSlashCommandItems,
-  slashCommandItemsForPromptPosition,
-} from "./composerSlashCommandSearch";
+
 import {
   getComposerPromptLengthValidationMessage,
   getComposerSubmissionValidationMessage,
   submitComposerDraft,
 } from "./composerSubmission";
 import { pendingDraftWork } from "./pendingDraftWork";
-<<<<<<< a40d32fdc0
 
 import { ComposerImageThumbnail } from "./ComposerImageThumbnail";
 
@@ -423,17 +390,11 @@ import {
 } from "../../researchPipeline";
 import { usePreparedConnection } from "../../state/session";
 
-import {
-  matchesPullRequestQuery,
-  rankPullRequestMatches,
-} from "../pullRequest/pullRequestList.logic";
 import { stackedThreadToast, toastManager } from "../ui/toast";
-=======
 import {
   importComposerThreadAttachment,
   remainingComposerAttachmentSlots,
 } from "./composerThreadImport";
->>>>>>> 0bf265e2ba
 import { isTimelineScrollTarget } from "./timelineScrollTarget";
 import {
   createComposerScrollGestureState,
@@ -512,11 +473,7 @@ function SnapShotAttachmentFrame({
 }
 
 const COMPOSER_PULL_REQUEST_LIST_LIMIT = 99;
-<<<<<<< a40d32fdc0
-
-=======
 const isEnvironmentRequestInvalidError = Schema.is(EnvironmentRequestInvalidError);
->>>>>>> 0bf265e2ba
 const COMPOSER_PULL_REQUEST_RESULT_LIMIT = 12;
 
 const EMPTY_PULL_REQUEST_LIST_TARGETS: ReadonlyArray<EnvironmentQueryTarget<PullRequestListInput>> =
@@ -1189,11 +1146,7 @@ import {
 import { searchProviderSkills } from "../../providerSkillSearch";
 import { useDelayedStatus } from "../../hooks/useDelayedStatus";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-<<<<<<< a40d32fdc0
-=======
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { usePanelAnimationSettings } from "../../panelAnimations";
->>>>>>> 0bf265e2ba
 import { useAtomCommand } from "../../state/use-atom-command";
 import { readEnvironmentScope } from "../../state/session";
 import { serverEnvironment } from "../../state/server";
@@ -1992,13 +1945,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     activeProjectCwd,
     composerPastedContextsRef,
     composerElementContextsRef,
-    onPipelineTargetPolicyChange,
     onStartDeepResearch,
     canStartResearch,
     researchScenarios,
+    onPipelineTargetPolicyChange,
     devPipelines,
-  } = props;
-  const {
     composerDraftTarget,
     environmentId,
     canOperateThread,
@@ -2653,40 +2604,13 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     };
   }, []);
 
-<<<<<<< a40d32fdc0
-  // ------------------------------------------------------------------
-  // Derived: composer send state
-  // ------------------------------------------------------------------
-  const composerSendState = useMemo(
-    () =>
-      deriveComposerSendState({
-        prompt,
-        imageCount: composerImages.length + composerFiles.length,
-        pastedContextCount: composerPastedContexts.length,
-        terminalContexts: composerTerminalContexts,
-        elementContextCount: composerPreviewAnnotations.length + composerReviewComments.length,
-      }),
-    [
-      composerFiles.length,
-      composerImages.length,
-      composerPastedContexts.length,
-      composerPreviewAnnotations.length,
-      composerReviewComments.length,
-      composerTerminalContexts,
-      prompt,
-    ],
-  );
-  // ------------------------------------------------------------------
-  // Derived: composer trigger / menu
-  // ------------------------------------------------------------------
-=======
   const composerSendState = deriveComposerSendState({
     prompt,
+    pastedContextCount: composerPastedContexts.length,
     imageCount: composerImages.length + composerFiles.length,
     terminalContexts: composerTerminalContexts,
     elementContextCount: composerPreviewAnnotations.length + composerReviewComments.length,
   });
->>>>>>> 0bf265e2ba
   const composerTriggerKind = composerTrigger?.kind ?? null;
   const pathTriggerQuery = composerTrigger?.kind === "path" ? composerTrigger.query : "";
   const pullRequestTriggerQuery =
@@ -2718,7 +2642,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     composerPreviewAnnotations.length === 0 &&
     composerReviewComments.length === 0;
 
-<<<<<<< a40d32fdc0
   const providerReportsSkills = (selectedProviderStatus?.skills.length ?? 0) > 0;
   const preparedConnectionOption = usePreparedConnection(environmentId);
   const preparedConnection =
@@ -2740,24 +2663,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     () => deriveResearchProviderCandidatesFromProviders(providerStatuses),
     [providerStatuses],
   );
-  const pullRequestListTargets = useMemo(
-    () =>
-      composerTriggerKind !== "pull-request" ||
-      pullRequestProjectId === null ||
-      (pullRequestTextQuery !== null && settledPullRequestTextQuery === null)
-        ? EMPTY_PULL_REQUEST_LIST_TARGETS
-        : [
-            {
-              environmentId,
-              input: {
-                state: "all" as const,
-                projectId: pullRequestProjectId,
-                limit: COMPOSER_PULL_REQUEST_LIST_LIMIT,
-                ...(settledPullRequestTextQuery === null
-                  ? {}
-                  : { query: settledPullRequestTextQuery }),
-              },
-=======
   const pullRequestListTargets =
     composerTriggerKind !== "pull-request" ||
     pullRequestProjectId === null ||
@@ -2773,7 +2678,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
               ...(settledPullRequestTextQuery === null
                 ? {}
                 : { query: settledPullRequestTextQuery }),
->>>>>>> 0bf265e2ba
             },
           },
         ];
@@ -4001,6 +3905,22 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       }
       return;
     }
+    if (item.type === "directive") {
+      // A provider-stage pick leaves the caret right after the colon so the
+      // model list opens immediately; a complete target gets the space that
+      // separates it from the task.
+      const replacement = item.complete ? `${item.insert} ` : item.insert;
+      const replacementRangeEnd = item.complete
+        ? extendReplacementRangeForTrailingSpace(snapshot.value, trigger.rangeEnd, replacement)
+        : trigger.rangeEnd;
+      const applied = applyPromptReplacement(trigger.rangeStart, replacementRangeEnd, replacement, {
+        expectedText: snapshot.value.slice(trigger.rangeStart, replacementRangeEnd),
+      });
+      if (applied) {
+        setComposerHighlightedItemId(null);
+      }
+      return;
+    }
     if (item.type === "slash-command") {
       if (item.command === "model") {
         const applied = applyPromptReplacement(trigger.rangeStart, trigger.rangeEnd, "", {
@@ -4035,133 +3955,11 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         }
         return;
       }
-<<<<<<< a40d32fdc0
-      if (item.type === "directive") {
-        // A provider-stage pick leaves the caret right after the colon so the
-        // model list opens immediately; a complete target gets the space that
-        // separates it from the task.
-        const replacement = item.complete ? `${item.insert} ` : item.insert;
-        const replacementRangeEnd = item.complete
-          ? extendReplacementRangeForTrailingSpace(snapshot.value, trigger.rangeEnd, replacement)
-          : trigger.rangeEnd;
-        const applied = applyPromptReplacement(
-          trigger.rangeStart,
-          replacementRangeEnd,
-          replacement,
-          { expectedText: snapshot.value.slice(trigger.rangeStart, replacementRangeEnd) },
-        );
-        if (applied) {
-          setComposerHighlightedItemId(null);
-        }
-        return;
-      }
-      if (item.type === "skill") {
-        const replacement = `$${item.skill.name} `;
-        const replacementRangeEnd = extendReplacementRangeForTrailingSpace(
-          snapshot.value,
-          trigger.rangeEnd,
-          replacement,
-        );
-        const applied = applyPromptReplacement(
-          trigger.rangeStart,
-          replacementRangeEnd,
-          replacement,
-          { expectedText: snapshot.value.slice(trigger.rangeStart, replacementRangeEnd) },
-        );
-        if (applied) {
-          setComposerHighlightedItemId(null);
-        }
-        return;
-      }
-      if (item.type === "pull-request") {
-        if (
-          trigger.kind !== "pull-request" ||
-          !composerMenuItemsRef.current.some((candidate) => candidate.id === item.id)
-        ) {
-          return;
-        }
-        const comment = buildPullRequestReferenceContext(item.pullRequest);
-        const replacement = `${formatInlineContextReference(
-          reviewCommentContextReference(comment),
-        )} `;
-        const replacementRangeEnd = extendReplacementRangeForTrailingSpace(
-          snapshot.value,
-          trigger.rangeEnd,
-          replacement,
-        );
-        const applied = applyPromptReplacement(
-          trigger.rangeStart,
-          replacementRangeEnd,
-          replacement,
-          { expectedText: snapshot.value.slice(trigger.rangeStart, replacementRangeEnd) },
-        );
-        if (applied) {
-          addComposerDraftReviewComment(composerDraftTarget, comment, {
-            appendReference: false,
-          });
-          setComposerHighlightedItemId(null);
-        }
-        return;
-      }
-      if (item.type === "thread") {
-        if (trigger.kind !== "path") return;
-        const shell = readThreadShell(item.thread);
-        if (!shell) return;
-        const record = threadContextRecord(item.thread, shell.title);
-        const replacement = `${formatInlineContextReference(threadContextReference(record))} `;
-        const replacementRangeEnd = extendReplacementRangeForTrailingSpace(
-          snapshot.value,
-          trigger.rangeEnd,
-          replacement,
-        );
-        const applied = applyPromptReplacement(
-          trigger.rangeStart,
-          replacementRangeEnd,
-          replacement,
-          { expectedText: snapshot.value.slice(trigger.rangeStart, replacementRangeEnd) },
-        );
-        if (applied) {
-          addComposerDraftThreadContexts(attachmentDraftTarget, [record], {
-            appendReference: false,
-          });
-          setComposerHighlightedItemId(null);
-        }
-        return;
-      }
-    },
-    [
-      addComposerDraftReviewComment,
-      addComposerDraftThreadContexts,
-      applyPromptReplacement,
-      attachmentDraftTarget,
-      composerDraftTarget,
-      handleInteractionModeChange,
-      planModeUiEnabled,
-      onUsageLimitsCommand,
-      resolveActiveComposerTrigger,
-    ],
-  );
-
-  const onComposerMenuItemHighlighted = useCallback(
-    (itemId: string | null) => {
-      setComposerHighlightedItemId(itemId);
-      setComposerHighlightedSearchKey(composerMenuSearchKey);
-    },
-    [composerMenuSearchKey],
-  );
-
-  const nudgeComposerMenuHighlight = useCallback(
-    (key: "ArrowDown" | "ArrowUp") => {
-      if (composerMenuItems.length === 0) return;
-      const highlightedIndex = composerMenuItems.findIndex(
-        (item) => item.id === composerHighlightedItemId,
-=======
       const replacement = `/${item.command.name} `;
       const replacementRangeEnd = extendReplacementRangeForTrailingSpace(
         snapshot.value,
         trigger.rangeEnd,
         replacement,
->>>>>>> 0bf265e2ba
       );
       const applied = applyPromptReplacement(trigger.rangeStart, replacementRangeEnd, replacement, {
         expectedText: snapshot.value.slice(trigger.rangeStart, replacementRangeEnd),
@@ -4288,145 +4086,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     return showPlanFollowUpPrompt || composerSendState.hasSendableContent;
   };
 
-<<<<<<< a40d32fdc0
-  const submitComposer = useCallback(
-    (
-      event?: { preventDefault: () => void },
-      dispatchMode?: ComposerDispatchMode,
-      submissionIntent?: ComposerSubmissionIntent,
-    ) => {
-      if (
-        noProviderAvailable ||
-        isSendDisabled ||
-        !readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)
-      ) {
-        event?.preventDefault();
-        return;
-      }
-      // A send while a pasted image is still compressing would strand that
-      // image: the turn snapshot wouldn't include it, and it would surface
-      // in the *next* draft instead. Only oversized images hit this — small
-      // files clear the pending counter within a microtask.
-      if (
-        activeThreadId &&
-        (pendingImageCompressionsRef.current.get(attachmentTargetKey) ?? 0) > 0
-      ) {
-        event?.preventDefault();
-        toastManager.add({
-          type: "info",
-          title: "Still compressing a pasted image.",
-          description: "Send again once its thumbnail appears.",
-        });
-        return;
-      }
-      if (
-        (pendingPastedContextReadsRef.current.get(composerDraftOperationKey(composerDraftTarget)) ??
-          0) > 0
-      ) {
-        event?.preventDefault();
-        toastManager.add({
-          type: "info",
-          title: "Still reading an attached text file.",
-          description: "Send again once its attachment chip appears.",
-        });
-        return;
-      }
-      // An inline delegation is answered by the named target, so an
-      // unresolvable one would fail the whole turn on the server. Say so here
-      // and keep the draft editable instead of spending a turn to find out.
-      const inlineDelegate = parseInlineDelegateTrigger(promptRef.current);
-      if (inlineDelegate !== null) {
-        const resolution = resolveResearchDirective(
-          inlineDelegate.directive,
-          delegateCandidates,
-          [],
-        );
-        if (!resolution.ok) {
-          event?.preventDefault();
-          toastManager.add({
-            type: "error",
-            title: `Cannot delegate to ${inlineDelegate.directive.raw}`,
-            description: resolution.error,
-          });
-          return;
-        }
-      }
-
-      // A pasted chip's bytes arrive over the network, so the same hazard applies for longer:
-      // sending now would snapshot a chip with no attachment behind it.
-      if (pendingDraftWork.has(attachmentTargetKey)) {
-        event?.preventDefault();
-        toastManager.add({
-          type: "info",
-          title: "Still bringing a pasted attachment into this message.",
-          description: "Send again once its chip resolves.",
-        });
-        return;
-      }
-      const submission = submitComposerDraft({
-        prompt: promptRef.current,
-        submissionTarget: activePendingProgress ? "pending-user-input" : "provider-turn",
-        event,
-        onSend: (sendEvent) => {
-          // ChatView reports its final composed-input preflight through the
-          // composer handle before its first asynchronous send step.
-          providerInputRejectedRef.current = false;
-          onSend(
-            sendEvent,
-            dispatchMode ??
-              resolveComposerDispatchMode({
-                running: phase === "running",
-                alternateModifier: false,
-                activeTurnDefault:
-                  settings.followUpBehavior === "wait" ? "queue" : settings.followUpBehavior,
-              }),
-            submissionIntent,
-          );
-          return !providerInputRejectedRef.current;
-        },
-      });
-      setComposerSubmissionError(submission.validationMessage);
-      if (!submission.didDispatch) return;
-      onTypingGuardSend();
-      if (shouldBlurMobileComposerOnSubmit()) {
-        blurMobileComposerAfterSend();
-      }
-    },
-    [
-      activeThreadId,
-      activePendingProgress,
-      attachmentTargetKey,
-      composerDraftTarget,
-      delegateCandidates,
-      onTypingGuardSend,
-      blurMobileComposerAfterSend,
-      environmentId,
-      isSendDisabled,
-      noProviderAvailable,
-      onSend,
-      settings.followUpBehavior,
-      phase,
-      promptRef,
-      shouldBlurMobileComposerOnSubmit,
-    ],
-  );
-  const handleSubmitMessage = useCallback(
-    (event: React.MouseEvent<HTMLButtonElement>) => {
-      event.preventDefault();
-      submitComposer(
-        event,
-        resolveComposerDispatchMode({
-          running: phase === "running",
-          alternateModifier: event.metaKey || event.ctrlKey,
-          activeTurnDefault:
-            settings.followUpBehavior === "wait" ? "queue" : settings.followUpBehavior,
-        }),
-      );
-    },
-    [phase, settings.followUpBehavior, submitComposer],
-  );
-  const submitCitationAndSend = useCallback(() => {
-=======
   const submitComposer = (
     event?: { preventDefault: () => void },
     dispatchMode?: ComposerDispatchMode,
@@ -4461,6 +4120,35 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       });
       return;
     }
+    if (
+      (pendingPastedContextReadsRef.current.get(composerDraftOperationKey(composerDraftTarget)) ??
+        0) > 0
+    ) {
+      event?.preventDefault();
+      toastManager.add({
+        type: "info",
+        title: "Still reading an attached text file.",
+        description: "Send again once its attachment chip appears.",
+      });
+      return;
+    }
+    // An inline delegation is answered by the named target, so an
+    // unresolvable one would fail the whole turn on the server. Say so here
+    // and keep the draft editable instead of spending a turn to find out.
+    const inlineDelegate = parseInlineDelegateTrigger(promptRef.current);
+    if (inlineDelegate !== null) {
+      const resolution = resolveResearchDirective(inlineDelegate.directive, delegateCandidates, []);
+      if (!resolution.ok) {
+        event?.preventDefault();
+        toastManager.add({
+          type: "error",
+          title: `Cannot delegate to ${inlineDelegate.directive.raw}`,
+          description: resolution.error,
+        });
+        return;
+      }
+    }
+
     const submission = submitComposerDraft({
       prompt: promptRef.current,
       submissionTarget: activePendingProgress ? "pending-user-input" : "provider-turn",
@@ -4473,7 +4161,8 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
             resolveComposerDispatchMode({
               running: phase === "running",
               alternateModifier: false,
-              activeTurnDefault: settings.followUpBehavior,
+              activeTurnDefault:
+                settings.followUpBehavior === "wait" ? "queue" : settings.followUpBehavior,
               canSteer: !isCompacting,
             }),
           submissionIntent,
@@ -4496,26 +4185,22 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       resolveComposerDispatchMode({
         running: phase === "running",
         alternateModifier: event.metaKey || event.ctrlKey,
-        activeTurnDefault: settings.followUpBehavior,
+        activeTurnDefault:
+          settings.followUpBehavior === "wait" ? "queue" : settings.followUpBehavior,
         canSteer: !isCompacting,
       }),
     );
   };
   const handleSubmitMessageStable = useStableCallback(handleSubmitMessage);
   const submitCitationAndSend = () => {
->>>>>>> 0bf265e2ba
     submitComposer(
       undefined,
       resolveComposerDispatchMode({
         running: phase === "running",
         alternateModifier: false,
-<<<<<<< a40d32fdc0
         activeTurnDefault:
           settings.followUpBehavior === "wait" ? "queue" : settings.followUpBehavior,
-=======
-        activeTurnDefault: settings.followUpBehavior,
         canSteer: !isCompacting,
->>>>>>> 0bf265e2ba
       }),
     );
   };
@@ -4678,13 +4363,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         resolveComposerDispatchMode({
           running: phase === "running",
           alternateModifier: submissionIntent === "alternate",
-<<<<<<< a40d32fdc0
           activeTurnDefault:
             settings.followUpBehavior === "wait" ? "queue" : settings.followUpBehavior,
-=======
-          activeTurnDefault: settings.followUpBehavior,
           canSteer: !isCompacting,
->>>>>>> 0bf265e2ba
         }),
         submissionIntent,
       );
@@ -6074,7 +5755,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     });
   };
 
-<<<<<<< a40d32fdc0
   // ------------------------------------------------------------------
   // Callbacks: paste / drag
   // ------------------------------------------------------------------
@@ -6141,8 +5821,6 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   useEffect(() => {
     composerPastedContextsRef.current = composerPastedContexts;
   }, [composerPastedContexts, composerPastedContextsRef]);
-=======
->>>>>>> 0bf265e2ba
   const foldPastedText = (
     plainText: string,
     bypassAutoAttachment: boolean,
@@ -7739,15 +7417,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                     }
                     cursor={composerCursor}
                     contextRecords={composerContextRecords}
-<<<<<<< a40d32fdc0
-                    buildContextClipboardFragment={buildContextClipboardFragment}
-                    importContextFragment={importContextFragment}
-                    skills={composerSkills}
-=======
                     buildContextClipboardFragment={buildContextClipboardFragmentStable}
                     importContextFragment={importContextFragmentStable}
-                    skills={selectedProviderSkills}
->>>>>>> 0bf265e2ba
+                    skills={composerSkills}
                     containerClassName={cn(isComposerResting && "min-w-0 flex-1")}
                     className={cn(
                       showMobilePendingAnswerActions && "max-sm:pb-12",
@@ -7928,14 +7600,10 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                     pendingAction={pendingPrimaryAction}
                     isRunning={phase === "running"}
                     canInterrupt={canInterrupt}
-<<<<<<< a40d32fdc0
                     followUpBehavior={
                       settings.followUpBehavior === "wait" ? "queue" : settings.followUpBehavior
                     }
-=======
-                    followUpBehavior={settings.followUpBehavior}
                     canSteer={!isCompacting}
->>>>>>> 0bf265e2ba
                     alternateShortcutLabel={shortcutLabelForCommand(
                       keybindings,
                       "composer.sendAlternate",

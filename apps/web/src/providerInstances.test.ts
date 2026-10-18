@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0
 import { deriveProviderEntriesByEnvironment } from "./providerInstances";
-=======
->>>>>>> 0bf265e2ba
 import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@d4research/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {

@@ -10,10 +10,6 @@ import {
   type PreviewViewportSetting,
 } from "@d4research/contracts";
 import { PREVIEW_VIEWPORT_PRESETS } from "@d4research/shared/previewViewport";
-<<<<<<< a40d32fdc0
-import { Alert } from "react-native";
-=======
->>>>>>> 0bf265e2ba
 
 import { ControlPill } from "../../components/ui/ControlPill";
 import { Menu } from "../../components/ui/Menu";

@@ -33,49 +33,19 @@ import {
   scopeProjectRef,
   scopeThreadRef,
 } from "@d4research/client-runtime/environment";
-<<<<<<< a40d32fdc0
 import { UnifiedSettings } from "@d4research/contracts/settings";
 import { replaceComposerContextReferences } from "@d4research/shared/composerContextReferences";
-=======
-import * as Schema from "effect/Schema";
-import * as Equal from "effect/Equal";
->>>>>>> 0bf265e2ba
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
 import { DeepMutable } from "effect/Types";
 import { createModelSelection, normalizeModelSlug } from "@d4research/shared/model";
-<<<<<<< a40d32fdc0
 import { useMemo } from "react";
 import { create } from "zustand";
 import { persist, type PersistStorage, type StorageValue } from "zustand/middleware";
 import { useShallow } from "zustand/react/shallow";
 import { getLocalStorageItem } from "./hooks/useLocalStorage";
 import { readThreadPreviewState } from "./previewStateStore";
-=======
-import { getLocalStorageItem } from "./hooks/useLocalStorage";
-import { readThreadPreviewState } from "./previewStateStore";
-import { resolveAppModelSelection, resolveAppModelSelectionForInstance } from "./modelSelection";
-import {
-  DEFAULT_INTERACTION_MODE,
-  DEFAULT_RUNTIME_MODE,
-  type ChatFileAttachment,
-  type ChatImageAttachment,
-  videoMimeType,
-} from "./types";
-import {
-  type TerminalContextDraft,
-  migrateLegacyTerminalContextPlaceholders,
-  normalizeTerminalContextText,
-} from "./lib/terminalContext";
-import {
-  appendInlineContextReference,
-  type ComposerContextReference,
-  ensureInlineContextReferences,
-  formatInlineContextReference,
-  removeInlineContextReference,
-} from "./lib/composerContextReferences";
->>>>>>> 0bf265e2ba
 import {
   fileContextReference,
   previewAnnotationContextId,
@@ -90,8 +60,6 @@ import {
   ensureInlineContextReferences,
   formatInlineContextReference,
   removeInlineContextReference,
-  toComposerContextId,
-  toKindScopedComposerContextId,
   type ComposerContextReference,
 } from "./lib/composerContextReferences";
 import {
@@ -114,17 +82,12 @@ import {
 } from "./lib/terminalContext";
 import { resolveAppModelSelection, resolveAppModelSelectionForInstance } from "./modelSelection";
 import { getDefaultServerModel } from "./providerModels";
-<<<<<<< a40d32fdc0
-=======
 import {
-  replaceComposerContextReferences,
   toComposerContextId,
   toKindScopedComposerContextId,
 } from "@d4research/shared/composerContextReferences";
-import { UnifiedSettings } from "@d4research/contracts/settings";
 
 const isElementContextDetails = Schema.is(ElementContextDetails);
->>>>>>> 0bf265e2ba
 import { ReviewCommentContextSchema, type ReviewCommentContext } from "./reviewCommentContext";
 import {
   DEFAULT_INTERACTION_MODE,

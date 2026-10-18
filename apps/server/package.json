@@ -1,10 +1,6 @@
 {
   "name": "d4research",
-<<<<<<< a40d32fdc0
   "version": "0.2.0",
-=======
-  "version": "0.1.0",
->>>>>>> 0bf265e2ba
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -58,24 +54,6 @@
     "@muse-code/sdk": "1.4.6",
     "@napi-rs/keyring": "^1.3.0",
     "@opencode-ai/sdk": "^1.3.15",
-<<<<<<< a40d32fdc0
-=======
-    "@d4research/provider-acp": "workspace:*",
-    "@d4research/provider-acp-registry": "workspace:*",
-    "@d4research/provider-core": "workspace:*",
-    "@d4research/provider-cursor": "workspace:*",
-    "@d4research/provider-grok": "workspace:*",
-    "@d4research/provider-muse": "workspace:*",
-    "@d4research/provider-opencode": "workspace:*",
-    "@d4research/provider-pi": "workspace:*",
-    "@d4research/source-control-azure-devops": "workspace:*",
-    "@d4research/source-control-bitbucket": "workspace:*",
-    "@d4research/source-control-core": "workspace:*",
-    "@d4research/source-control-forgejo": "workspace:*",
-    "@d4research/source-control-gitcafe": "workspace:*",
-    "@d4research/source-control-github": "workspace:*",
-    "@d4research/source-control-gitlab": "workspace:*",
->>>>>>> 0bf265e2ba
     "effect": "catalog:",
     "jose": "catalog:",
     "node-pty": "^1.2.0-beta.15",
@@ -97,17 +75,7 @@
     "@d4research/web": "workspace:*",
     "@effect/vitest": "catalog:",
     "@modelcontextprotocol/sdk": "1.29.0",
-<<<<<<< a40d32fdc0
     "@types/bun": "1.3.14",
-=======
-    "@d4research/contracts": "workspace:*",
-    "@d4research/provider-testing": "workspace:*",
-    "@d4research/shared": "workspace:*",
-    "@d4research/source-control-testing": "workspace:*",
-    "@d4research/ssh": "workspace:*",
-    "@d4research/tailscale": "workspace:*",
-    "@d4research/web": "workspace:*",
->>>>>>> 0bf265e2ba
     "@types/node": "catalog:",
     "@types/proper-lockfile": "^4.1.4",
     "@types/yauzl": "^3.4.0",

@@ -1,9 +1,5 @@
 import { formatPercent, formatTokens, formatUsd } from "@d4research/shared/usageFormat";
 import { isModelCostUnknown, type ModelTotals } from "@d4research/shared/usageMerge";
-<<<<<<< a40d32fdc0
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { mergeAnsweredUsage, type EnvironmentUsageStatus } from "../../state/usage";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";

@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0
 // @effect-diagnostics preferSchemaOverJson:off -- Fixtures assert raw JSON wire values and provider output.
-=======
->>>>>>> 0bf265e2ba
 import { SourceControlProviderKind } from "@d4research/contracts";
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeFS from "node:fs";

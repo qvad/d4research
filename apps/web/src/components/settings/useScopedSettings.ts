@@ -13,10 +13,6 @@ import {
   type ServerSettings,
   type UnifiedSettings,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import {
   persistClientSettingsPatch,

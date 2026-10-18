@@ -86,18 +86,10 @@ import {
   SHARED_WORKSPACE_RESTORE_MESSAGE,
 } from "./CheckpointRestoreSafety.ts";
 import { CheckpointServiceV2 } from "./CheckpointService.ts";
-import {
-  CommandPolicyV2,
-  isNativeMaintenanceCommand,
-  resolveMessageDispatchIntent,
-} from "./CommandPolicy.ts";
+import { CommandPolicyV2, resolveMessageDispatchIntent } from "./CommandPolicy.ts";
 import { CommandReceiptStoreV2 } from "./CommandReceiptStore.ts";
 import { ContextHandoffServiceV2 } from "./ContextHandoffService.ts";
 import { notificationTurnItem } from "@d4research/provider-core/server/notification";
-<<<<<<< a40d32fdc0
-import { isRestartNoteSource } from "./RestartBackgroundNote.ts";
-import { isUndeliveredMailboxSteer } from "./NotificationMailbox.ts";
-=======
 import {
   cancelledBeforeStart,
   isRestartContinuationSource,
@@ -107,7 +99,6 @@ import {
   isBufferedProviderNotification,
   isUndeliveredMailboxSteer,
 } from "./NotificationMailbox.ts";
->>>>>>> 0bf265e2ba
 import { EventSinkV2 } from "./EventSink.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import type { OrchestrationEffectRequestV2, PendingOrchestrationEffectV2 } from "./EffectOutbox.ts";
@@ -419,7 +410,6 @@ function wakeWorkStartedAt(
   return previous === undefined ? {} : { workStartedAt: orchestrationV2RunWorkStartedAt(previous) };
 }
 
-<<<<<<< a40d32fdc0
 /** A native /compact or /logout turn: provider maintenance, not agent work. */
 export function isNativeMaintenanceCommand(message: {
   readonly text: string;
@@ -435,8 +425,6 @@ export function isNativeMaintenanceCommand(message: {
 }
 
 /** A native `/goal` command. It changes the provider's goal, so it never steers a running turn. */
-=======
->>>>>>> 0bf265e2ba
 function isGoalCommand(message: {
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;

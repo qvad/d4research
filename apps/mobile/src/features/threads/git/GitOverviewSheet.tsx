@@ -6,13 +6,6 @@ import {
   getGitActionDisabledReason,
   requiresDefaultBranchConfirmation,
 } from "@d4research/client-runtime/state/vcs";
-<<<<<<< a40d32fdc0
-import {
-  resolveThreadPullRequestChains,
-  threadPullRequestKeyOf,
-} from "@d4research/shared/threadPullRequests";
-=======
->>>>>>> 0bf265e2ba
 import { EnvironmentId, ThreadId } from "@d4research/contracts";
 import {
   CommonActions,

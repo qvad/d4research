@@ -2,12 +2,7 @@ import { useNavigation, useRoute, StackActions } from "@react-navigation/native"
 import { nativePullRequestDestination } from "../lib/pullRequestNavigation";
 import { useCallback } from "react";
 import { Platform } from "react-native";
-<<<<<<< a40d32fdc0
-import { CommonActions } from "@react-navigation/native";
-import { androidWorkspaceNavigationState } from "../lib/android-workspace-navigation";
-=======
 import { resetAndroidWorkspace } from "../lib/android-workspace-navigation";
->>>>>>> 0bf265e2ba
 import { EnvironmentId, ThreadId } from "@d4research/contracts";
 import { useThreadShell } from "../state/entities";
 import { tryOpenExternalUrl } from "../lib/openExternalUrl";

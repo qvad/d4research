@@ -20,29 +20,6 @@ export interface ProvisionedSshEnvironment extends PreparedSshEnvironment {
   readonly label: string;
 }
 
-<<<<<<< a40d32fdc0
-=======
-/** Stable for one signed-in session, including same-account token refreshes. */
-export interface CloudSessionIdentity {
-  readonly accountId: string;
-}
-
-export class CloudSession extends Context.Service<
-  CloudSession,
-  {
-    readonly identity: Effect.Effect<Option.Option<CloudSessionIdentity>>;
-    readonly clerkToken: Effect.Effect<string, ConnectionAttemptError>;
-  }
->()("@d4research/client-runtime/platform/capabilities/CloudSession") {}
-
-export class RelayDeviceIdentity extends Context.Service<
-  RelayDeviceIdentity,
-  {
-    readonly deviceId: Effect.Effect<Option.Option<string>, ConnectionAttemptError>;
-  }
->()("@d4research/client-runtime/platform/capabilities/RelayDeviceIdentity") {}
-
->>>>>>> 0bf265e2ba
 export class ClientPresentation extends Context.Service<
   ClientPresentation,
   {

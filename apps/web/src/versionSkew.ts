@@ -5,11 +5,6 @@ import type {
   ServerInstallation,
   ServerSelfUpdateCapability,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
-import type { ServerUpdateState } from "@d4research/client-runtime/state/server";
-import { compareSemverVersions, parseSemver } from "@d4research/shared/semver";
->>>>>>> 0bf265e2ba
 import * as Schema from "effect/Schema";
 import type { ServerUpdateState } from "@d4research/client-runtime/state/server";
 
@@ -24,10 +19,6 @@ export interface VersionMismatch {
 
 const VERSION_MISMATCH_DISMISSALS_STORAGE_KEY = "t3code:version-mismatch-dismissals:v1";
 
-<<<<<<< a40d32fdc0
-// Dismiss one failed attempt without hiding a retry or clearing Settings errors.
-=======
->>>>>>> 0bf265e2ba
 const dismissedServerUpdateFailures = new WeakSet<ServerUpdateState>();
 
 export function isServerUpdateFailureDismissed(state: ServerUpdateState): boolean {
@@ -53,20 +44,6 @@ function versionCore(version: string): string {
   return version.replace(/[-+].*$/, "");
 }
 
-<<<<<<< a40d32fdc0
-/**
- * The skew a user can act on: the connected server runs an older d4research than
- * this client (or than `clientVersion`, the version this client is about to
- * update to), so the server is the side that needs updating.
- *
- * Two nightly builds compare their full versions, including the date and run.
- * Other combinations compare their core `major.minor.patch` only, so a stable
- * build and a nightly build with the same core do not cause an update warning.
- * A server ahead of the client does not need an update. Versions that do not
- * parse as semver fall back to plain string inequality.
- */
-=======
->>>>>>> 0bf265e2ba
 export function resolveVersionMismatch(
   serverVersion: string | null | undefined,
   clientVersion: string = APP_VERSION,

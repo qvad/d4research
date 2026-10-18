@@ -1,18 +1,8 @@
-<<<<<<< a40d32fdc0
-/**
- * Cursor instance settings. Shared by the server driver and the client
- * settings form, so it holds only browser-safe schema code.
- *
- * @module provider-cursor/settings
- */
 import {
   CustomModelSetting,
   makeProviderSettingsSchema,
   TrimmedString,
 } from "@d4research/contracts";
-=======
-import { CustomModelSetting, makeProviderSettingsSchema, TrimmedString } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

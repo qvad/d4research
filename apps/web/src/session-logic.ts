@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0
 import { ProviderDriverKind } from "@d4research/contracts";
-=======
->>>>>>> 0bf265e2ba
 import { resolveThreadWorkingStartedAt } from "@d4research/client-runtime/state/models";
 import {
   type AssetResource,
@@ -39,14 +36,10 @@ import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
 } from "@d4research/client-runtime/state/thread-requests";
-<<<<<<< a40d32fdc0
 import type {
   ThreadRunSummary,
   ThreadRuntimeSummary,
 } from "@d4research/client-runtime/state/shell";
-=======
-import type { ThreadRunSummary, ThreadRuntimeSummary } from "@d4research/client-runtime/state/shell";
->>>>>>> 0bf265e2ba
 import { threadRuntimeHasInterruptibleRun } from "@d4research/client-runtime/state/thread-execution";
 import { turnItemIsWorkspacePreparation } from "@d4research/client-runtime/state/turn-item-presentation";
 
@@ -62,7 +55,6 @@ import * as DateTime from "effect/DateTime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
 
-<<<<<<< a40d32fdc0
 export type ProviderPickerKind = ProviderDriverKind;
 
 export const PROVIDER_OPTIONS: Array<{
@@ -106,8 +98,6 @@ export const PROVIDER_OPTIONS: Array<{
   },
 ];
 
-=======
->>>>>>> 0bf265e2ba
 export { formatDuration } from "@d4research/shared/orchestrationTiming";
 export {
   workEntryDisplayIndicatesToolFailure,
@@ -123,10 +113,7 @@ export type WorkLogToolLifecycleStatus =
   | "stopped";
 
 export interface WorkLogEntry {
-<<<<<<< a40d32fdc0
   readonly researchDelegateTarget?: string;
-=======
->>>>>>> 0bf265e2ba
   readonly questionAnswer?: import("@d4research/contracts").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;

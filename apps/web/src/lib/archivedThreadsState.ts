@@ -5,10 +5,6 @@ import {
   makeArchivedThreadsEnvironmentKey,
 } from "@d4research/client-runtime/state/threads";
 import type { EnvironmentId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { orchestrationEnvironment } from "../state/orchestration";
 import { appAtomRegistry } from "../rpc/atomRegistry";

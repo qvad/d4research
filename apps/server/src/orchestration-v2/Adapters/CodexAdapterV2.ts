@@ -42,10 +42,7 @@ import {
 } from "@d4research/shared/toolActivity";
 import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@d4research/shared/model";
 import { resolveSpawnCommand } from "@d4research/shared/shell";
-<<<<<<< a40d32fdc0
 import { toolGuardEnvironment } from "../../provider/toolGuardRuntime.ts";
-=======
->>>>>>> 0bf265e2ba
 import type {
   ChatAttachment,
   OrchestrationV2AppThread,

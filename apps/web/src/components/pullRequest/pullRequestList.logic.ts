@@ -585,10 +585,6 @@ export function writePullRequestListSnapshot(
           entries: snapshot.data.entries.slice(0, SNAPSHOT_MAX_ENTRIES),
           errors: [],
           nextCursors: {},
-<<<<<<< a40d32fdc0
-          // Where a listing stopped is as the cursor that named it.
-=======
->>>>>>> 0bf265e2ba
           truncatedEnvironments: [],
         },
         ...(snapshot.partitions === undefined

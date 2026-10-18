@@ -5,10 +5,7 @@ import {
   type AtomCommandResult,
 } from "@d4research/client-runtime/state/runtime";
 import type { ProviderAuthResponse, ServerProvider } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 import { useAtomValue } from "@effect/atom-react";
->>>>>>> 0bf265e2ba
 import { useRef, useState } from "react";
 import { Linking, Pressable, ScrollView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

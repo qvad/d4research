@@ -1,11 +1,7 @@
-<<<<<<< a40d32fdc0
 import type {
   PullRequestFileViewedState,
   PullRequestFilesViewedResult,
 } from "@d4research/contracts";
-=======
-import type { PullRequestFileViewedState, PullRequestFilesViewedResult } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 
 export type FileViewedStates = ReadonlyMap<string, PullRequestFileViewedState>;
 

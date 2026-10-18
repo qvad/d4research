@@ -1,10 +1,6 @@
-<<<<<<< a40d32fdc0
-import type { PullRequestActor } from "@d4research/contracts";
-=======
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import type { PullRequestActor } from "@d4research/contracts";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
->>>>>>> 0bf265e2ba
 import { Image } from "expo-image";
 import { View } from "react-native";
 import { useResolveClassNames } from "uniwind";

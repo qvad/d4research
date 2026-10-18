@@ -1,3 +1,4 @@
+// @effect-diagnostics preferSchemaOverJson:off - These tests construct and inspect raw JSON wire fixtures independently of production codecs.
 import { SourceControlProviderKind } from "@d4research/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeV8 from "node:v8";
@@ -36,15 +37,12 @@ import * as SourceControlProviderRegistry from "../sourceControl/SourceControlPr
 import * as SourceControlRateLimit from "@d4research/source-control-core/server/SourceControlRateLimit";
 import * as ForgejoCli from "@d4research/source-control-forgejo/server/ForgejoCli";
 import * as ForgejoPullRequestProvider from "@d4research/source-control-forgejo/server/ForgejoPullRequestProvider";
-<<<<<<< a40d32fdc0
-=======
 import * as GitHubRest from "@d4research/source-control-github/server/GitHubRest";
 import * as GitHubCredentials from "@d4research/source-control-github/server/GitHubCredentials";
 import * as GitHubPullRequestApi from "@d4research/source-control-github/server/GitHubPullRequestApi";
 import * as GitHubPullRequestProvider from "@d4research/source-control-github/server/GitHubPullRequestProvider";
 import * as GitHubQuota from "@d4research/source-control-github/server/GitHubQuota";
 import * as TestSourceControlHost from "@d4research/source-control-testing/TestSourceControlHost";
->>>>>>> 0bf265e2ba
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,
@@ -1018,11 +1016,6 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
       cursors: { "github.com pingdotgg/t3code": "2026-07-02T00:00:00Z|1|6" },
     });
 
-<<<<<<< a40d32fdc0
-    // Eight rows can share one second, so a whole slice inside one is ordinary. The next read
-    // has to keep excluding 6 as the two just sent, or it hands 6 over again.
-=======
->>>>>>> 0bf265e2ba
     assert.deepStrictEqual(
       result.entries.map((entry) => entry.number),
       [7, 8],
@@ -1469,10 +1462,6 @@ it.effect("refuses an action the host never claimed it could run", () =>
           capabilities: {
             diff: true,
             comment: true,
-<<<<<<< a40d32fdc0
-            // A constrained provider shape: it can merge and close, but cannot reopen.
-=======
->>>>>>> 0bf265e2ba
             actions: ["merge", "close"],
             mergeMethods: ["merge"],
             search: true,
@@ -6717,11 +6706,6 @@ it.effect("holds what a whole-change answer carried, so the next tick reads noth
       ],
     );
 
-<<<<<<< a40d32fdc0
-    // Still only as the read it came from: past that window the press reads again rather
-    // than stamping a mark with a version the head may have moved off.
-=======
->>>>>>> 0bf265e2ba
     yield* TestClock.adjust("2 minutes");
     yield* service.setFilesViewed({
       ...GITLAB_REFERENCE,
@@ -7389,12 +7373,6 @@ it.effect("carries a bounded number of its own marks and says it held more", () 
     });
     const read = yield* service.filesViewed(GITLAB_REFERENCE);
 
-<<<<<<< a40d32fdc0
-    // Every mark read is a path held in a set and a map for as the caller holds the read,
-    // per scope it is holding, so the rows are bounded rather than however many a reader has ever
-    // ticked. The reader is told the count is short rather than shown a quietly clipped list.
-=======
->>>>>>> 0bf265e2ba
     assert.lengthOf(read.files, PullRequestFilesViewed.MAX_FILES_VIEWED_ROWS);
     assert.strictEqual(read.truncated, true);
   }),
@@ -7502,12 +7480,6 @@ it.effect("asks who is reading through a pause only for the press that is waitin
     assert.strictEqual(viewerLookups, 1);
     yield* TestClock.adjust("11 minutes");
 
-<<<<<<< a40d32fdc0
-    // A listing is not the reader waiting on this lookup, and a failed one is held nowhere, so
-    // letting it through would spawn the host's CLI on every refresh for as the pause
-    // lasts and re-extend it each time.
-=======
->>>>>>> 0bf265e2ba
     const listed = yield* Effect.flip(service.list({ state: "open", involvement: "all" }));
     assert.strictEqual(listed._tag, "PullRequestOperationError");
     assert.strictEqual(viewerLookups, 1);
@@ -7568,11 +7540,6 @@ it.effect("does not ask a paused host who is reading again after the ask failed"
     assert.strictEqual(viewerLookups, 1);
     yield* Effect.flip(service.runAction({ ...GITLAB_REFERENCE, action: "merge" }));
 
-<<<<<<< a40d32fdc0
-    // A failed lookup is held nowhere, so a background read let through the pause would spawn the
-    // host's CLI on every refresh for as the pause lasted, and re-extend it each time.
-=======
->>>>>>> 0bf265e2ba
     yield* Effect.flip(service.list({ state: "open", involvement: "all" }));
     yield* TestClock.adjust("11 minutes");
     yield* Effect.flip(service.list({ state: "open", involvement: "all" }));

@@ -1,3 +1,4 @@
+// @effect-diagnostics preferSchemaOverJson:off - These tests construct and inspect raw JSON wire fixtures independently of production codecs.
 import { SourceControlProviderKind } from "@d4research/contracts";
 import * as HostProcess from "@d4research/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
@@ -16,12 +17,8 @@ import * as SourceControlRateLimit from "@d4research/source-control-core/server/
 
 import type * as SourceControlHost from "@d4research/source-control-core/server/SourceControlHost";
 import * as TestSourceControlHost from "@d4research/source-control-testing/TestSourceControlHost";
-<<<<<<< a40d32fdc0
-import * as GitHubApi from "./GitHubApi.ts";
-=======
 import * as GitHubRest from "./GitHubRest.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
->>>>>>> 0bf265e2ba
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubQuota from "./GitHubQuota.ts";
 import { parseGitHubAuthStatus } from "./gitHubAuthStatus.ts";

@@ -1,11 +1,6 @@
 import type { DesktopBridge, DesktopUpdateState } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
 import { TriangleAlertIcon, XIcon } from "lucide-react";
 import { type ComponentProps, useCallback, useEffect, useId, useRef, useState } from "react";
-=======
-import { TriangleAlertIcon } from "lucide-react";
-import { type ComponentProps, useEffect, useId, useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 import { flushSync } from "react-dom";
 import { settlePromise, squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
 import { isElectron } from "../../env";
@@ -491,28 +486,7 @@ function SidebarUpdateControl() {
         );
       }}
     >
-<<<<<<< a40d32fdc0
-      <DesktopUpdateStatusIcon
-        key={showCheckIcon ? checkAnimationKey : iconStatus}
-        downloadPercent={state?.downloadPercent ?? null}
-        isCheckAnimating={showCheckIcon && !prefersReducedMotion}
-        onCheckAnimationIteration={handleCheckAnimationIteration}
-        status={iconStatus}
-      />
-      <span>
-        {isRunningEverything
-          ? "Updating…"
-          : runsEverything
-            ? everything.summary
-            : action === "install"
-              ? "Restart to update"
-              : isDownloading
-                ? `Downloading${typeof state?.downloadPercent === "number" ? ` (${Math.floor(state.downloadPercent)}%)` : "…"}`
-                : "Update available"}
-      </span>
-=======
       {statusIcon}
->>>>>>> 0bf265e2ba
     </button>
   );
 
@@ -583,7 +557,6 @@ function SidebarUpdateControl() {
           </PopoverPopup>
         ) : null}
       </Popover>
-<<<<<<< a40d32fdc0
       {action === "download" && !runsEverything && !isActionPending ? (
         <Tooltip>
           <TooltipTrigger
@@ -601,17 +574,7 @@ function SidebarUpdateControl() {
           <TooltipPopup side="top">Dismiss until next launch</TooltipPopup>
         </Tooltip>
       ) : null}
-      <UpdateEverythingDialog
-        open={isConfirmingEverything}
-        onOpenChange={setIsConfirmingEverything}
-        summary={everything.summary}
-        lines={everything.lines}
-        restarts={everything.restarts}
-        onConfirm={() => void runEverything()}
-      />
-=======
       {confirmDialog}
->>>>>>> 0bf265e2ba
     </SidebarMenuItem>
   );
 }

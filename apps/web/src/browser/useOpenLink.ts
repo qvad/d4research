@@ -3,11 +3,6 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@d4research/client-runtime/state/runtime";
-<<<<<<< a40d32fdc0
-import { useCallback } from "react";
-
-=======
->>>>>>> 0bf265e2ba
 import { recordVisitForThread } from "~/browserHistoryStore";
 import { readLocalApi } from "~/localApi";
 import { previewEnvironment } from "~/state/preview";

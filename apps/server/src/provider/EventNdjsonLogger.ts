@@ -8,11 +8,7 @@ import * as NodePath from "node:path";
 
 import type { ThreadId } from "@d4research/contracts";
 import type * as ProviderEventLoggers from "@d4research/provider-core/server/ProviderEventLoggers";
-<<<<<<< a40d32fdc0
-import { RotatingFileSink } from "@d4research/shared/logging";
-=======
 import { makeAsyncRotatingFileSink } from "@d4research/shared/logging";
->>>>>>> 0bf265e2ba
 import { errorTag } from "@d4research/shared/observability";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

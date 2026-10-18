@@ -113,12 +113,6 @@ vi.mock("@d4research/contracts", () => ({
   DEFAULT_SERVER_SETTINGS: {},
 }));
 vi.mock("@d4research/shared/projectSettings", () => ({
-<<<<<<< a40d32fdc0
-  // Environment settings pass through; the tests set project fields on the
-  // project record, which the hook still honors until the server folds them.
-  // With a file argument the env mode resolves like the real chain.
-=======
->>>>>>> 0bf265e2ba
   resolveProjectSettings: (
     settings: Record<string, unknown>,
     _projectId: unknown,

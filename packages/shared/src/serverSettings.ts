@@ -24,12 +24,8 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { deepMerge } from "./Struct.ts";
 import { fromLenientJson } from "./schemaJson.ts";
-<<<<<<< a40d32fdc0
-import { createModelSelection } from "./model.ts";
-import { setEnabledSkillsForThread, updateEnabledSkillForThread } from "./enabledSkillsContext.ts";
-=======
 import { createModelSelection, readCustomModelEntries } from "./model.ts";
->>>>>>> 0bf265e2ba
+import { setEnabledSkillsForThread, updateEnabledSkillForThread } from "./enabledSkillsContext.ts";
 import {
   getBackgroundActivityBaseProfile,
   normalizeBackgroundActivitySettings,
@@ -247,7 +243,6 @@ function mergeModelSelectionOptionsById(input: {
   return [...merged.entries()].map(([id, value]) => ({ id, value }));
 }
 
-<<<<<<< a40d32fdc0
 function applyScenarioPatch(
   current: ServerSettings["research"]["scenarios"],
   patch: {
@@ -278,8 +273,6 @@ function applyScenarioPatch(
 }
 
 /** Upsert each patched entry; `null` removes it. Entries the patch omits are untouched. */
-=======
->>>>>>> 0bf265e2ba
 function mergeSettingsEntries<Value>(
   current: Readonly<Record<string, Value>>,
   patch: Readonly<Record<string, Value | null>>,

@@ -1,10 +1,6 @@
 import { isAtomCommandInterrupted } from "@d4research/client-runtime/state/runtime";
 import type { EnvironmentId, PullRequestRef } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-=======
 import { useEffect, useEffectEvent, useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";

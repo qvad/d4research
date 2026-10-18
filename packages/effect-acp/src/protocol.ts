@@ -236,15 +236,12 @@ export const makeAcpPatchedProtocol = Effect.fn("makeAcpPatchedProtocol")(functi
     outstandingAcknowledgements: new Set(),
   });
   const nextRequestId = yield* Ref.make(1);
-<<<<<<< a40d32fdc0
   const wireRequestIds = yield* Ref.make<WireRequestIdState>({
     next: 1,
     originalToWire: new Map(),
     wireToOriginal: new Map(),
   });
-=======
   const warnedDecodeFailures = new Set<string>();
->>>>>>> 0bf265e2ba
   const terminationHandled = yield* Ref.make(false);
   const terminationFailure = yield* Deferred.make<never, AcpError.AcpError>();
   const extPending = yield* Ref.make(new Map<string, AcpPendingRequest>());

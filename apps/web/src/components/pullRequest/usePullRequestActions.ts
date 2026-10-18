@@ -1,13 +1,4 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-<<<<<<< a40d32fdc0
-/**
- * The actions a pull request offers, extracted from the detail panel so smaller surfaces — the
- * thread details panel's pull request row — perform them through the very same code. Two callers
- * running two copies of "merge" or "resolve in a thread" would drift apart one fix at a time;
- * these hooks are where that behavior lives, and the panels are only where it is rendered.
- */
-=======
->>>>>>> 0bf265e2ba
 import { scopeProjectRef } from "@d4research/client-runtime/environment";
 import { squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
 import type {
@@ -18,11 +9,7 @@ import type {
   PullRequestMergeMethod,
   PullRequestRef,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useRef, useState } from "react";
-=======
 import { useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 import { resolveProjectSettings } from "@d4research/shared/projectSettings";
 import { useClientSettings, useEnvironmentSettings } from "~/hooks/useSettings";
 import {

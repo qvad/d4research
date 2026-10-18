@@ -12,16 +12,6 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as DesktopCliShim from "./DesktopCliShim.ts";
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 
-<<<<<<< a40d32fdc0
-// Settings → Install `d4research` command, like VS Code's "Install 'code' command".
-// The app's launcher (see DesktopCliShim) lives in the T3 home and is off PATH
-// by default. Installing links it into a folder on the user's PATH, or on
-// Windows adds the launcher's folder to the user's PATH. Removing undoes only
-// what installing did: a link that points at one of the app's launchers, or a
-// PATH entry the app recorded adding.
-
-=======
->>>>>>> 0bf265e2ba
 export class DesktopCliCommandError extends Schema.TaggedError<DesktopCliCommandError>()(
   "DesktopCliCommandError",
   { message: Schema.String },
@@ -132,10 +122,6 @@ export const make = Effect.gen(function* () {
       Effect.mapError(() => fail("Could not update your PATH.")),
     );
 
-<<<<<<< a40d32fdc0
-  /** The `d4research` a new shell runs, by PATH order, or none. */
-=======
->>>>>>> 0bf265e2ba
   const firstOnPath = Effect.gen(function* () {
     for (const directory of pathEntries(process.env.PATH, ":")) {
       const candidate = path.join(directory, "d4research");
@@ -144,10 +130,6 @@ export const make = Effect.gen(function* () {
     return Option.none<string>();
   });
 
-<<<<<<< a40d32fdc0
-  /** The `d4research` a new shell runs when it is not this app's, on Unix. */
-=======
->>>>>>> 0bf265e2ba
   const foreignFirstOnPath = Effect.gen(function* () {
     if (windows) return Option.none<string>();
     const first = yield* firstOnPath;
@@ -180,11 +162,6 @@ export const make = Effect.gen(function* () {
     if (Option.isNone(installed)) {
       return { supported: true, installedPath: null, onPath: false, ...shadow };
     }
-<<<<<<< a40d32fdc0
-    // On Windows only terminals opened after the change see it. On Unix the
-    // first `d4research` on PATH must be ours; a `d4research` earlier on PATH would shadow it.
-=======
->>>>>>> 0bf265e2ba
     const first = yield* firstOnPath;
     const onPath = windows || (Option.isSome(first) && (yield* isOurLink(first.value)));
     return { supported: true, installedPath: installed.value, onPath, ...shadow };
@@ -225,10 +202,6 @@ export const make = Effect.gen(function* () {
         .remove(existing.value)
         .pipe(Effect.mapError(() => fail(`Could not replace ${existing.value}.`)));
     }
-<<<<<<< a40d32fdc0
-    // A link behind another `d4research` never runs, so installing one would only hide the problem.
-=======
->>>>>>> 0bf265e2ba
     const shadowedBy = yield* foreignFirstOnPath;
     if (Option.isSome(shadowedBy)) {
       return yield* fail(

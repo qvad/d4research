@@ -10,7 +10,6 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
 import { writeFileStringAtomically } from "@d4research/shared/atomicWrite";
-<<<<<<< a40d32fdc0
 
 // Bump to invalidate every previously written snapshot — e.g. after a model
 // discovery/parsing fix, so caches poisoned by the old code are ignored
@@ -21,8 +20,6 @@ const ProviderStatusCacheEnvelope = Schema.Struct({
   cacheVersion: Schema.Number,
   provider: ServerProviderSchema,
 });
-=======
->>>>>>> 0bf265e2ba
 
 const decodeProviderStatusCache = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Union([ProviderStatusCacheEnvelope, ServerProviderSchema])),

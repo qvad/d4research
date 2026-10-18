@@ -15,12 +15,9 @@ import * as Path from "effect/Path";
 import * as CursorKeychain from "./CursorKeychain.ts";
 import { readCursorAccountUsage } from "./accountUsage.ts";
 
-<<<<<<< a40d32fdc0
 const encodeJsonFixture = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 
 /** A scoped temporary directory holding `auth.json` with `accessToken`. */
-=======
->>>>>>> 0bf265e2ba
 const writeAuth = (accessToken: string) =>
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;

@@ -19,7 +19,6 @@ it("formats package runner commands from their cache entry paths", () => {
     [
       "C:\\Users\\theo\\AppData\\Local\\npm-cache\\_npx\\abc\\node_modules\\d4research\\dist\\bin.mjs",
       "npx d4research serve",
-<<<<<<< a40d32fdc0
     ],
     [
       "/home/theo/.cache/pnpm/dlx/abc/node_modules/d4research/dist/bin.mjs",
@@ -40,22 +39,6 @@ it("formats package runner commands from their cache entry paths", () => {
     ],
     [
       "C:\\Users\\theo\\AppData\\Local\\Temp\\bunx-0-d4research@latest\\node_modules\\d4research\\dist\\bin.mjs",
-=======
-    ],
-    ["/home/theo/.cache/pnpm/dlx/abc/node_modules/d4research/dist/bin.mjs", "pnpm dlx t3 serve"],
-    [
-      "/home/theo/.local/share/pnpm/.pnpm/dlx/abc/node_modules/d4research/dist/bin.mjs",
-      "pnpm dlx t3 serve",
-    ],
-    [
-      "C:\\Users\\theo\\AppData\\Local\\pnpm-cache\\dlx\\abc\\node_modules\\d4research\\dist\\bin.mjs",
-      "pnpm dlx t3 serve",
-    ],
-    ["/home/theo/.bun/install/cache/t3@0.0.31/dist/bin.mjs", "bunx d4research serve"],
-    ["/tmp/bunx-1000-t3@latest/node_modules/d4research/dist/bin.mjs", "bunx d4research serve"],
-    [
-      "C:\\Users\\theo\\AppData\\Local\\Temp\\bunx-0-t3@latest\\node_modules\\d4research\\dist\\bin.mjs",
->>>>>>> 0bf265e2ba
       "bunx d4research serve",
     ],
   ] as const) {
@@ -107,11 +90,7 @@ it("formats serve suggestions to match the launching command", () => {
   assert.equal(
     formatCliCommand({
       subcommand: "serve",
-<<<<<<< a40d32fdc0
       entryPath: "/tmp/bunx-1000-d4research@latest/node_modules/d4research/dist/bin.mjs",
-=======
-      entryPath: "/tmp/bunx-1000-t3@latest/node_modules/d4research/dist/bin.mjs",
->>>>>>> 0bf265e2ba
       version: "0.0.31",
     }),
     "bunx d4research serve",
@@ -127,10 +106,6 @@ it("formats serve suggestions to match the launching command", () => {
 });
 
 it.layer(NodeServices.layer)("root CLI commands", (it) => {
-<<<<<<< a40d32fdc0
-  /** `sudo d4research browser setup` as this process would render it, with `d4research` on PATH or not. */
-=======
->>>>>>> 0bf265e2ba
   const rootCommand = (input: {
     readonly node: string;
     readonly entry: string;
@@ -146,10 +121,6 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
       Effect.provideService(HostProcess.Environment, { PATH: input.path ?? "", ...input.env }),
     );
 
-<<<<<<< a40d32fdc0
-  /** A directory holding an executable `d4research`, to stand in for one on PATH. */
-=======
->>>>>>> 0bf265e2ba
   const pathWithT3 = Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -194,11 +165,7 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
       };
 
       expect(yield* rootCommand(desktop)).toBe(`sudo '${shim}' browser setup`);
-<<<<<<< a40d32fdc0
-      // A `d4research` the person put on PATH still wins.
-=======
 
->>>>>>> 0bf265e2ba
       expect(yield* rootCommand({ ...desktop, path: yield* pathWithT3 })).toBe(
         'sudo env "PATH=$PATH" d4research browser setup',
       );
@@ -209,13 +176,8 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
           entry: "/opt/d4research/d4research",
           executable: true,
         }),
-<<<<<<< a40d32fdc0
       ).toBe("sudo /opt/d4research/d4research browser setup");
-      // A stale shim path, then no launcher at all, fall back to plain `d4research`.
-=======
-      ).toBe("sudo /opt/t3/t3 browser setup");
 
->>>>>>> 0bf265e2ba
       expect(
         yield* rootCommand({ ...desktop, env: { T3CODE_CLI_PATH: path.join(home, "gone") } }),
       ).toBe('sudo env "PATH=$PATH" d4research browser setup');
@@ -229,13 +191,16 @@ it.layer(NodeServices.layer)("host CLI commands", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
-      const shim = path.join(home, "t3.cmd");
+      const shim = path.join(home, "d4research.cmd");
       yield* fs.writeFileString(shim, "@echo off\r\n");
       const hostCommand = (platform: NodeJS.Platform, env: Record<string, string>) =>
         resolveHostCliCommand("doctor", ["--base-dir", "C:\\Users\\Jane Doe\\.t3"]).pipe(
-          Effect.provideService(HostProcess.ExecutablePath, "C:\\Program Files\\T3 Code\\t3.exe"),
+          Effect.provideService(
+            HostProcess.ExecutablePath,
+            "C:\\Program Files\\T3 Code\\d4research.exe",
+          ),
           Effect.provideService(HostProcess.Arguments, [
-            "C:\\Program Files\\T3 Code\\t3.exe",
+            "C:\\Program Files\\T3 Code\\d4research.exe",
             "C:\\Program Files\\T3 Code\\resources\\app.asar\\apps\\server\\dist\\bin.mjs",
           ]),
           Effect.provideService(HostProcess.IsExecutable, false),
@@ -247,20 +212,20 @@ it.layer(NodeServices.layer)("host CLI commands", (it) => {
       expect((yield* hostCommand("win32", { T3CODE_CLI_PATH: shim })).command).toBe(
         `& "${shim}" doctor "--base-dir" "C:\\Users\\Jane Doe\\.t3"`,
       );
-      // Without a launcher, plain `t3` with PowerShell-quoted arguments.
+      // Without a launcher, plain `d4research` with PowerShell-quoted arguments.
       expect((yield* hostCommand("win32", {})).command).toBe(
-        't3 doctor "--base-dir" "C:\\Users\\Jane Doe\\.t3"',
+        'd4research doctor "--base-dir" "C:\\Users\\Jane Doe\\.t3"',
       );
       // Typographic quotes also delimit PowerShell strings; doubling keeps them.
       expect(
         (yield* resolveHostCliCommand("doctor", ["--base-dir", "C:\\T3\\\u201CArchive\u201D"]).pipe(
           Effect.provideService(HostProcess.Platform, "win32"),
           Effect.provideService(HostProcess.Environment, { PATH: "" }),
-          Effect.provideService(HostProcess.ExecutablePath, "C:\\t3.exe"),
-          Effect.provideService(HostProcess.Arguments, ["C:\\t3.exe", "C:\\bin.mjs"]),
+          Effect.provideService(HostProcess.ExecutablePath, "C:\\d4research.exe"),
+          Effect.provideService(HostProcess.Arguments, ["C:\\d4research.exe", "C:\\bin.mjs"]),
           Effect.provideService(HostProcess.IsExecutable, false),
         )).command,
-      ).toBe('t3 doctor "--base-dir" "C:\\T3\\\u201C\u201CArchive\u201D\u201D"');
+      ).toBe('d4research doctor "--base-dir" "C:\\T3\\\u201C\u201CArchive\u201D\u201D"');
       // POSIX hosts keep single quotes for the same input. The shim prefix is
       // a host path, so only the arguments are asserted.
       expect((yield* hostCommand("linux", { T3CODE_CLI_PATH: shim })).command).toMatch(
@@ -276,35 +241,24 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const executable = path.join(root, ".t3/runtime/versions/1.0.0/t3");
+      const executable = path.join(root, ".t3/runtime/versions/1.0.0/d4research");
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.writeFileString(executable, "");
       for (const [relative, kind] of [
         ["npm/_npx/hash/node_modules/d4research/dist/bin.mjs", "npx"],
-<<<<<<< a40d32fdc0
-        ["npm/_npx/hash/node_modules/@d4research/d4research-linux-x64/d4research", "npx"],
+        ["npm/_npx/hash/node_modules/d4research/bin/d4research.mjs", "npx"],
         ["pnpm/dlx/hash/node_modules/d4research/dist/bin.mjs", "pnpm-dlx"],
         [".bun/install/cache/d4research/dist/bin.mjs", "bunx"],
-=======
-        ["npm/_npx/hash/node_modules/t3/bin/t3.mjs", "npx"],
-        ["pnpm/dlx/hash/node_modules/d4research/dist/bin.mjs", "pnpm-dlx"],
-        [".bun/install/cache/t3/dist/bin.mjs", "bunx"],
->>>>>>> 0bf265e2ba
       ] as const) {
         const entry = path.join(root, relative);
         yield* fs.makeDirectory(path.dirname(entry), { recursive: true });
         yield* fs.writeFileString(entry, "");
         yield* fs.writeFileString(
           path.join(path.dirname(entry), "../package.json"),
-          `{"name":"t3","version":"${packageJson.version}","bin":{"t3":"./bin/t3.mjs"}}`,
+          `{"name":"d4research","version":"${packageJson.version}","bin":{"d4research":"./bin/d4research.mjs"}}`,
         );
-        const launchedBy = entry.endsWith("t3.mjs");
+        const launchedBy = entry.endsWith("d4research.mjs");
         const installation = yield* resolveServerInstallation.pipe(
-<<<<<<< a40d32fdc0
-          Effect.provideService(HostProcess.Arguments, ["node", entry]),
-          Effect.provideService(HostProcess.ExecutablePath, entry),
-          Effect.provideService(HostProcess.IsExecutable, entry.endsWith("/d4research")),
-=======
           Effect.provideService(HostProcess.Arguments, [launchedBy ? executable : "node", entry]),
           Effect.provideService(HostProcess.ExecutablePath, executable),
           Effect.provideService(HostProcess.IsExecutable, launchedBy),
@@ -312,7 +266,6 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
             HostProcess.Environment,
             launchedBy ? { T3CODE_NPM_LAUNCHER_PATH: entry } : {},
           ),
->>>>>>> 0bf265e2ba
         );
         expect(installation).toEqual({ kind });
       }
@@ -356,33 +309,15 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
       const prefix = path.join(root, "bunx-tools");
-<<<<<<< a40d32fdc0
       const packageRoot = path.join(prefix, "lib/node_modules/d4research");
-      const launcher = path.join(packageRoot, "bin/d4research.js");
-      const entry = path.join(
-        packageRoot,
-        "node_modules/@d4research/d4research-linux-x64/d4research",
-      );
-=======
-      const packageRoot = path.join(prefix, "lib/node_modules/t3");
-      const launcher = path.join(packageRoot, "bin/t3.mjs");
-      const executable = path.join(root, ".t3/runtime/versions/1.0.0/t3");
->>>>>>> 0bf265e2ba
+      const launcher = path.join(packageRoot, "bin/d4research.mjs");
+      const executable = path.join(root, ".t3/runtime/versions/1.0.0/d4research");
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.makeDirectory(path.join(prefix, "bin"));
       yield* fs.writeFileString(launcher, "");
-<<<<<<< a40d32fdc0
-      yield* fs.writeFileString(entry, "");
-      yield* fs.writeFileString(
-        path.join(packageRoot, "package.json"),
-        '{"name":"d4research","version":"0.0.45","bin":{"d4research":"./bin/d4research.js"},"optionalDependencies":{"@d4research/d4research-linux-x64":"0.0.45"}}',
-      );
-      yield* fs.symlink(launcher, path.join(prefix, "bin/d4research"));
-=======
       yield* fs.writeFileString(executable, "");
-      yield* fs.symlink(launcher, path.join(prefix, "bin/t3"));
->>>>>>> 0bf265e2ba
+      yield* fs.symlink(launcher, path.join(prefix, "bin/d4research"));
       const resolve = resolveServerInstallation.pipe(
         Effect.provideService(HostProcess.ExecutablePath, executable),
         Effect.provideService(HostProcess.Arguments, [executable, executable]),
@@ -390,20 +325,15 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
         Effect.provideService(HostProcess.Platform, "linux"),
         Effect.provideService(HostProcess.Environment, { T3CODE_NPM_LAUNCHER_PATH: launcher }),
       );
-      // A launcher for another version is some other `t3` the server spawned
+      // A launcher for another version is some other `d4research` the server spawned
       // (the variable is inherited), not the install this executable runs from.
       for (const [version, expected] of [
         ["0.0.1", null],
         [packageJson.version, { kind: "npm-global", prefix }],
       ] as const) {
         yield* fs.writeFileString(
-<<<<<<< a40d32fdc0
-          path.join(path.dirname(entry), "package.json"),
-          `{"name":"@d4research/d4research-linux-x64","version":"${version}"}`,
-=======
           path.join(packageRoot, "package.json"),
-          `{"name":"t3","version":"${version}","bin":{"t3":"./bin/t3.mjs"}}`,
->>>>>>> 0bf265e2ba
+          `{"name":"d4research","version":"${version}","bin":{"d4research":"./bin/d4research.mjs"}}`,
         );
         expect(yield* resolve).toEqual(expected);
       }

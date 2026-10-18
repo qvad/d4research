@@ -1,23 +1,7 @@
 #!/usr/bin/env node
 /**
-<<<<<<< a40d32fdc0
- * Packages the server single-executable into a self-contained per-platform
- * archive: the `d4research` binary, the web client, the resource monitor, and a
- * production install of the native packages the bundle keeps external. The
- * archive is the unit every runtime installer downloads, so nothing in it may
- * require Node, npm, or a compiler on the machine that unpacks it.
- *
- * Layout inside the archive (a single top-level directory named after the
- * archive stem):
- *
- *   d4research | d4research.exe          the single-executable
- *   client/              web app served by the server
- *   resource-monitor/    per-platform Rust helper, same paths as the npm package
- *   node_modules/        runtime externals (node-pty, msgpackr-extract, fff)
-=======
  * The archive is the unit every runtime installer downloads, so nothing in it
  * may require Node, npm, or a compiler on the machine that unpacks it.
->>>>>>> 0bf265e2ba
  */
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -414,10 +398,6 @@ const stripStaleAuthenticodeEntry = Effect.fn("stripStaleAuthenticodeEntry")(fun
   );
 });
 
-<<<<<<< a40d32fdc0
-/** Signs d4research.exe through the same Azure Trusted Signing setup the installer uses. */
-=======
->>>>>>> 0bf265e2ba
 const signWindowsExecutable = Effect.fn("signWindowsExecutable")(function* (
   executablePath: string,
 ) {
@@ -487,14 +467,10 @@ const buildCliArchive = Effect.fn("buildCliArchive")(function* (input: {
     builtExecutable,
     `Run \`node apps/server/scripts/cli.ts build-exe --target ${targetKey}\` first.`,
   );
-<<<<<<< a40d32fdc0
   yield* requireInput(
     path.join(webClient, "index.html"),
     "Run `vp run --filter d4research build` first.",
   );
-=======
-  yield* requireInput(path.join(webClient, "index.html"), "Run `vp run --filter d4research build` first.");
->>>>>>> 0bf265e2ba
   yield* requireInput(
     resourceMonitorDir,
     "Build the resource monitor or pass --resource-monitor-dir.",

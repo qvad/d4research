@@ -20,11 +20,7 @@ import {
 } from "@d4research/shared/usageLimits";
 import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from "react";
 import { refreshUsageLimits } from "@d4research/client-runtime/state/usage";
-<<<<<<< a40d32fdc0
-import { Alert, Linking, Pressable, View } from "react-native";
-=======
 import { Linking, Pressable, View } from "react-native";
->>>>>>> 0bf265e2ba
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { ProviderIcon } from "../../components/ProviderIcon";

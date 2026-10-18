@@ -11,11 +11,7 @@ import {
   stepTourPosition,
   stopFilePaths,
 } from "@d4research/client-runtime/review-guide-tour";
-<<<<<<< a40d32fdc0
-import { SymbolView } from "../../../components/AppSymbol";
-=======
 import { SymbolView } from "../../../components/ui/AppSymbol";
->>>>>>> 0bf265e2ba
 import { GuideOutline } from "./GuideOutline";
 import { AppText as Text } from "../../../components/ui/AppText";
 import { ScreenScrollView } from "../../../components/ui/ScreenScrollView";

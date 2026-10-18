@@ -95,10 +95,6 @@ export function ScrollComposeButton(props: {
           right: 0,
           top: 0,
           bottom: 0,
-<<<<<<< a40d32fdc0:apps/mobile/src/components/MaterialScrollComposeButton.android.tsx
-          // Release the label area as collapse starts, before native measurements arrive.
-=======
->>>>>>> 0bf265e2ba:apps/mobile/src/components/ScrollComposeButton.android.tsx
           width: props.expanded ? buttonWidth * scale : fabSize,
           borderRadius: 16 * scale,
           overflow: "hidden",

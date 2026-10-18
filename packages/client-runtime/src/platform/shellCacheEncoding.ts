@@ -1,7 +1,3 @@
-<<<<<<< a40d32fdc0:apps/mobile/src/connection/shell-cache-encoding.ts
-import { StoredOrchestrationShellSnapshot } from "@d4research/client-runtime/platform";
-=======
->>>>>>> 0bf265e2ba:packages/client-runtime/src/platform/shellCacheEncoding.ts
 import { OrchestrationV2ThreadShellJson } from "@d4research/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

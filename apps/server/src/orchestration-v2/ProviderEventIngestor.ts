@@ -27,14 +27,9 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
 import { AgentScope } from "@d4research/shared/AgentScope";
-<<<<<<< a40d32fdc0
-import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@d4research/shared/model";
-=======
 import { isTemporaryWorktreeBranch } from "@d4research/shared/git";
 import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@d4research/shared/model";
-import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
->>>>>>> 0bf265e2ba
 import * as EventSink from "./EventSink.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as IdAllocator from "@d4research/provider-core/server/IdAllocator";

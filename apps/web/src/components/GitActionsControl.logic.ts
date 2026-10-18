@@ -480,8 +480,4 @@ export function resolveLiveThreadBranchUpdate(input: {
   };
 }
 
-<<<<<<< a40d32fdc0
-// Re-export from shared for backwards compatibility in this module's exports
-=======
->>>>>>> 0bf265e2ba
 export { resolveAutoFeatureBranchName } from "@d4research/shared/git";

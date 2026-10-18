@@ -5,14 +5,10 @@ import type {
 } from "@pierre/trees";
 import type { EnvironmentId, ProjectEntry } from "@d4research/contracts";
 import { FileTree, useFileTree, useFileTreeSearch, useFileTreeSelector } from "@pierre/trees/react";
-<<<<<<< a40d32fdc0
-import { serializeComposerFileLink } from "@d4research/shared/composerTrigger";
-=======
 import { settlePromise } from "@d4research/client-runtime/state/runtime";
 import { serializeComposerFileLink } from "@d4research/shared/composerTrigger";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
->>>>>>> 0bf265e2ba
 import { ChevronsDownUp, ChevronsUpDown } from "lucide";
 import { useEffect, useRef, useState } from "react";
 

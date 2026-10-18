@@ -1,11 +1,7 @@
 import { Alert, AlertDescription } from "../ui/alert";
 import type { AuthSessionState } from "@d4research/contracts";
 import { squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
-<<<<<<< a40d32fdc0
-import React, { startTransition, useEffect, useRef, useState, useCallback } from "react";
-=======
 import React, { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 
 import { APP_DISPLAY_NAME } from "../../branding";
 import { connectPairing } from "../../connection/onboarding";

@@ -1,16 +1,10 @@
 import { filePreviewDelimiter } from "@d4research/shared/delimitedPreview";
-<<<<<<< a40d32fdc0
-import type { EnvironmentId } from "@d4research/contracts";
-import { formatAttachmentSize } from "@d4research/client-runtime/state/attachments";
-import { readFilePreviewResponse } from "@d4research/client-runtime/file-preview";
-=======
 import type { EnvironmentId, ScopedThreadRef } from "@d4research/contracts";
 import { formatAttachmentSize } from "@d4research/client-runtime/state/attachments";
 import { readFilePreviewResponse } from "@d4research/client-runtime/file-preview";
 import { settlePromise } from "@d4research/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
->>>>>>> 0bf265e2ba
 import { filePreviewKind, FILE_TEXT_PREVIEW_MAX_BYTES } from "@d4research/shared/filePreview";
 import { ChevronRightIcon, DownloadIcon, Trash2Icon, WrapTextIcon, XIcon } from "lucide-react";
 import { Check, Code2, Copy, Eye, Table2 } from "lucide";

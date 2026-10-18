@@ -1,4 +1,8 @@
-import { EnvironmentId, ProviderDriverKind, type AcpRegistrySearchAgent } from "@d4research/contracts";
+import {
+  EnvironmentId,
+  ProviderDriverKind,
+  type AcpRegistrySearchAgent,
+} from "@d4research/contracts";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { userEvent } from "vite-plus/test/browser";
@@ -190,6 +194,32 @@ describe("AddProviderInstanceDialog environment routing", () => {
         config: { setupMode: "existing" },
       },
     });
+  });
+
+  it("creates a second Codex account with a separate home", async () => {
+    settingsHooks.read.mockReturnValue({
+      providerInstances: {
+        codex: {
+          driver: "codex",
+          config: { homePath: "/accounts/personal", setupMode: "existing" },
+        },
+      },
+    });
+    await prepareCodexInstance();
+    await type("#add-provider-codex-homePath", "/accounts/work");
+    await click("Add instance");
+    expect(settingsHooks.mutate).toHaveBeenCalledWith({
+      operation: "create",
+      instanceId: "codex_work",
+      instance: {
+        driver: "codex",
+        enabled: true,
+        displayName: "Work",
+        config: { homePath: "/accounts/work", setupMode: "existing" },
+      },
+    });
+    expect(settingsHooks.useMutation).toHaveBeenCalledWith(remoteEnvironmentId);
+    expect(actions.onOpenChange).toHaveBeenCalledWith(false);
   });
 
   it("reads and writes settings through the supplied environment", async () => {

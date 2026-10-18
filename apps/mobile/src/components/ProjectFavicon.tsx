@@ -9,10 +9,7 @@ import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
 } from "@d4research/shared/projectFavicon";
-<<<<<<< a40d32fdc0
 import { useThemeColor } from "../lib/useThemeColor";
-=======
->>>>>>> 0bf265e2ba
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { projectFaviconUrlAtom } from "../state/assets";

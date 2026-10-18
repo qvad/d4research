@@ -219,12 +219,6 @@ const CLAUDE_RECORDINGS = {
     enableTools: true,
     backgroundWakeCounts: [1, 0, 1, 0],
   },
-<<<<<<< a40d32fdc0
-  // Each prompt is offered as its turn and the wakes counted here
-  // settle, so a wake queued during a turn (Agent B's "stopped" notice) is
-  // still pending in the CLI when the next prompt arrives, and runs first.
-=======
->>>>>>> 0bf265e2ba
   claude_background_wake_before_queued_prompt: {
     prompts: [
       CLAUDE_BACKGROUND_WAKE_BEFORE_QUEUED_PROMPT_LAUNCH_PROMPT,

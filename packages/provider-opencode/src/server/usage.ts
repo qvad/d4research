@@ -1,13 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Usage history for OpenCode, read from its SQLite databases and legacy JSON
- * message store under each data directory.
- *
- * @module provider-opencode/server/usage
- */
-
-=======
->>>>>>> 0bf265e2ba
 import { expandHomePath } from "@d4research/provider-core/server/pathExpansion";
 import {
   totalTokens,

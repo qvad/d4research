@@ -1,14 +1,9 @@
 import { useState } from "react";
 import * as Option from "effect/Option";
 import type { SshDeviceHostConfig } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { CheckIcon, MonitorIcon, XIcon } from "lucide-react";
-import { Button } from "../ui/button";
-=======
 import { CheckIcon, ChevronDownIcon, MonitorIcon, XIcon } from "lucide-react";
 import { Button, InlineButton } from "../ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
->>>>>>> 0bf265e2ba
 import { Input } from "../ui/input";
 import { Spinner } from "../ui/spinner";
 import {

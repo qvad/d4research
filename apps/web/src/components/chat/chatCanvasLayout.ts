@@ -41,12 +41,6 @@ export function resolveChatCanvasLayout({
   findBar?: PreviewMiniPlayerObstacles["detailsCard"];
 }) {
   const centeredWidth = Math.max(0, Math.min(maxChatWidth, container.width - padding * 2));
-<<<<<<< a40d32fdc0
-  // A workspace card that does not fit beside the centered chat first moves
-  // chat left, only as it needs. Chat narrows only after it reaches the
-  // left padding.
-=======
->>>>>>> 0bf265e2ba
   const laneRight = detailsCard
     ? detailsCard.left - DETAILS_CARD_CLEARANCE
     : container.width - padding;

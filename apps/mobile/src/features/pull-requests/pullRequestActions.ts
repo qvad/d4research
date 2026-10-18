@@ -5,12 +5,8 @@ import type {
   PullRequestMergeMethod,
   SourceControlProviderKind,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import type { AppSymbolName } from "../../components/AppSymbol";
-=======
 import type { AppSymbolName } from "../../components/ui/AppSymbol";
 import { PullRequestGlyph } from "./pullRequestGlyphs";
->>>>>>> 0bf265e2ba
 
 type ActionDetail = Pick<
   PullRequestDetail,

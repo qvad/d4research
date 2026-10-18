@@ -1,16 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Remote open-in-editor: when this client is not on the environment's
- * machine, "Open" must hand the OS a `vscode://vscode-remote/ssh-remote+…`
- * deep link (local editor connects over SSH) instead of exec'ing an editor
- * on the environment host.
- *
- * Host precedence: a desktop-SSH environment's real `~/.ssh/config` alias
- * beats server-advertised names; among advertised names the tailnet MagicDNS
- * name beats mDNS `<hostname>.local` (server sends them in that order).
- */
-=======
->>>>>>> 0bf265e2ba
 import type { ConnectionTarget } from "@d4research/client-runtime/connection";
 import {
   REMOTE_CAPABLE_EDITOR_IDS,

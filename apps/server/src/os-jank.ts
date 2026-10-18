@@ -5,10 +5,7 @@ import {
   readEnvironmentFromLoginShell,
   readPathFromLaunchctl,
   resolveWindowsEnvironment,
-<<<<<<< a40d32fdc0
-=======
   setWindowsPath,
->>>>>>> 0bf265e2ba
 } from "@d4research/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

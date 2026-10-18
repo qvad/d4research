@@ -956,7 +956,6 @@ export function PullRequestDetailPanel({
       onActed?.(action, "failed");
       return false;
     }
-<<<<<<< a40d32fdc0
     if (action === "enable-auto-merge") {
       toastManager.add({
         type: "success",
@@ -965,8 +964,6 @@ export function PullRequestDetailPanel({
       });
     }
     // Reverting opens another PR; the current panel has no new state to show.
-=======
->>>>>>> 0bf265e2ba
     if (action === "revert") {
       toastManager.add({ type: "success", title: "Revert pull request opened" });
     }
@@ -1930,20 +1927,10 @@ export function PullRequestDetailPanel({
                           ) : (
                             <PullRequestGlyph.merged aria-hidden className="size-3.5" />
                           )}
-                          <AnimatedWidth className="@max-[30rem]/pr-header:hidden">
-                            <span className="grid">
-                              <span aria-hidden className="invisible col-start-1 row-start-1">
-                                {pendingAutoMergeLabel}
-                              </span>
-                              <span className="col-start-1 row-start-1">
-                                {pendingAction === "enable-auto-merge"
-                                  ? "Enabling..."
-                                  : inlineConfirm.isArmed("enable-auto-merge")
-                                    ? "Confirm auto-merge?"
-                                    : pendingAutoMergeLabel}
-                              </span>
+                          <span className="inline-grid @max-[30rem]/pr-header:hidden">
+                            <span aria-hidden className="invisible col-start-1 row-start-1">
+                              {pendingAutoMergeLabel}
                             </span>
-<<<<<<< a40d32fdc0
                             <span aria-hidden className="invisible col-start-1 row-start-1">
                               May merge now. Confirm?
                             </span>
@@ -1955,9 +1942,6 @@ export function PullRequestDetailPanel({
                                   : pendingAutoMergeLabel}
                             </span>
                           </span>
-=======
-                          </AnimatedWidth>
->>>>>>> 0bf265e2ba
                         </Button>
                       </span>
                     }

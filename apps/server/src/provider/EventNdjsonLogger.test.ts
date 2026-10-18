@@ -4,13 +4,9 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
 import { ThreadId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { assert, describe, it } from "@effect/vitest";
-=======
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import { RotatingFileSinkError } from "@d4research/shared/logging";
->>>>>>> 0bf265e2ba
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";

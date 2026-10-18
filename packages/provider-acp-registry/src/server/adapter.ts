@@ -9,10 +9,7 @@ import {
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
 import { defaultInstanceIdForDriver, ProviderDriverKind } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 import { readCustomModelEntries } from "@d4research/shared/model";
->>>>>>> 0bf265e2ba
 import { AcpRegistrySettings } from "../settings.ts";
 import * as HostProcess from "@d4research/shared/HostProcess";
 import { resolveSelfInvocation, type SelfInvocation } from "@d4research/shared/nodeRuntime";

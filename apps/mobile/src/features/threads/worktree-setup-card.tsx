@@ -5,13 +5,8 @@ import {
 } from "@d4research/contracts";
 import { worktreeSetupAgentStarted } from "@d4research/client-runtime/worktree-setup";
 import { formatDuration } from "@d4research/shared/orchestrationTiming";
-<<<<<<< a40d32fdc0
-import { useEffect, useState } from "react";
-import { AppState, Platform, Pressable, ScrollView, View } from "react-native";
-=======
 import { useState } from "react";
 import { Platform, Pressable, ScrollView, View } from "react-native";
->>>>>>> 0bf265e2ba
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { AppText as Text } from "../../components/ui/AppText";

@@ -10,10 +10,6 @@ import {
   type EnvironmentThreadStatus,
   type ThreadHistoryMeta,
 } from "@d4research/client-runtime/state/threads";
-<<<<<<< a40d32fdc0
-import type { ScopedProjectRef, ScopedThreadRef, ServerConfig } from "@d4research/contracts";
-import type { EnvironmentId, OrchestrationV2ProjectedTurnItem } from "@d4research/contracts";
-=======
 import {
   arrayElementsEqual,
   parseThreadKey,
@@ -25,10 +21,8 @@ import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadShell,
-  ThreadId,
 } from "@d4research/contracts";
 import type { ThreadCheckpointSummary } from "@d4research/client-runtime/state/thread-checkpoints";
->>>>>>> 0bf265e2ba
 import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentProjects } from "./projects";
@@ -225,8 +219,6 @@ export function readProject(ref: ScopedProjectRef): EnvironmentProject | null {
   return appAtomRegistry.get(environmentProjects.projectAtom(ref));
 }
 
-<<<<<<< a40d32fdc0
-=======
 export function readProjects(): ReadonlyArray<EnvironmentProject> {
   return appAtomRegistry.get(environmentProjects.projectsAtom);
 }
@@ -269,7 +261,6 @@ export function waitForProjectRemoval(ref: ScopedProjectRef, timeoutMs = 5_000):
   });
 }
 
->>>>>>> 0bf265e2ba
 export function readThreadShell(ref: ScopedThreadRef): EnvironmentThreadShell | null {
   return appAtomRegistry.get(environmentThreadShells.threadShellAtom(ref));
 }
@@ -368,7 +359,6 @@ export function readThreadShells(): ReadonlyArray<EnvironmentThreadShell> {
   return appAtomRegistry.get(environmentThreadShells.threadShellsAtom);
 }
 
-<<<<<<< a40d32fdc0
 export function findThreadRef(threadId: ThreadId): ScopedThreadRef | null {
   return (
     appAtomRegistry
@@ -377,34 +367,6 @@ export function findThreadRef(threadId: ThreadId): ScopedThreadRef | null {
   );
 }
 
-export function readProjects(): ReadonlyArray<EnvironmentProject> {
-  return appAtomRegistry.get(environmentProjects.projectsAtom);
-}
-
-/** Resolves when the project event reaches the live client store. */
-export function waitForProject(
-  ref: ScopedProjectRef,
-  timeoutMs = 10_000,
-): Promise<EnvironmentProject> {
-  const current = readProject(ref);
-  if (current !== null) return Promise.resolve(current);
-
-  return new Promise((resolve, reject) => {
-    let unsubscribe: (() => void) | null = null;
-    const timeout = setTimeout(() => {
-      unsubscribe?.();
-      reject(new Error("The project did not appear in the desktop app."));
-    }, timeoutMs);
-    const finish = (project: EnvironmentProject | null) => {
-      if (project === null) return;
-      clearTimeout(timeout);
-      unsubscribe?.();
-      resolve(project);
-    };
-    unsubscribe = appAtomRegistry.subscribe(environmentProjects.projectAtom(ref), finish);
-    finish(readProject(ref));
-  });
-=======
 function shellParentThreadId(
   thread: Pick<OrchestrationV2ThreadShell, "forkedFrom" | "lineage">,
 ): ThreadId | null {
@@ -470,5 +432,4 @@ export function useThreadRelationshipShells(
   ref: ScopedThreadRef,
 ): ReadonlyArray<OrchestrationV2ThreadShell> {
   return useAtomValue(relationshipShellsAtomFamily(threadKey(ref)));
->>>>>>> 0bf265e2ba
 }

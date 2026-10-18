@@ -1,8 +1,4 @@
 import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { renderToStaticMarkup } from "react-dom/server";
-=======
->>>>>>> 0bf265e2ba
 import { describe, expect, it } from "vite-plus/test";
 
 import {

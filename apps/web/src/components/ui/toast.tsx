@@ -11,10 +11,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-<<<<<<< a40d32fdc0
-import { useParams } from "@tanstack/react-router";
-=======
->>>>>>> 0bf265e2ba
 import { type ScopedThreadRef, type ThreadId } from "@d4research/contracts";
 import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { Check, ChevronDown, ChevronUp, Copy } from "lucide";

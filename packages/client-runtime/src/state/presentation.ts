@@ -3,10 +3,7 @@ import {
   type EnvironmentMachineKind,
   type EnvironmentId,
   type ServerConfig,
-<<<<<<< a40d32fdc0
-=======
   type ServerProvider,
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";

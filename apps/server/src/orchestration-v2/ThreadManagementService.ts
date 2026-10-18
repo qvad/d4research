@@ -35,10 +35,7 @@ import {
   ThreadId,
   type TurnItemId,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 import { threadTranscriptHeader } from "@d4research/shared/threadTranscript";
->>>>>>> 0bf265e2ba
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";

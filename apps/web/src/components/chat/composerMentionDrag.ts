@@ -1,12 +1,8 @@
-<<<<<<< a40d32fdc0
-import { serializeComposerFileLink } from "@d4research/shared/composerTrigger";
-=======
 import { PullRequestContextMetadata } from "@d4research/contracts";
 import { serializeComposerFileLink } from "@d4research/shared/composerTrigger";
 import { Option, Schema } from "effect";
 
 export const COMPOSER_MENTION_DRAG_TYPE = "application/x-t3code-composer-mention";
->>>>>>> 0bf265e2ba
 
 /**
  * Drag payload type carrying a pull request, as JSON `PullRequestContextMetadata`. Set on drags

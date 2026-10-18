@@ -1,9 +1,5 @@
 import { EnvironmentId, ThreadId, type TerminalSummary } from "@d4research/contracts";
-<<<<<<< a40d32fdc0:apps/web/src/state/terminalSessionAvailability.test.ts
-import { act, createElement, useEffect } from "react";
-=======
 import { act, useEffect } from "react";
->>>>>>> 0bf265e2ba:apps/web/src/state/terminalSessionAvailability.browser.test.tsx
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 

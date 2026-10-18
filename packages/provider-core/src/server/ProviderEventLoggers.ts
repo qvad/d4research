@@ -1,13 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Provider event logging as the server offers it to drivers: one stream for
- * the provider's native protocol frames and one for canonical orchestration
- * events. Either logger is absent when diagnostics logging could not start.
- *
- * @module provider-core/server/ProviderEventLoggers
- */
-=======
->>>>>>> 0bf265e2ba
 import type { ThreadId } from "@d4research/contracts";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";

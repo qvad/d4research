@@ -13,14 +13,9 @@ import type { ComposerTriggerKind } from "@d4research/shared/composerTrigger";
 import { memo } from "react";
 import { Pressable, ScrollView, useColorScheme, View, type ViewStyle } from "react-native";
 
-<<<<<<< a40d32fdc0
-import { AppText as Text } from "../../components/AppText";
-import { SymbolView } from "../../components/AppSymbol";
-=======
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { GlassSurface } from "../../components/ui/GlassSurface";
->>>>>>> 0bf265e2ba
 import { PierreEntryIcon } from "../../components/PierreEntryIcon";
 import { pullRequestStatus } from "../pull-requests/pullRequestStatus";
 export type ComposerCommandItem =
@@ -130,11 +125,7 @@ function PopoverSurface(props: {
 function itemIcon(item: ComposerCommandItem) {
   switch (item.type) {
     case "pull-request":
-<<<<<<< a40d32fdc0
-      return { ios: "arrow.triangle.pull", android: "merge" } as const;
-=======
       return pullRequestStatus(item.pullRequest).icon;
->>>>>>> 0bf265e2ba
     case "slash-command":
     case "provider-slash-command":
       return "terminal" as const;
@@ -205,9 +196,6 @@ const CommandRow = memo(function CommandRow(props: {
       {props.item.type === "path" ? (
         <PierreEntryIcon path={props.item.path} kind={props.item.kind} size={16} />
       ) : iconName ? (
-<<<<<<< a40d32fdc0
-        <SymbolView name={iconName} size={14} tintColor={iconColor} type="monochrome" />
-=======
         <SymbolView
           name={iconName}
           size={14}
@@ -218,7 +206,6 @@ const CommandRow = memo(function CommandRow(props: {
           }
           type="monochrome"
         />
->>>>>>> 0bf265e2ba
       ) : null}
       <Text className="shrink-0 text-base font-t3-medium text-foreground" numberOfLines={1}>
         {props.item.label}

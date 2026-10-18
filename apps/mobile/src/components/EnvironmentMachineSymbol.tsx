@@ -1,9 +1,5 @@
 import type { EnvironmentMachineKind } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { SymbolView, type AppSymbolName } from "./AppSymbol";
-=======
 import { SymbolView, type AppSymbolName } from "./ui/AppSymbol";
->>>>>>> 0bf265e2ba
 
 export const ENVIRONMENT_MACHINE_SYMBOLS = {
   server: "server.rack",

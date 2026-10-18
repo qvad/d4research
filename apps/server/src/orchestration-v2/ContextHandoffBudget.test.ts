@@ -24,10 +24,7 @@ import {
   historyResponseItems,
   selectHistory,
   historicalMessage,
-<<<<<<< a40d32fdc0
   restoreHandoffHistory,
-=======
->>>>>>> 0bf265e2ba
 } from "@d4research/provider-core/server/handoffBudget";
 import { projectContextHandoffForWire } from "./WireProjection.ts";
 import { deliverContextHandoffs } from "./ContextHandoffDelivery.ts";

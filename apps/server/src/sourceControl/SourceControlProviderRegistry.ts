@@ -21,10 +21,7 @@ import {
   probeSourceControlProvider,
   refineUnknownRemoteProvider,
   type SourceControlProviderDiscoverySpec,
-<<<<<<< a40d32fdc0
-=======
   type UnknownRemoteVerdict,
->>>>>>> 0bf265e2ba
 } from "@d4research/source-control-core/server/discovery";
 import * as SourceControlHost from "@d4research/source-control-core/server/SourceControlHost";
 

@@ -4,15 +4,10 @@ import type {
   PullRequestChecksState,
   PullRequestDetail,
   PullRequestListEntry,
-<<<<<<< a40d32fdc0
-} from "@d4research/contracts";
-import type { AppSymbolName } from "../../components/AppSymbol";
-=======
   PullRequestMergeability,
 } from "@d4research/contracts";
 import type { AppSymbolName } from "../../components/ui/AppSymbol";
 import { PullRequestGlyph } from "./pullRequestGlyphs";
->>>>>>> 0bf265e2ba
 
 const STATES = {
   open: {

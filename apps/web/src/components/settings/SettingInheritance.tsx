@@ -6,11 +6,7 @@ import {
   type ServerSettings,
   type WorktreeSubmodules,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { CheckIcon, LayersIcon } from "lucide-react";
-=======
 import { CheckIcon, ChevronRightIcon, LayersIcon } from "lucide-react";
->>>>>>> 0bf265e2ba
 import * as Equal from "effect/Equal";
 
 import { cn } from "../../lib/utils";

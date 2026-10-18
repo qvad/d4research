@@ -4,15 +4,6 @@ import {
   formatComposerContextReference,
   replaceComposerContextReferences,
 } from "@d4research/shared/composerContextReferences";
-<<<<<<< a40d32fdc0
-
-/**
- * Prompt-string operations on inline context references, independent of kind. Each context
- * kind's draft record supplies a `ComposerContextReference` (kind, id, label); the prompt owns
- * where the reference sits.
- */
-=======
->>>>>>> 0bf265e2ba
 
 export interface ComposerContextReference {
   kind: ComposerContextKind;

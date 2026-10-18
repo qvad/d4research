@@ -1,6 +1,3 @@
-<<<<<<< a40d32fdc0
-import type { HostPowerSnapshot } from "@d4research/contracts";
-=======
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import type { HostPowerSnapshot } from "@d4research/contracts";
@@ -9,7 +6,6 @@ import {
   ResourceMonitorCommand,
   type ResourceMonitorHelloEvent,
 } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

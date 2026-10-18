@@ -2,14 +2,10 @@
 import * as EffectNodeStream from "@effect/platform-node/NodeStream";
 import { ProviderDriverKind, type ProviderInstallState } from "@d4research/contracts";
 import * as HostProcess from "@d4research/shared/HostProcess";
-<<<<<<< a40d32fdc0
 import {
   resolveNodeExecutable,
   nodeRuntimeUnavailableMessage,
 } from "@d4research/shared/nodeRuntime";
-=======
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@d4research/shared/nodeRuntime";
->>>>>>> 0bf265e2ba
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";

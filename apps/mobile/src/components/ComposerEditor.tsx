@@ -1,16 +1,9 @@
-<<<<<<< a40d32fdc0
-=======
 import * as Dialog from "./ui/Dialog";
->>>>>>> 0bf265e2ba
 import { ComposerContextId } from "@d4research/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect, useMemo, useRef, useState } from "react";
-<<<<<<< a40d32fdc0
-import { Alert } from "react-native";
-=======
->>>>>>> 0bf265e2ba
 import type { EnvironmentId } from "@d4research/contracts";
 import { encodeComposerContextFragment } from "@d4research/shared/composerContextClipboard";
 import { collectComposerContextReferences } from "@d4research/shared/composerContextReferences";

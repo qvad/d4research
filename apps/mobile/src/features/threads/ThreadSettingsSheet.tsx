@@ -6,13 +6,10 @@ import {
   modelPreferencesMigrationPatch,
   resolveModelPreferences,
 } from "@d4research/shared/serverSettings";
-<<<<<<< a40d32fdc0
 import type {
   ThreadSettingsDevPipelines,
   ThreadSettingsSessionSkill,
 } from "./thread-settings-menu";
-=======
->>>>>>> 0bf265e2ba
 import type {
   EnvironmentId,
   ModelSelection,

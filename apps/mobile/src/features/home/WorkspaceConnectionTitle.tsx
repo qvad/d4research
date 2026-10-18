@@ -5,14 +5,6 @@ import type {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Animated, Platform, Pressable, View } from "react-native";
 
-<<<<<<< a40d32fdc0
-import { AppActivityIndicator } from "../../components/AppActivityIndicator";
-import { SymbolView } from "../../components/AppSymbol";
-import { AppText as Text } from "../../components/AppText";
-import { brandTitleOffset, CompactBrandTitle } from "../../components/CompactBrandTitle";
-import { useAndroidControlSizing } from "../../components/useAndroidControlSizing";
-import { NATIVE_LIQUID_GLASS_SUPPORTED } from "../../native/native-glass";
-=======
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -22,7 +14,7 @@ import {
   CompactBrandTitle,
   getCompactBrandHeaderOptions,
 } from "../../components/CompactBrandTitle";
->>>>>>> 0bf265e2ba
+import { NATIVE_LIQUID_GLASS_SUPPORTED } from "../../native/native-glass";
 import { useWorkspaceState } from "../../state/workspace";
 import {
   workspaceConnectionStatusPresentation,
@@ -153,10 +145,6 @@ export function getConnectionAwareBrandHeaderOptions(opts: {
   readonly onOpenEnvironments: () => void;
   readonly fallbackTitleStyle?: NativeStackNavigationOptions["headerTitleStyle"];
 }): NativeStackNavigationOptions {
-<<<<<<< a40d32fdc0
-  // Reserve space for native actions so long status labels cannot displace them.
-=======
->>>>>>> 0bf265e2ba
   const maxWidth = Math.max(0, opts.headerWidth - 64 - 44 * (opts.trailingItemCount ?? 1));
   if (Platform.OS === "ios" && NATIVE_LIQUID_GLASS_SUPPORTED) {
     return {

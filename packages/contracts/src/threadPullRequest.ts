@@ -16,14 +16,6 @@ import {
   PullRequestState,
 } from "./pullRequest.ts";
 
-<<<<<<< a40d32fdc0
-/**
- * Legacy single-PR link. Still emitted as the thread's derived current pull
- * request (see `@d4research/shared/threadPullRequests`) so clients from before
- * `pullRequests` keep working independently of their release schedule.
- */
-=======
->>>>>>> 0bf265e2ba
 export const ThreadLinkedPullRequest = Schema.Struct({
   projectId: ProjectId,
   repository: TrimmedNonEmptyString,

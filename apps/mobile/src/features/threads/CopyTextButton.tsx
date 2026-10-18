@@ -1,9 +1,5 @@
-<<<<<<< a40d32fdc0:apps/mobile/src/components/CopyTextButton.tsx
-import { SymbolView } from "./AppSymbol";
-=======
 import * as Dialog from "../../components/ui/Dialog";
 import { SymbolView } from "../../components/ui/AppSymbol";
->>>>>>> 0bf265e2ba:apps/mobile/src/features/threads/CopyTextButton.tsx
 import { memo, useEffect, useRef, useState } from "react";
 import { Pressable, type ColorValue } from "react-native";
 

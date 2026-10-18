@@ -4,10 +4,6 @@ import {
   type EditorId,
   type EnvironmentId,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { resolveDiffPathForWorkspace } from "./diffFileActions";
 import {

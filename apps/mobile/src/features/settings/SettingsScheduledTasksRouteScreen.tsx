@@ -49,15 +49,9 @@ import {
 } from "../../components/EnvironmentMachineSymbol";
 import { Menu } from "../../components/ui/Menu";
 import type { ComposerEditorSelection } from "../../components/ComposerEditor";
-<<<<<<< a40d32fdc0
-import { ScreenScrollView as ScrollView } from "../../components/ScreenScrollView";
-import { SegmentedControl } from "../../components/SegmentedControl";
-import { ThemedSwitch } from "../../components/ThemedSwitch";
-=======
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
->>>>>>> 0bf265e2ba
 import { webhookAddress } from "@d4research/client-runtime/webhook-address";
 import { tryCopyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { usePreparedConnection } from "../../state/session";

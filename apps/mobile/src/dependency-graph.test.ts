@@ -7,19 +7,6 @@ import { describe, expect, it } from "vite-plus/test";
  *    they are the deliberate async escape hatch (e.g. composer-draft cleanup
  *    reaching `lib/attachmentUpload`), and Metro resolves them after both
  *    modules have initialized, so they cannot create an initialization cycle.
-<<<<<<< a40d32fdc0
- *
- * 2. Cross-layer edges are ceilinged, not yet banned. `state`, `lib`,
- *    `native`, and `components` still reach upward into `features` at known
- *    sites (the app composition root `lib/runtime.ts` legitimately wires
- *    feature layers). Ceilings count unique `from -> to` module pairs across
- *    all platforms, including dynamic imports, and may only shrink: when you
- *    remove one of these imports, lower the constant in the same PR.
- *
- * Runs in CI as part of the `Test` job (`vp run --filter '!t3' test` picks up
- * the `@d4research/mobile` package test task).
-=======
->>>>>>> 0bf265e2ba
  */
 
 const SOURCE_ROOT = __dirname;
@@ -244,19 +231,7 @@ describe("mobile dependency graph", () => {
       });
 
     const ceilings: ReadonlyArray<readonly [Layer, Layer, number, string]> = [
-<<<<<<< a40d32fdc0
-      // state -> features: thread ordering reaching the thread-list model,
-      // the incoming-share store, the connection controller hook, the
-      // terminal launch context, and the pending message feed.
-      // (legacy-plan-mode was pure model logic and moved into state/.)
-      // d4research: +1 for state/use-project-skills -> features/threads/mobileSessionSkills.
       ["state", "features", 7, "state must not add imports from features"],
-      // lib -> features: lib/runtime.ts is the app composition root and
-      // legitimately wires cloud/observability features; the appearance
-      // helpers and terminal preferences still need untangling.
-=======
-      ["state", "features", 6, "state must not add imports from features"],
->>>>>>> 0bf265e2ba
       ["lib", "features", 7, "lib must not add imports from features"],
       // components -> features: mostly the appearance preferences provider
       // and the layout toolbar bridges.

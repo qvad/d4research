@@ -1,9 +1,5 @@
 import { AuthFilesystemWriteScope, type EnvironmentId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { createRef, useEffect, useMemo } from "react";
-=======
 import { createRef, useEffect, useState } from "react";
->>>>>>> 0bf265e2ba
 
 import { projectEnvironment } from "~/state/projects";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";

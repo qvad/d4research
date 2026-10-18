@@ -154,17 +154,9 @@ const buildExeCmd = Command.make(
 );
 
 /**
-<<<<<<< a40d32fdc0
- * Publishes the tarballs scripts/build-npm-platform-packages.ts produced:
- * every `@d4research/d4research-<platform>.tgz` first, `d4research.tgz` (the launcher) last, so
- * the launcher is never installable before the executables it depends on.
- * Tarballs rather than directories because `npm publish <dir>` strips the
- * `node_modules/` the executable loads its native addons from.
-=======
  * Publishes the `t3.tgz` launcher scripts/build-npm-launcher.ts produced. The
  * launcher downloads its executable from the GitHub Release, so the release
  * workflow runs this only after that release is published.
->>>>>>> 0bf265e2ba
  */
 const publishCmd = Command.make(
   "publish",
@@ -183,23 +175,7 @@ const publishCmd = Command.make(
       const path = yield* Path.Path;
       const fs = yield* FileSystem.FileSystem;
       const packagesDir = path.resolve(config.packagesDir);
-<<<<<<< a40d32fdc0
-      const scopeDir = path.join(packagesDir, "@d4research");
       const launcherTarball = path.join(packagesDir, "d4research.tgz");
-      const platformTarballs = (yield* fs
-        .readDirectory(scopeDir)
-        .pipe(Effect.orElseSucceed((): ReadonlyArray<string> => [])))
-        .filter((entry) => entry.startsWith("d4research-") && entry.endsWith(".tgz"))
-        .sort()
-        .map((entry) => path.join(scopeDir, entry));
-      if (platformTarballs.length === 0) {
-        return yield* new ServerCliBuildAssetMissingError({
-          assetPath: path.join(scopeDir, "d4research-<platform>.tgz"),
-        });
-      }
-=======
-      const launcherTarball = path.join(packagesDir, "t3.tgz");
->>>>>>> 0bf265e2ba
       if (!(yield* fs.exists(launcherTarball))) {
         return yield* new ServerCliBuildAssetMissingError({ assetPath: launcherTarball });
       }
@@ -218,19 +194,7 @@ const publishCmd = Command.make(
         }),
       );
     }),
-<<<<<<< a40d32fdc0
-).pipe(
-  Command.withDescription(
-    "Publish the @d4research/d4research-<platform> tarballs and then the d4research launcher to npm.",
-  ),
-);
-
-// ---------------------------------------------------------------------------
-// root command
-// ---------------------------------------------------------------------------
-=======
-).pipe(Command.withDescription("Publish the t3 launcher to npm."));
->>>>>>> 0bf265e2ba
+).pipe(Command.withDescription("Publish the d4research launcher to npm."));
 
 const cli = Command.make("cli").pipe(
   Command.withDescription("T3 server build & publish CLI."),

@@ -1,16 +1,4 @@
 /**
-<<<<<<< a40d32fdc0
- * Shares a running dev server on the local tailnet via `tailscale serve`, so it
- * can be opened from a phone, another laptop, or by whoever is reviewing the
- * work.
- *
- * Thin wrapper over `@d4research/tailscale` (the same client the server's own
- * `--tailscale-serve` uses). What it adds is dev-share semantics: replacing a
- * stale mapping left by a killed run, and refusing to serve over routes it
- * could not remove.
- *
-=======
->>>>>>> 0bf265e2ba
  * Because browser dev is single-origin (Vite proxies the backend — see
  * `resolveDevProxyTarget` in apps/web/vite.config.ts), one proxy rule covering
  * the web port is enough; the backend needs no mapping of its own.

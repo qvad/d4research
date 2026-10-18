@@ -217,13 +217,8 @@ describe("DesktopAppIdentity", () => {
         const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
         yield* identity.configure;
 
-<<<<<<< a40d32fdc0
         assert.deepEqual(calls.setName, ["d4research Alpha"]);
         assert.equal(calls.setAboutPanelOptions[0]?.applicationName, "d4research (Alpha)");
-=======
-        assert.deepEqual(calls.setName, ["T3 Code Beta"]);
-        assert.equal(calls.setAboutPanelOptions[0]?.applicationName, "T3 Code (Beta)");
->>>>>>> 0bf265e2ba
         assert.equal(calls.setAboutPanelOptions[0]?.applicationVersion, "1.2.3");
         assert.equal(calls.setAboutPanelOptions[0]?.version, "0123456789ab");
         assert.deepEqual(calls.setDockIcon, []);
@@ -241,7 +236,7 @@ describe("DesktopAppIdentity", () => {
   });
 
   it.effect.each([
-    { stage: "Beta", environment: {} },
+    { stage: "Alpha", environment: {} },
     {
       stage: "Nightly",
       environment: { appVersion: "0.0.43-nightly.20260929.2428" },
@@ -264,12 +259,8 @@ describe("DesktopAppIdentity", () => {
 
         const runtimeName = calls.setName[0];
         assert.isDefined(runtimeName);
-<<<<<<< a40d32fdc0
         assert.equal(runtimeName, `d4research ${stage}`);
         // RFC 9110's token grammar, after Electron removes ASCII spaces.
-=======
-        assert.equal(runtimeName, `T3 Code ${stage}`);
->>>>>>> 0bf265e2ba
         assert.match(runtimeName.replaceAll(" ", ""), /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/);
         assert.equal(calls.setAboutPanelOptions[0]?.applicationName, `d4research (${stage})`);
       }),

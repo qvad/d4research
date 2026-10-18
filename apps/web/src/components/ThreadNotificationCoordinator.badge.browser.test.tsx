@@ -1,7 +1,4 @@
-<<<<<<< a40d32fdc0:apps/web/src/components/ThreadNotificationCoordinator.badge.test.tsx
-=======
 import { RegistryContext } from "@effect/atom-react";
->>>>>>> 0bf265e2ba:apps/web/src/components/ThreadNotificationCoordinator.badge.browser.test.tsx
 import { EnvironmentId } from "@d4research/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";

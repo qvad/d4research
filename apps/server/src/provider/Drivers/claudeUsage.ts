@@ -1,13 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Usage history for Claude Code: the transcript format of its
- * `<home>/projects/**.jsonl` session files and where each instance keeps them.
- *
- * @module provider/Drivers/claudeUsage
- */
-
-=======
->>>>>>> 0bf265e2ba
 import type { ClaudeSettings } from "@d4research/contracts";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";

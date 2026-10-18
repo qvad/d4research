@@ -73,10 +73,7 @@ import {
   markdownImageSourceFragment,
 } from "@d4research/client-runtime/markdown-images";
 import { mediaFileReference, mediaUrlReference } from "@d4research/client-runtime/media-reference";
-<<<<<<< a40d32fdc0
-=======
 import { MISSING_FILE_ACCESS_MESSAGE } from "@d4research/client-runtime/state/assets";
->>>>>>> 0bf265e2ba
 import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@d4research/shared/filePreview";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
@@ -112,16 +109,9 @@ import { parseComposerContextHref } from "@d4research/shared/composerContextRefe
 import { parseThreadLinkHref } from "@d4research/shared/threadLinks";
 import { AssistantCitationChip } from "./chat/AssistantCitationChip";
 import { MarkdownThreadLink } from "./chat/MarkdownThreadLink";
-<<<<<<< a40d32fdc0
-import { isWindowsAbsolutePath } from "@d4research/shared/path";
-import {
-  artifactTemplateFromHastProperties,
-  renderCodexFileCitationsAsMarkdown,
-=======
 import {
   artifactTemplateFromHastProperties,
   renderCodexInlineDirectivesAsMarkdown,
->>>>>>> 0bf265e2ba
 } from "@d4research/shared/codexMarkdownDirectives";
 import { renderSkillInlineMarkdownChildren } from "./chat/SkillInlineText";
 import {

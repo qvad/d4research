@@ -1,8 +1,4 @@
 import { SourceControlProviderKind } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import * as Context from "effect/Context";
-=======
->>>>>>> 0bf265e2ba
 import * as Data from "effect/Data";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

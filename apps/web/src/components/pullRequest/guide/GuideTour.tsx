@@ -1,9 +1,5 @@
 import type { EnvironmentId, PullRequestRef, PullRequestReviewGuide } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from "react";
-=======
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
->>>>>>> 0bf265e2ba
 
 import { createPullRequestDiffFileContentsLoader } from "~/lib/diffFileContents";
 import { isEditableFocused } from "~/lib/editableFocus";

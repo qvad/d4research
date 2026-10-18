@@ -288,12 +288,9 @@ export async function buildIncomingShareDraft(input: {
       (payload.shareType === "image" ? "image/png" : "application/octet-stream")
     ).toLowerCase();
     if (payload.shareType !== "image") {
-<<<<<<< a40d32fdc0
       // The patched native module never emits a blank display name, but keep
       // the guard: an empty name would fail the attachment name contract.
       const originalName = "originalName" in payload ? payload.originalName : undefined;
-=======
->>>>>>> 0bf265e2ba
       const sharedFileName =
         typeof originalName === "string" && originalName.trim().length > 0
           ? originalName

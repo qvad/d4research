@@ -1,15 +1,11 @@
 "use client";
 
 import { parseScopedThreadKey } from "@d4research/client-runtime/environment";
-<<<<<<< a40d32fdc0
-import { AuthPreviewOperateScope, FILL_PREVIEW_VIEWPORT } from "@d4research/contracts";
-=======
 import {
   AuthPreviewOperateScope,
   type DesktopPreviewOpenLinkEvent,
   FILL_PREVIEW_VIEWPORT,
 } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { useAtomValue } from "@effect/atom-react";
 import { type ComponentProps, useEffect, useEffectEvent, useState } from "react";
 

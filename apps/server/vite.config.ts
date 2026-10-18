@@ -5,24 +5,11 @@ import baseConfig from "../../vite.config.ts";
 import packageJson from "./package.json" with { type: "json" };
 import { WeightedShardSequencer } from "./src/testUtils/weightedShardSequencer.ts";
 
-<<<<<<< a40d32fdc0
-const bundledPackagePrefixes = [
-  "@pierre/diffs",
-  "@d4research/",
-  "effect-acp",
-  "effect-codex-app-server",
-];
-=======
 // NSIS install time tracks file count, not bytes.
 import {
   isExternalCliDependency,
   shouldBundleCliDependency,
 } from "../../scripts/lib/cli-external-packages.ts";
->>>>>>> 0bf265e2ba
-
-export function shouldBundleCliDependency(id: string): boolean {
-  return bundledPackagePrefixes.some((prefix) => id.startsWith(prefix));
-}
 
 const cliBuildChannel = /^[^-+]+-(?:nightly|preview)\./.test(packageJson.version)
   ? "nightly"

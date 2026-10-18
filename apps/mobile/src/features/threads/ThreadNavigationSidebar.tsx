@@ -1,8 +1,4 @@
-<<<<<<< a40d32fdc0
-import { useAndroidControlSizing } from "../../components/useAndroidControlSizing";
-=======
 import { useAndroidControlSizing } from "../../components/ui/useAndroidControlSizing";
->>>>>>> 0bf265e2ba
 import { resolveScratchProjectScopeKey } from "@d4research/client-runtime/state/project-grouping";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { computeThreadMoveAvailability } from "./threadOrder";

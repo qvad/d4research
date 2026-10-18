@@ -71,19 +71,11 @@ const MODE_ARGS = {
     "run",
     "--filter=@d4research/contracts",
     "--filter=@d4research/web",
-<<<<<<< a40d32fdc0
     "--filter=d4research",
     "--parallel",
     "dev",
   ],
   "dev:server": ["run", "--filter=d4research", "dev"],
-=======
-    "--filter=t3",
-    "--parallel",
-    "dev",
-  ],
-  "dev:server": ["run", "--filter=t3", "dev"],
->>>>>>> 0bf265e2ba
   "dev:web": ["run", "--filter=@d4research/web", "dev"],
   "dev:desktop": ["run", "--filter=@d4research/desktop", "--filter=@d4research/web", "dev"],
 } as const satisfies Record<string, ReadonlyArray<string>>;

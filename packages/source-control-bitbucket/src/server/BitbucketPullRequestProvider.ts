@@ -39,24 +39,9 @@ const CAPABILITIES: PullRequestCapabilities = {
 };
 
 /**
-<<<<<<< a40d32fdc0
- * What the configured account may do here, from the one thing Bitbucket states per viewer: the
- * repository permission. Merging needs `write` or `admin`, so that is what narrows.
- *
- * Declining stays offered whatever the permission. Bitbucket lets the author of a pull request
- * decline their own with no more than read access, and the permission response says nothing about
- * who opened this one — so withholding the control from the one person entitled to it is the
- * worse of the two mistakes. Commenting and reviewing are not narrowed either: read access is
- * enough to say something, to approve and to ask for changes.
- *
- * Asking for a review is left open for the same reason: Bitbucket takes a reviewer set from the
- * author of a pull request as from whoever can write, and says nothing here about which
- * of the two this account is.
-=======
  * Bitbucket lets the author of a pull request decline their own with no more than read access,
  * and the permission response says nothing about who opened this one — so withholding the
  * control from the one person entitled to it is the worse of the two mistakes.
->>>>>>> 0bf265e2ba
  */
 export function bitbucketViewerPermissions(input: {
   readonly canWrite: boolean;

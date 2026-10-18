@@ -7,17 +7,11 @@ import type { WorktreeSetupCardProps } from "./worktree-setup-card";
 import type { ComposerTextPaste } from "../../native/T3ComposerEditor.types";
 import { type EnvironmentConnectionPhase } from "@d4research/client-runtime/connection";
 import type { EnvironmentThreadShell } from "@d4research/client-runtime/state/shell";
-<<<<<<< a40d32fdc0
-import type {
-  CodexFeedbackSubmission,
-  EnvironmentThreadStatus,
-=======
 import type { HandoffEndpoints } from "@d4research/client-runtime/handoff";
 import {
   childThreadInputsTitle,
   type CodexFeedbackSubmission,
   type EnvironmentThreadStatus,
->>>>>>> 0bf265e2ba
 } from "@d4research/client-runtime/state/threads";
 import { useKeyboardChatComposerInset, useKeyboardScrollToEnd } from "@legendapp/list/keyboard";
 import { resolveProviderSkillsForCwd } from "@d4research/client-runtime/providerSkills";
@@ -582,10 +576,6 @@ export const ThreadDetailScreen = memo(function ThreadDetailScreen(props: Thread
     props.selectedThread.latestRun?.runId ?? "",
     props.activePendingApproval?.requestId ?? props.activePendingUserInput?.requestId ?? "",
   ].join(":");
-<<<<<<< a40d32fdc0
-  // Drop the snapshot as the key changes so it cannot resurface stale.
-=======
->>>>>>> 0bf265e2ba
   if (usageLimitsPanel !== null && usageLimitsPanel.key !== usageLimitsKey) {
     setUsageLimitsPanel(null);
   }

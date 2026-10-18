@@ -16,7 +16,6 @@ const [Effect, Layer, FileSystem, Path] = await Promise.all([
 const app = (file) => import(NodeURL.pathToFileURL(root + "/apps/server/src/" + file + ".ts"));
 const providerCore = (file) =>
   import(NodeURL.pathToFileURL(root + "/packages/provider-core/src/server/" + file + ".ts"));
-<<<<<<< a40d32fdc0
 const [Start, Projection, Run, Sessions, Policy, Id, Sink, Handoff, Git, Project, Auth] =
   await Promise.all([
     app("orchestration-v2/ProviderTurnStartService"),
@@ -31,42 +30,14 @@ const [Start, Projection, Run, Sessions, Policy, Id, Sink, Handoff, Git, Project
     app("project/ProjectService"),
     app("provider/ProviderAuthService"),
   ]);
+const Mcp = await providerCore("McpProviderSessions");
+const Research = await app("orchestration-v2/ProviderTurnStartService.testkit");
 const Settings = await app("serverSettings");
-const Registry = await app("provider/Services/ProviderRegistry");
+const Registry = await app("provider/ProviderRegistry");
 const { DEFAULT_SERVER_SETTINGS } = await import(
   NodeURL.pathToFileURL(root + "/packages/contracts/src/settings.ts")
 );
-=======
-const [
-  Start,
-  Projection,
-  Run,
-  Sessions,
-  Policy,
-  Id,
-  Sink,
-  Handoff,
-  Git,
-  Project,
-  Auth,
-  Config,
-  Settings,
-] = await Promise.all([
-  app("orchestration-v2/ProviderTurnStartService"),
-  app("orchestration-v2/ProjectionStore"),
-  app("orchestration-v2/RunExecutionService"),
-  app("orchestration-v2/ProviderSessionManager"),
-  app("orchestration-v2/RuntimePolicy"),
-  providerCore("IdAllocator"),
-  app("orchestration-v2/EventSink"),
-  app("orchestration-v2/ContextHandoffService"),
-  app("git/GitWorkflowService"),
-  app("project/ProjectService"),
-  app("provider/ProviderAuthService"),
-  app("config"),
-  app("serverSettings"),
-]);
->>>>>>> 0bf265e2ba
+const Config = await app("config");
 let current;
 let fullReads = 0;
 let threadReads = 0;
@@ -84,6 +55,8 @@ const session = {
   compactThread: () => Effect.void,
 };
 const dependencies = Layer.mergeAll(
+  Mcp.layer,
+  Research.researchTurnDependenciesTestLayer,
   Layer.mock(Registry.ProviderRegistry)({ getProviders: Effect.succeed([]) }),
   Layer.mock(Settings.ServerSettingsService)({
     getSettings: Effect.succeed(DEFAULT_SERVER_SETTINGS),

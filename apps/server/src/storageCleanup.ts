@@ -47,10 +47,7 @@ import { isFilesystemRoot, managedWorktreesDirectories } from "./worktreesDirect
 import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
 import { withWorkspaceLease } from "./workspace/workspaceLease.ts";
 import * as HostProcess from "@d4research/shared/HostProcess";
-<<<<<<< a40d32fdc0
-=======
 import * as NodeSqliteClient from "@d4research/shared/nodeSqliteClient";
->>>>>>> 0bf265e2ba
 
 const decodeCleanupThread = Schema.decodeUnknownEffect(
   Schema.fromJsonString(OrchestrationV2AppThreadJson),

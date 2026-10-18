@@ -1,20 +1,19 @@
 name: CI
 
-# This fork runs on GitHub-hosted runners rather than upstream's Blacksmith
-# fleet, so CI is deliberately infrequent: pushes to master do not trigger it.
-# Use "Run workflow" for an on-demand check.
 on:
   pull_request:
-  workflow_dispatch:
-  schedule:
-    - cron: "0 6 * * 1"
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-<<<<<<< a40d32fdc0
   ui_pwa_regressions:
     name: UI and PWA regressions
     runs-on: ubuntu-24.04
@@ -61,10 +60,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-  check:
-    name: Check
-    runs-on: ubuntu-24.04
-=======
   # Skips jobs a pull request cannot affect: a web change does not run the
   # server shards, a server change does not run the mobile tests, and the macOS
   # lint (~6.7x a Linux minute) runs only for native mobile sources.
@@ -73,7 +68,7 @@ jobs:
   # open: if the diff cannot be resolved, everything runs.
   changes:
     name: Changes
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       typecheck: ${{ steps.detect.outputs.typecheck }}
@@ -111,8 +106,7 @@ jobs:
   # when every other job passes or was skipped by `changes`.
   lint:
     name: Lint
-    runs-on: blacksmith-8vcpu-ubuntu-2404
->>>>>>> 0bf265e2ba
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -124,21 +118,23 @@ jobs:
             !/apps/mobile/modules/t3-terminal/Vendor/**/*.a
           sparse-checkout-cone-mode: false
 
+      - name: Reject repository-owned PR assets
+        run: |
+          files="$(git ls-files .github/pr-assets)"
+          if test -n "$files"; then
+            printf 'PR evidence must be uploaded to GitHub, not committed:\n%s\n' "$files" >&2
+            exit 1
+          fi
+
       - name: Setup Vite+
         uses: ./.github/actions/setup-ci-deps
 
-<<<<<<< a40d32fdc0
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt
-=======
       - name: Ensure Electron runtime is installed
         run: vp run --filter @d4research/desktop ensure:electron
->>>>>>> 0bf265e2ba
 
-      - name: Ensure Electron runtime is installed
-        run: vp run --filter @d4research/desktop ensure:electron
+      # Files/dependencies are repo-wide; export checks cover clean workspaces only.
+      - name: Check unused code
+        run: vp run knip:check
 
       - name: Check generated GitHub GraphQL operations
         run: vp run --filter @d4research/source-control-github generate --check
@@ -146,18 +142,11 @@ jobs:
       - name: Check
         run: vp check
 
-<<<<<<< a40d32fdc0
-      - name: Typecheck
-        run: vpr typecheck
-
-      - name: Check resource monitor formatting
-        run: cargo fmt --manifest-path native/resource-monitor/Cargo.toml -- --check
-=======
   build:
     name: Build and Typecheck
     needs: changes
     if: ${{ !cancelled() && (needs.changes.outputs.build != 'false' || needs.changes.outputs.typecheck != 'false') }}
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -176,7 +165,6 @@ jobs:
       - name: Start installing browser secret helper build libraries
         if: needs.changes.outputs.build != 'false'
         run: |
-          sudo sed -i 's|http://|https://|g' /etc/apt/blacksmith-ubuntu-mirrors.txt /etc/apt/sources.list.d/ubuntu.sources
           (
             set +e
             sudo apt-get update && sudo apt-get install -y libsecret-1-dev pkg-config
@@ -210,7 +198,6 @@ jobs:
           until test -s "$RUNNER_TEMP/apt-status"; do sleep 1; done
           cat "$RUNNER_TEMP/apt.log"
           exit "$(cat "$RUNNER_TEMP/apt-status")"
->>>>>>> 0bf265e2ba
 
       - name: Build desktop pipeline
         id: build
@@ -218,15 +205,6 @@ jobs:
         run: vp run build:desktop
 
       - name: Verify preload bundle output
-<<<<<<< a40d32fdc0
-        run: |
-          test -f apps/desktop/dist-electron/preload.cjs
-          grep -nE "desktopBridge|getLocalEnvironmentBootstrap|PICK_FOLDER_CHANNEL|wsUrl" apps/desktop/dist-electron/preload.cjs
-
-  test:
-    name: Test
-    runs-on: ubuntu-24.04
-=======
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: node apps/desktop/scripts/verify-preload-bundle.mjs
 
@@ -248,8 +226,7 @@ jobs:
     name: Test
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.test != 'false' }}
-    runs-on: blacksmith-8vcpu-ubuntu-2404
->>>>>>> 0bf265e2ba
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -261,11 +238,30 @@ jobs:
             !/apps/mobile/modules/t3-terminal/Vendor/**/*.a
           sparse-checkout-cone-mode: false
 
+      # Blacksmith boots GitHub's Ubuntu runner image (gcc is usually present),
+      # but ACP process-tree live tests compile a small pthread fixture with `cc`
+      # and soft-skip when it is missing. Install build-essential so that path
+      # always runs in CI instead of silently no-oping.
+      - name: Install C toolchain for process-tree fixtures
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential
+          command -v cc
+
+      - uses: ./.github/actions/setup-apt-mirrors
+
+      # The desktop tests compile the browser secret helper. The install runs in
+      # the background while Vite+ installs; the step before the tests waits for it.
+      - name: Start installing browser secret helper build libraries
+        run: |
+          (
+            set +e
+            sudo apt-get update && sudo apt-get install -y libsecret-1-dev pkg-config
+            echo "$?" > "$RUNNER_TEMP/apt-status"
+          ) > "$RUNNER_TEMP/apt.log" 2>&1 < /dev/null &
+
       - name: Setup Vite+
         uses: ./.github/actions/setup-ci-deps
-
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
 
       - name: Ensure Electron runtime is installed
         run: vp run --filter @d4research/desktop ensure:electron
@@ -273,8 +269,6 @@ jobs:
       - name: Test preview artifact validation
         run: python3 -B .github/scripts/stage-preview-bundle.test.py
 
-<<<<<<< a40d32fdc0
-=======
       - name: Test release checks
         run: node --test .github/scripts/check-nightly-release.test.cjs
 
@@ -290,7 +284,7 @@ jobs:
         env:
           TEST_PACKAGES: ${{ needs.changes.outputs.test_packages }}
         run: |
-          filters=(--filter '!t3' --filter '!@d4research/monorepo' --filter '!@d4research/web')
+          filters=(--filter '!d4research' --filter '!@d4research/monorepo' --filter '!@d4research/web')
           if [[ -n "$TEST_PACKAGES" ]]; then
             filters=()
             for package in $TEST_PACKAGES; do filters+=(--filter "$package"); done
@@ -303,7 +297,7 @@ jobs:
     name: Test Web
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.test_web != 'false' }}
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -356,7 +350,7 @@ jobs:
   # ~15s for `changes`: a shard the change cannot affect stops after checkout.
   test_server:
     name: Test Server ${{ matrix.shard }}
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -412,15 +406,11 @@ jobs:
             node apps/server/node_modules/playwright-core/cli.js install-deps chromium
           fi
 
->>>>>>> 0bf265e2ba
       - name: Test
         if: steps.changes.outputs.test_server != 'false'
         env:
           T3CODE_TRANSFER_BUDGET_REPORT_PATH: ${{ runner.temp }}/t3code-transfer-budget.md
           T3CODE_TRANSFER_BUDGET_RESULT_PATH: ${{ runner.temp }}/thread-transfer-result.json
-<<<<<<< a40d32fdc0
-        run: vp run test
-=======
         run: vp run --filter d4research test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
 
       # integration/transferBudgetV2.integration.test.ts writes the report; exactly one shard
@@ -436,10 +426,9 @@ jobs:
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
           fi
->>>>>>> 0bf265e2ba
 
       - name: Publish transfer budget report
-        if: always()
+        if: always() && steps.transfer_budget.outputs.present == 'true'
         run: |
           if test -f "${{ runner.temp }}/t3code-transfer-budget.md"; then
             tee -a "$GITHUB_STEP_SUMMARY" < "${{ runner.temp }}/t3code-transfer-budget.md"
@@ -448,7 +437,7 @@ jobs:
           fi
 
       - name: Upload thread transfer result
-        if: always()
+        if: always() && steps.transfer_budget.outputs.present == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: thread-transfer-results
@@ -456,19 +445,13 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-<<<<<<< a40d32fdc0
-  rust:
-    name: Rust
-    runs-on: ubuntu-24.04
-=======
   # Split out of Check and Test: both paid ~7-9s to install a Rust toolchain
   # for checks that take under 3s, on the critical path of every PR.
   rust:
     name: Rust
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.rust != 'false' }}
-    runs-on: blacksmith-4vcpu-ubuntu-2404
->>>>>>> 0bf265e2ba
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -499,16 +482,9 @@ jobs:
 
   mobile_native_static_analysis:
     name: Mobile Native Static Analysis
-<<<<<<< a40d32fdc0
-    # macOS minutes are the scarcest free resource and this fork rarely touches
-    # native mobile code, so keep it off pull requests.
-    if: github.event_name != 'pull_request'
-    runs-on: macos-14
-=======
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.mobile_native != 'false' }}
-    runs-on: blacksmith-6vcpu-macos-26
->>>>>>> 0bf265e2ba
+    if: ${{ !cancelled() && needs.changes.outputs.mobile_native != 'false' && github.event_name != 'pull_request' }}
+    runs-on: macos-15
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -536,13 +512,9 @@ jobs:
 
   release_smoke:
     name: Release Smoke
-<<<<<<< a40d32fdc0
-    runs-on: ubuntu-24.04
-=======
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.release_smoke != 'false' }}
-    runs-on: blacksmith-8vcpu-ubuntu-2404
->>>>>>> 0bf265e2ba
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -557,18 +529,6 @@ jobs:
       # A full install: a filtered one that misses the cache first saves its
       # partial store under the shared lockfile key for every later job.
       - name: Setup Vite+
-<<<<<<< a40d32fdc0
-        uses: voidzero-dev/setup-vp@v1
-        with:
-          node-version-file: package.json
-          cache: true
-          run-install: |
-            args:
-              - --filter=@d4research/scripts...
-
-      - name: Exercise release-only workflow steps
-        run: node scripts/release-smoke.ts
-=======
         uses: ./.github/actions/setup-ci-deps
 
       - name: Exercise release-only workflow steps
@@ -584,6 +544,7 @@ jobs:
     if: ${{ always() }}
     needs:
       [
+        ui_pwa_regressions,
         changes,
         lint,
         build,
@@ -594,23 +555,25 @@ jobs:
         mobile_native_static_analysis,
         release_smoke,
       ]
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Require every job to pass
         env:
           RESULTS: ${{ toJSON(needs) }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
           # A job may skip only when `changes` said every gate it represents was
           # not needed. Gates are keyed by job name, except merged Build and the
           # macOS lint.
-          echo "$RESULTS" | jq -e '.changes.outputs as $gates
-            | {build: ["build", "typecheck"], mobile_native_static_analysis: ["mobile_native"]} as $renamed
+          echo "$RESULTS" | jq -e --arg event "$EVENT_NAME" '.changes.outputs as $gates
+            | {build: ["build", "typecheck"], mobile_native_static_analysis: ["mobile_native"], ui_pwa_regressions: []} as $renamed
             | all(to_entries[];
                 .value.result == "success"
                 or (.value.result == "skipped"
-                  and (($renamed[.key] // [.key]) | all(.[]; $gates[.] == "false"))))' > /dev/null
+                  and ((.key == "mobile_native_static_analysis" and $event == "pull_request")
+                    or (($renamed[.key] // [.key]) | all(.[]; $gates[.] == "false")))))' > /dev/null
 
       # thread-transfer-report.yml reads this artifact after CI, so a run whose
       # server tests ran must have produced it.
@@ -620,4 +583,3 @@ jobs:
         with:
           name: thread-transfer-results
           path: ${{ runner.temp }}/thread-transfer
->>>>>>> 0bf265e2ba

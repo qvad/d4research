@@ -15,10 +15,7 @@ import {
   setRoutesInCatalog,
   replaceCatalogValue,
   Persistence,
-<<<<<<< a40d32fdc0
-=======
   makeStoredShellSnapshotEncoder,
->>>>>>> 0bf265e2ba
 } from "@d4research/client-runtime/platform";
 import { TokenStore } from "@d4research/client-runtime/authorization";
 import {

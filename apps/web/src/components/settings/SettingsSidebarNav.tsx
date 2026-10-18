@@ -1,10 +1,7 @@
 import {
-<<<<<<< a40d32fdc0
   useCallback,
-=======
   lazy,
   Suspense,
->>>>>>> 0bf265e2ba
   useEffect,
   useRef,
   useState,

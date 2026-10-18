@@ -137,17 +137,9 @@ const AGY_DRIVER_KIND = ProviderDriverKind.make("agy");
 export const DEFAULT_MODEL = "gpt-5.6-terra";
 
 /**
-<<<<<<< a40d32fdc0
- * Codex default-model preference, most preferred first. The provider snapshot
- * marks the first of these present in the live `model/list` response as
- * default; when none are available, Codex's own `isDefault` flag wins. Listing
- * a slug here is safe even when the account cannot use it, because absent
- * models never match.
-=======
  * The provider snapshot marks the first of these present in the live
  * `model/list` response as default; when none are available, Codex's own
  * `isDefault` flag wins.
->>>>>>> 0bf265e2ba
  */
 export const PREFERRED_DEFAULT_CODEX_MODELS: ReadonlyArray<string> = [
   "gpt-6-astra",
@@ -181,12 +173,8 @@ export const DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER: Partial<
   Record<ProviderDriverKind, string>
 > = {
   [CODEX_DRIVER_KIND]: DEFAULT_TEXT_GENERATION_MODEL,
-<<<<<<< a40d32fdc0
-  [CLAUDE_DRIVER_KIND]: "claude-haiku-4-5",
-=======
   [ProviderDriverKind.make("antigravity")]: ANTIGRAVITY_DEFAULT_MODEL,
   [CLAUDE_DRIVER_KIND]: "claude-haiku-5-5",
->>>>>>> 0bf265e2ba
   [CURSOR_DRIVER_KIND]: "composer-2",
   [OPENCODE_DRIVER_KIND]: "openai/gpt-5",
 };

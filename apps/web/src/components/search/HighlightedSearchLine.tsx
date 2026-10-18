@@ -1,10 +1,6 @@
 import { getFiletypeFromFileName } from "@pierre/diffs";
 import type { ProjectContentMatch } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { memo, Suspense, use, useMemo, type CSSProperties } from "react";
-=======
 import { memo, Suspense, use, type CSSProperties } from "react";
->>>>>>> 0bf265e2ba
 
 import { resolveDiffThemeName } from "~/lib/diffRendering";
 import { getSyntaxHighlighterPromise } from "~/lib/syntaxHighlighting";

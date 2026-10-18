@@ -42,10 +42,6 @@ import {
   type PullRequestPreview,
 } from "@d4research/contracts";
 
-<<<<<<< a40d32fdc0
-import * as GitHubApi from "./GitHubApi.ts";
-import { readGraphQlPages } from "./githubGraphQl.ts";
-=======
 import * as GitHubRest from "./GitHubRest.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
 import * as GitHubGraphQlClient from "./gitHubGraphQlClient.ts";
@@ -53,7 +49,6 @@ import { PullRequestBatchesGraphQLGroup } from "./pullRequestBatches.graphql.ts"
 import { PullRequestMutationsGraphQLGroup } from "./pullRequestMutations.graphql.ts";
 import { PullRequestReadsGraphQLGroup } from "./pullRequestReads.graphql.ts";
 import { PullRequestReviewsGraphQLGroup } from "./pullRequestReviews.graphql.ts";
->>>>>>> 0bf265e2ba
 import * as SourceControlHost from "@d4research/source-control-core/server/SourceControlHost";
 import * as SourceControlRateLimit from "@d4research/source-control-core/server/SourceControlRateLimit";
 import {
@@ -1154,19 +1149,6 @@ export const make = Effect.gen(function* () {
         ),
       );
 
-<<<<<<< a40d32fdc0
-  /**
-   * One page of the patch, read from the files API. GitHub refuses a whole diff past 300 changed
-   * files, and still serves those files' hunks here.
-   *
-   * A page is a whole number of files, so each one parses on its own; the caller carries on from
-   * `nextCursor` for as GitHub keeps handing pages back.
-   *
-   * A named commit is read from the commit endpoint, which lists the same file entries and pages
-   * them the same way, only wrapped in an object.
-   */
-=======
->>>>>>> 0bf265e2ba
   const diffFilesPage = (input: {
     readonly cwd: string;
     readonly repository: string;

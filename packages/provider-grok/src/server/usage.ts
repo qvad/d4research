@@ -1,13 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Usage history for Grok Build: the format of its per-session
- * `updates.jsonl` logs and where each instance's `GROK_HOME` keeps them.
- *
- * @module provider-grok/server/usage
- */
-
-=======
->>>>>>> 0bf265e2ba
 import type { UsageTokenTotals } from "@d4research/contracts";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";

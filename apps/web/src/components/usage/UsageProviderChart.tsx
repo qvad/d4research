@@ -1,10 +1,6 @@
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import type { UsageProviderKind } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
-=======
 import { useLayoutEffect, useRef, useState } from "react";
->>>>>>> 0bf265e2ba
 
 import type { DailyTotals, HourlyTotals } from "@d4research/shared/usageMerge";
 import {
@@ -27,12 +23,8 @@ const NONE_LOADING: ReadonlySet<UsageProviderKind> = new Set();
 export type UsageChartMetric = "tokens" | "cost";
 
 interface UsageProviderChartProps {
-<<<<<<< a40d32fdc0
   readonly providers?: readonly UsageProviderKind[];
   /** Providers whose figures are still coming in: their lines are muted. */
-=======
-  readonly providers: readonly UsageProviderKind[];
->>>>>>> 0bf265e2ba
   readonly loadingProviders?: ReadonlySet<UsageProviderKind>;
   readonly days: readonly string[];
   readonly daily: readonly DailyTotals[];
@@ -83,16 +75,6 @@ export function buildPeriodColumns(
   });
 }
 
-<<<<<<< a40d32fdc0
-/**
- * Monotone cubic tangents (Fritsch-Carlson).
- *
- * Plain cubic smoothing overshoots on spiky daily data and would dip the area
- * below zero between points, which reads as negative spend. This variant is
- * shape-preserving, so a smoothed series never leaves the range of its samples.
- */
-=======
->>>>>>> 0bf265e2ba
 function monotoneTangents(points: readonly Point[]): readonly number[] {
   const count = points.length;
   if (count < 2) return [0];
@@ -264,27 +246,6 @@ function buildChart(
   return { columns, scale, stepX, paths: paths.toSorted((a, b) => b.total - a.total) };
 }
 
-<<<<<<< a40d32fdc0
-export function UsageProviderChart({
-  providers = PROVIDER_ORDER,
-  loadingProviders = NONE_LOADING,
-  days,
-  daily,
-  hours,
-  hourly,
-  metric,
-  referenceTime,
-  resolution,
-  timeZone,
-}: UsageProviderChartProps) {
-  const periods = resolution === "hour" ? hours : days;
-  const byPeriod = useMemo(
-    () =>
-      resolution === "hour"
-        ? new Map(hourly.map((entry) => [entry.hourStart, entry]))
-        : new Map(daily.map((entry) => [entry.day, entry])),
-    [daily, hourly, resolution],
-=======
 function UsageChartTooltip({
   tooltipRef,
   label,
@@ -341,7 +302,6 @@ function UsageChartTooltip({
         </span>
       </div>
     </div>
->>>>>>> 0bf265e2ba
   );
 }
 
@@ -470,7 +430,7 @@ function UsageChartPlot({
 }
 
 export function UsageProviderChart({
-  providers,
+  providers = PROVIDER_ORDER,
   loadingProviders = NONE_LOADING,
   days,
   daily,
@@ -549,59 +509,6 @@ export function UsageProviderChart({
             );
           })}
 
-<<<<<<< a40d32fdc0
-          {hoveredPeriod === undefined ? null : (
-            <div
-              ref={tooltipRef}
-              className="pointer-events-none absolute z-10 min-w-36 border border-border bg-background/95 px-2 py-1.5 text-xs"
-              style={{
-                left: "var(--usage-tooltip-left, 0px)",
-                top: "var(--usage-tooltip-top, 0px)",
-              }}
-            >
-              <div className="mb-1 text-muted-foreground">{formatTooltipPeriod(hoveredPeriod)}</div>
-              {providers.map((provider) => {
-                const { label, driverKind } = PROVIDER_PRESENTATION[provider];
-                return (
-                  <div key={provider} className="flex items-center justify-between gap-3">
-                    <span className="flex items-center gap-1.5 text-muted-foreground">
-                      <ProviderInstanceIcon
-                        driverKind={driverKind}
-                        displayName={label}
-                        iconClassName="size-3"
-                      />
-                      {label}
-                    </span>
-                    <span
-                      className={cn(
-                        "tabular-nums",
-                        loadingProviders.has(provider)
-                          ? "text-muted-foreground"
-                          : "text-foreground",
-                      )}
-                    >
-                      {format(
-                        hoveredColumn?.bands.find((band) => band.provider === provider)?.value ?? 0,
-                      )}
-                    </span>
-                  </div>
-                );
-              })}
-              <div className="mt-1 flex items-center justify-between gap-3 border-t border-border pt-1">
-                <span className="text-muted-foreground">Total</span>
-                <span
-                  className={cn(
-                    "tabular-nums",
-                    partial ? "text-muted-foreground" : "text-foreground",
-                  )}
-                >
-                  {format(hoveredColumn?.total ?? 0)}
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
-=======
           {paths.map(({ provider, loading, area }) => (
             <path
               key={provider}
@@ -623,7 +530,6 @@ export function UsageProviderChart({
             />
           ))}
         </UsageChartPlot>
->>>>>>> 0bf265e2ba
       </div>
 
       <div className="flex justify-between pl-16 text-3xs text-muted-foreground uppercase">

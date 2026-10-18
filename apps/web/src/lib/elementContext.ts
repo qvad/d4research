@@ -3,10 +3,7 @@ import type {
   PickedElementStackFrame,
   PreviewAnnotationPayload,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
 import { type ThreadId } from "@d4research/contracts";
-=======
->>>>>>> 0bf265e2ba
 
 const ELEMENT_CONTEXT_HTML_PREVIEW_LIMIT = 4000;
 const ELEMENT_CONTEXT_STYLES_LIMIT = 4000;

@@ -5,11 +5,7 @@ import {
   type ProviderDriverKind,
   type ResolvedKeybindingsConfig,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { memo, useEffect, useMemo, useState } from "react";
-=======
 import { memo, useEffect, useState } from "react";
->>>>>>> 0bf265e2ba
 import { Badge } from "../ui/badge";
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
@@ -39,11 +35,8 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
   onToggleModel?: (instanceId: ProviderInstanceId, model: string) => void;
   lockedProvider: ProviderDriverKind | null;
   lockedContinuationGroupKey?: string | null;
-<<<<<<< a40d32fdc0
   allowCrossProviderSelection?: boolean | undefined;
   /** Instance entries rendered in the sidebar + used to resolve display name. */
-=======
->>>>>>> 0bf265e2ba
   instanceEntries: ReadonlyArray<ProviderInstanceEntry>;
   keybindings?: ResolvedKeybindingsConfig;
   modelOptionsByInstance: ReadonlyMap<ProviderInstanceId, ReadonlyArray<ModelEsque>>;

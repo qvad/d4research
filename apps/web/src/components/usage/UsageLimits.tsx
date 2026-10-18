@@ -1,4 +1,3 @@
-<<<<<<< a40d32fdc0
 import { AuthProvidersManageScope } from "@d4research/contracts";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { type EnvironmentId } from "@d4research/contracts";
@@ -17,30 +16,6 @@ import { TrendingUpIcon } from "lucide-react";
 import { Fragment } from "react";
 import { useState } from "react";
 import { type ReactNode } from "react";
-=======
-import {
-  AuthProvidersManageScope,
-  type EnvironmentId,
-  type ProviderConsumeResetCreditOutcome,
-  ProviderConsumeResetCreditInput,
-  ServerProvider,
-  ServerProviderResetCredits,
-  ServerProviderUsageWindow,
-  UsageProviderKind,
-} from "@d4research/contracts";
-import { useAtomValue } from "@effect/atom-react";
-import {
-  elapsedShare,
-  formatDuration,
-  formatResetsIn,
-  type LimitPace,
-  paceOf,
-  remainingPercent,
-} from "@d4research/shared/usageLimits";
-import { GaugeIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react";
-import { Fragment, type ReactNode, useState } from "react";
-
->>>>>>> 0bf265e2ba
 import { usePrimarySettings } from "../../hooks/useSettings";
 import { environmentPresentations } from "../../state/presentation";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";

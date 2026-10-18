@@ -124,11 +124,7 @@ export function ThreadListToolbar(props: {
                 <WorkspaceConnectionTitle
                   grow
                   onPress={props.onOpenEnvironments}
-<<<<<<< a40d32fdc0:apps/mobile/src/features/home/MaterialThreadListToolbar.tsx
-                  brand={<CompactBrandTitle />}
-=======
                   brand={<CompactBrandTitle allowFontScaling={false} fit />}
->>>>>>> 0bf265e2ba:apps/mobile/src/features/home/ThreadListToolbar.tsx
                 />
               </View>
               {props.sidebar && workspace ? (

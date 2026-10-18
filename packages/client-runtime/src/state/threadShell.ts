@@ -6,12 +6,8 @@ import type {
   ScopedThreadRef,
   ThreadId,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { isProviderNativeSubagentThread } from "@d4research/contracts";
-=======
 import { isProviderNativeSubagentThread, OrchestrationV2ThreadShell } from "@d4research/contracts";
 import * as Schema from "effect/Schema";
->>>>>>> 0bf265e2ba
 import { Atom } from "effect/reactivity";
 
 import type { EnvironmentThreadShell, PendingSubagentRequest } from "./models.ts";

@@ -1,9 +1,5 @@
 import type { PullRequestDetail } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { ControlPillMenu } from "../../components/ControlPillMenu";
-=======
 import { Menu } from "../../components/ui/Menu";
->>>>>>> 0bf265e2ba
 import { PullRequestCardRow } from "./PullRequestControls";
 import type { PullRequestAgentTask } from "./pullRequestAgentTasks";
 import { usePullRequestAgentActions } from "./usePullRequestAgentActions";

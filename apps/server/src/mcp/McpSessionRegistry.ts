@@ -1,9 +1,5 @@
-<<<<<<< a40d32fdc0
 import * as McpProviderSessions from "@d4research/provider-core/server/McpProviderSessions";
 import { ProviderInstanceId, ThreadId, type TurnId } from "@d4research/contracts";
-=======
-import { ProviderInstanceId, ThreadId } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Crypto from "effect/Crypto";
@@ -289,7 +285,6 @@ export const issueActiveMcpCredential = (
         .pipe(Effect.andThen(activeMcpSessionRegistry.issue(request)))
     : Effect.undefined;
 
-<<<<<<< a40d32fdc0
 /**
  * Issue a second credential while keeping the current thread credential
  * usable. Session replacement uses this during its commit window and revokes
@@ -349,10 +344,6 @@ export const setActiveMcpTurn = (providerSessionId: string, turnId: TurnId): Eff
   activeMcpSessionRegistry
     ? activeMcpSessionRegistry.setActiveTurn(providerSessionId, turnId)
     : Effect.void;
-=======
-export const touchActiveMcpThread = (threadId: ThreadId): Effect.Effect<void> =>
-  activeMcpSessionRegistry ? activeMcpSessionRegistry.touch(threadId) : Effect.void;
->>>>>>> 0bf265e2ba
 
 const revokeActiveMcpThread = (threadId: ThreadId): Effect.Effect<void> =>
   activeMcpSessionRegistry ? activeMcpSessionRegistry.revokeThread(threadId) : Effect.void;

@@ -45,10 +45,6 @@ export function AddCodexAccountDialog({
   const connected = usesChatGptSharing(provider);
   const closeAfterConnection = useEffectEvent(onClose);
   useEffect(() => {
-<<<<<<< a40d32fdc0
-    // The destination snapshot confirms remote transfer as local sign-in.
-=======
->>>>>>> 0bf265e2ba
     if (connected) closeAfterConnection();
   }, [connected]);
 

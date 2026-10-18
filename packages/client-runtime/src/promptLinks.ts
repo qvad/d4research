@@ -13,14 +13,6 @@ import {
   threadPullRequestsOf,
   visibleThreadPullRequests,
 } from "@d4research/shared/threadPullRequests";
-<<<<<<< a40d32fdc0
-
-/**
- * How web and mobile resolve a prompt link against what this client knows. Both read the same
- * shells, so a link lands in the same project and thread on every surface.
- */
-=======
->>>>>>> 0bf265e2ba
 
 const repositoryKey = (repository: PromptLinkRepository) =>
   `github.com/${repository.owner}/${repository.name}`.toLowerCase();

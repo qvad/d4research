@@ -1,11 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Turn-item bodies for OpenCode tool calls, shared by the 1.x and 2.x runtimes.
- * Both report a tool as a name, a JSON input, text output, and free-form
- * metadata; only how they deliver those differs.
- */
-=======
->>>>>>> 0bf265e2ba
 import type { OrchestrationV2TurnItem } from "@d4research/contracts";
 import { formatReadToolLabel, formatSearchToolLabel } from "@d4research/shared/toolActivity";
 

@@ -1,12 +1,4 @@
 import { SourceControlProviderKind } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-/**
- * The GitLab driver: repository operations, discovery, and merge requests through `glab`.
- *
- * @module source-control-gitlab/server/driver
- */
-=======
->>>>>>> 0bf265e2ba
 import { defineSourceControlDriver } from "@d4research/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 

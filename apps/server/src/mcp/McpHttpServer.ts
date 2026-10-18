@@ -739,7 +739,6 @@ const registerHtmlPreview = Effect.fn("McpHttpServer.registerHtmlPreview")(funct
 });
 
 /**
-<<<<<<< a40d32fdc0
  * `McpServer.toolkit` for handlers that declared their access (see
  * `McpToolAccess`).
  */
@@ -753,8 +752,6 @@ export const toolkitRegistration = <Tools extends Record<string, Tool.Any>, EX, 
 };
 
 /**
-=======
->>>>>>> 0bf265e2ba
  * `McpServer.toolkit` asks for every service its tools declare when it
  * registers them, but the auth middleware provides `McpInvocationContext` to
  * each request instead. Registration must not get one: the services it
@@ -773,7 +770,6 @@ const requestContextToolkitRegistration = <Tools extends Record<string, Tool.Any
   return registered;
 };
 
-<<<<<<< a40d32fdc0
 const MemoryToolkitRegistrationLive = requestContextToolkitRegistration(MemoryToolkit).pipe(
   Layer.provide(MemoryToolkitHandlersLive),
 );
@@ -791,8 +787,6 @@ const PipelinesToolkitRegistrationLive = requestContextToolkitRegistration(Pipel
 );
 
 /** A hand-registered tool, also only with handlers that declared their access. */
-=======
->>>>>>> 0bf265e2ba
 const imageToolRegistration = <Tools extends Record<string, Tool.Any>, A, E, R, EX, RX>(
   register: Effect.Effect<A, E, R>,
   handlers: McpToolAccess.HandlersLayer<Tools, EX, RX>,

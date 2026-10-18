@@ -4,10 +4,7 @@ import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
   ProviderInstanceId,
-<<<<<<< a40d32fdc0
-=======
   ServerProvider,
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 
 export type HandoffTimelineRun = Pick<

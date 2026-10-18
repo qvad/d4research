@@ -1,9 +1,6 @@
 // @effect-diagnostics nodeBuiltinImport:off - Effect has no incremental digest.
 import { ProviderDriverKind, type ProviderInstallState } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 import { cliArchiveTarCommand } from "@d4research/shared/cliRelease";
->>>>>>> 0bf265e2ba
 import * as HostProcess from "@d4research/shared/HostProcess";
 import { resolveCommandPath, resolveSpawnCommand } from "@d4research/shared/shell";
 import * as Clock from "effect/Clock";

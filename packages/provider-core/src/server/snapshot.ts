@@ -15,13 +15,10 @@ export interface ManagedServerProvider {
   readonly getSnapshot: Effect.Effect<ServerProvider>;
   readonly refresh: Effect.Effect<ServerProvider>;
   readonly streamChanges: Stream.Stream<ServerProvider>;
-<<<<<<< a40d32fdc0
-=======
   /**
    * Sparse: windows merge by id and an
    * update with no usable window leaves the snapshot untouched.
    */
->>>>>>> 0bf265e2ba
   readonly applyUsageLimits: (
     update: ProviderUsageLimitsUpdate & { readonly checkedAt: string },
   ) => Effect.Effect<void>;

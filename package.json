@@ -21,12 +21,7 @@
     "icons:export": "node scripts/export-brand-icons.ts",
     "icons:check": "node scripts/export-brand-icons.ts --check",
     "licenses:sync": "node scripts/sync-third-party-license-notices.ts",
-<<<<<<< a40d32fdc0
     "build": "vp run --filter './apps/*' --filter './packages/*' --filter './oxlint-plugin-t3code' --filter './scripts' build",
-=======
-    "icons:export:android": "node scripts/export-android-icons.ts",
-    "build": "vp run --filter './apps/*' build",
->>>>>>> 0bf265e2ba
     "build:marketing": "vp run --filter @d4research/marketing build",
     "build:desktop": "vp run --filter @d4research/desktop --filter d4research build",
     "build:resource-monitor": "cargo build --locked --release --manifest-path native/resource-monitor/Cargo.toml",
@@ -43,14 +38,11 @@
     "test:ui-regression-guards": "node apps/web/e2e/ui-regression-guards.e2e.mjs",
     "test:resource-monitor": "cargo test --locked --manifest-path native/resource-monitor/Cargo.toml",
     "test:desktop-smoke": "vp run --filter @d4research/desktop smoke-test",
-<<<<<<< a40d32fdc0
     "test:system": "T3_REAL_HANDOFF=1 T3_REAL_MCP=1 vp test run apps/server/integration/providerHandoffMatrix.real.integration.test.ts apps/server/integration/mcpDelegateTool.real.integration.test.ts",
     "test:system:handoff": "T3_REAL_HANDOFF=1 vp test run apps/server/integration/providerHandoffMatrix.real.integration.test.ts",
     "test:system:mcp": "T3_REAL_MCP=1 vp test run apps/server/integration/mcpDelegateTool.real.integration.test.ts",
     "qa:provider:junie": "vp run --filter d4research qa:provider:junie",
     "qa:provider:muse": "vp run --filter d4research qa:provider:muse",
-=======
->>>>>>> 0bf265e2ba
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
     "build:contracts": "vp run --filter @d4research/contracts build",
@@ -74,7 +66,8 @@
     "@effect/tsgo": "catalog:",
     "@shadcn/lint": "0.1.5",
     "@types/node": "catalog:",
-    "@vitest/coverage-v8": "4.1.9",
+    "@vitest/browser-playwright": "5.0.1",
+    "@vitest/coverage-v8": "5.0.1",
     "knip": "6.34.0",
     "tsc-rs": "0.7.0",
     "typescript": "catalog:",

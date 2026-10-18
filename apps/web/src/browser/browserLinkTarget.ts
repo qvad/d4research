@@ -1,16 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Where a link clicked inside a thread should open.
- *
- * Settings → Integrations → Browser lets the user choose between the OS
- * default browser and a tab in the in-app browser. This module turns that
- * preference plus the click itself into one answer, so chat markdown and the
- * terminal drawer make the same decision and offer the same escape hatch.
- *
- * @module browserLinkTarget
- */
-=======
->>>>>>> 0bf265e2ba
 import type { BrowserLinkTarget, ScopedThreadRef } from "@d4research/contracts";
 
 import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/useSettings";

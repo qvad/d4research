@@ -8,13 +8,8 @@ import {
   sessionGrantsScope,
 } from "@d4research/contracts";
 import { type KnownTerminalSession } from "@d4research/client-runtime/state/terminal";
-<<<<<<< a40d32fdc0
-import { SymbolView } from "../../components/AppSymbol";
-import { ScreenHeader } from "../../components/ScreenHeader";
-=======
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppBar } from "../../components/ui/AppBar";
->>>>>>> 0bf265e2ba
 import { useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

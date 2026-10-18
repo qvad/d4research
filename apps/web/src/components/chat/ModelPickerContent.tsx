@@ -4,10 +4,7 @@ import {
   type EnvironmentId,
   type ProviderDriverKind,
   type ResolvedKeybindingsConfig,
-<<<<<<< a40d32fdc0
-=======
   MODEL_PICKER_JUMP_KEYBINDING_COMMANDS,
->>>>>>> 0bf265e2ba
 } from "@d4research/contracts";
 import { resolveSelectableModel } from "@d4research/shared/model";
 import { useAtomValue } from "@effect/atom-react";

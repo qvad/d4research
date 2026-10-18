@@ -649,26 +649,18 @@ const make = Effect.fn("makeWithDatabase")(function* (
         try {
           statement.setReadBigInts(Boolean(Context.get(fiber.context, Client.SafeIntegers)));
           if (hasRows(statement)) {
-<<<<<<< a40d32fdc0
-            return Effect.succeed(
-              statement.all(
-                ...(params.map((value) =>
-                  typeof value === "boolean" ? Number(value) : value,
-                ) as any),
-              ),
+            const rows = statement.all(
+              ...(params.map((value) =>
+                typeof value === "boolean" ? Number(value) : value,
+              ) as any),
             );
+            checkpoint?.();
+            return Effect.succeed(rows);
           }
           const result = statement.run(
             ...(params.map((value) => (typeof value === "boolean" ? Number(value) : value)) as any),
           );
-=======
-            const rows = statement.all(...(params as any));
-            checkpoint?.();
-            return Effect.succeed(rows);
-          }
-          const result = statement.run(...(params as any));
           checkpoint?.();
->>>>>>> 0bf265e2ba
           return Effect.succeed(raw ? (result as unknown as ReadonlyArray<any>) : []);
         } catch (cause) {
           return Effect.fail(
@@ -696,29 +688,20 @@ const make = Effect.fn("makeWithDatabase")(function* (
               );
               if (hasRows(statement)) {
                 statement.setReturnArrays(true);
-<<<<<<< a40d32fdc0
-                // Safe to cast to array after we've setReturnArrays(true)
-                return statement.all(
+                const rows = statement.all(
                   ...(params.map((value) =>
                     typeof value === "boolean" ? Number(value) : value,
                   ) as any),
                 ) as unknown as ReadonlyArray<ReadonlyArray<unknown>>;
+                checkpoint?.();
+                return rows;
               }
               statement.run(
                 ...(params.map((value) =>
                   typeof value === "boolean" ? Number(value) : value,
                 ) as any),
               );
-=======
-                const rows = statement.all(...(params as any)) as unknown as ReadonlyArray<
-                  ReadonlyArray<unknown>
-                >;
-                checkpoint?.();
-                return rows;
-              }
-              statement.run(...(params as any));
               checkpoint?.();
->>>>>>> 0bf265e2ba
               return [];
             },
             catch: (cause) =>

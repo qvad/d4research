@@ -1,4 +1,3 @@
-<<<<<<< a40d32fdc0
 import { DEFAULT_SERVER_SETTINGS } from "@d4research/contracts";
 import { canStartProviderTurn } from "@d4research/contracts";
 import * as Equal from "effect/Equal";
@@ -16,8 +15,6 @@ import * as Equal from "effect/Equal";
  *
  * @module providerInstances
  */
-=======
->>>>>>> 0bf265e2ba
 import {
   defaultInstanceIdForDriver,
   resolveProjectProviderInstanceEnabled,
@@ -241,16 +238,6 @@ export function getProviderInstanceEntry(
   return deriveProviderInstanceEntries(providers).find((entry) => entry.instanceId === instanceId);
 }
 
-<<<<<<< a40d32fdc0
-/**
- * Default model slug for a specific instance: its declared built-in default,
- * then its first built-in model, then any model it reports. Custom
- * instances can serve a different model list than the default instance of
- * the same driver kind, so the lookup must be instance-scoped rather than
- * kind-scoped.
- */
-=======
->>>>>>> 0bf265e2ba
 export function getDefaultProviderInstanceModel(
   providers: ReadonlyArray<ServerProvider>,
   instanceId: ProviderInstanceId,
@@ -267,14 +254,6 @@ export function getDefaultProviderInstanceModel(
 const isSelectableProviderInstanceEntry = (entry: ProviderInstanceEntry): boolean =>
   entry.enabled && entry.isAvailable && canStartProviderTurn(entry.snapshot);
 
-<<<<<<< a40d32fdc0
-/**
- * Resolve a stored instance only when its live readiness permits a turn.
- * Otherwise choose the first ready instance; never route to an unprobed or
- * errored provider merely because an old selection references it.
- */
-=======
->>>>>>> 0bf265e2ba
 export function resolveSelectableProviderInstanceEntry(
   entries: ReadonlyArray<ProviderInstanceEntry>,
   instanceId: ProviderInstanceId | undefined,
@@ -288,15 +267,6 @@ export function resolveSelectableProviderInstanceEntry(
   return entries.find(isProviderInstancePickerReady);
 }
 
-<<<<<<< a40d32fdc0
-/**
- * Resolve the routing key for a selection that may reference an instance
- * id that no longer exists (e.g. a persisted thread selection after the
- * user deleted the custom instance). Returns a ready fallback,
- * or `undefined` when no provider can safely become a new selection.
- */
-=======
->>>>>>> 0bf265e2ba
 export function resolveSelectableProviderInstance(
   providers: ReadonlyArray<ServerProvider>,
   instanceId: ProviderInstanceId | undefined,

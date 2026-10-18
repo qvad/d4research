@@ -13,11 +13,7 @@ import { acpMcpBridgeCommand, acpMcpCallCommand } from "./cli/acpMcpBridge.ts";
 import { authCommand } from "./cli/auth.ts";
 import { appCommand } from "./cli/app.ts";
 import { pairCommand } from "./cli/pair.ts";
-<<<<<<< a40d32fdc0
-=======
-import { hasCloudPublicConfig } from "./cloud/publicConfig.ts";
 import { keepOutboundFetchOnHttp1 } from "./outboundHttp.ts";
->>>>>>> 0bf265e2ba
 import { sharedServerCommandFlags } from "./cli/config.ts";
 import { projectCommand } from "./cli/project.ts";
 import { runDefaultServerCommand, serveCommand, startCommand } from "./cli/server.ts";

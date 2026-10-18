@@ -200,10 +200,6 @@ export class ServerSettingsService extends Context.Service<
     readonly subscribeChanges: Effect.Effect<Stream.Stream<ServerSettings>, never, Scope.Scope>;
   }
 >()("d4research/serverSettings/ServerSettingsService") {
-<<<<<<< a40d32fdc0
-  /** @deprecated Import and use `layerTest` from this module. */
-=======
->>>>>>> 0bf265e2ba
   static readonly layerTest = (overrides: DeepPartial<ServerSettings> = {}) => layerTest(overrides);
 }
 
@@ -354,19 +350,6 @@ const HISTORY_RESTORED_DRIVERS: ReadonlySet<ProviderDriverKind> = new Set(
   ["cursor", "grok", "muse", "opencode"].map((driver) => ProviderDriverKind.make(driver)),
 );
 
-<<<<<<< a40d32fdc0
-/**
- * Move each customized legacy `providers.<kind>` blob into the driver's
- * default `providerInstances` slot. An explicit instance already in that slot
- * wins. Blobs that match a fresh install (empty, or only an `enabled` flag
- * equal to the driver default) carry nothing and are dropped.
- *
- * A cursor/grok/opencode slot without an `enabled` flag is enabled when
- * provider history shows the driver was used, as in the legacy d4 settings.
- * Explicit instance choices always win, including a persisted disable.
- */
-=======
->>>>>>> 0bf265e2ba
 function migrateLegacyProviderSettings(
   settings: ServerSettings,
   legacyProviders: Readonly<Record<string, unknown>>,
@@ -805,11 +788,6 @@ const make = Effect.gen(function* () {
     const migrated = settingsFileTrusted
       ? yield* moveInlineSettingsSecrets(sourceControlMigration.settings)
       : folded;
-<<<<<<< a40d32fdc0
-    // Persist migrated instances alongside the provider map used by legacy adapters.
-    // Retired source-control keys are removed after their secrets have moved.
-=======
->>>>>>> 0bf265e2ba
     if (
       migrated !== loaded ||
       (settingsFileTrusted && legacyProviders !== undefined) ||

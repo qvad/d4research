@@ -41,10 +41,7 @@ import {
   modelPreferencesMigrationPatch,
   resolveModelPreferences,
 } from "@d4research/shared/serverSettings";
-<<<<<<< a40d32fdc0
-=======
 import * as Equal from "effect/Equal";
->>>>>>> 0bf265e2ba
 import * as Struct from "effect/Struct";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";

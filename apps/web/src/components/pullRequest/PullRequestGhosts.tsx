@@ -1,15 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Loading states specific to the pull request surface — the first list, a search under way,
- * and a detail panel opening — use bars in the geometry of the content they stand for, pulsing
- * on one composited layer. Diff loading uses the shared diff-panel skeleton instead.
- *
- * The bars share the app-wide `Skeleton` tone (`muted-foreground` at low alpha, which reads on
- * both themes) and the single `animate-skeleton` pulse, applied once on the container so any
- * number of bars costs one opacity animation.
- */
-=======
->>>>>>> 0bf265e2ba
 import type { PullRequestListEntry, PullRequestSummary } from "@d4research/contracts";
 import {
   ArrowLeftIcon,

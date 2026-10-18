@@ -1,15 +1,6 @@
 import { withDeviceHubQuery } from "@d4research/client-runtime/state/deviceHubAccess";
 import type { DeviceHubAccess } from "@d4research/client-runtime/state/deviceHubAccess";
 import type { DevicePlatform } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-
-/**
- * Read-only hub endpoints the Tools drawer consumes directly: the accessibility
- * tree, the foreground app, and the event log. Everything that changes device
- * state goes through the `device.action` RPC instead, so this file never POSTs.
- */
-=======
->>>>>>> 0bf265e2ba
 
 export interface DeviceAxElement {
   readonly id: string;

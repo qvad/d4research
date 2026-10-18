@@ -1,11 +1,6 @@
 import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@d4research/shared/proposedPlanText";
-<<<<<<< a40d32fdc0
-import { memo, useCallback, useState, useId } from "react";
-import { useFindRevealRef } from "./markdownFindContext";
-=======
 import { memo, useState, useId } from "react";
 import { findRevealRef } from "./markdownFindContext";
->>>>>>> 0bf265e2ba
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

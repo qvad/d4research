@@ -1,18 +1,10 @@
 import type { DesktopUpdateActionResult, DesktopUpdateState } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
 import { isWindowsPlatform } from "../lib/utils";
-
-export type DesktopUpdateButtonAction = "download" | "install" | "none";
-
-const DESKTOP_RELEASE_TAG_URL = "https://github.com/dimaggi-ai/d4research/releases/tag";
-const DESKTOP_RELEASE_HISTORY_URL = "https://github.com/dimaggi-ai/d4research/releases";
-=======
 
 export type DesktopUpdateButtonAction = "download" | "install" | "none";
 
 const DESKTOP_RELEASE_HISTORY_URL = "https://github.com/dimaggi-ai/d4research/releases";
 const DESKTOP_RELEASE_TAG_URL = `${DESKTOP_RELEASE_HISTORY_URL}/tag`;
->>>>>>> 0bf265e2ba
 
 /**
  * The main process fills `downloadedVersion` from the updater's `update-downloaded`

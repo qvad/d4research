@@ -38,15 +38,10 @@ const FILE_LINK_TOKEN_REGEX = new RegExp(
 );
 const URI_SCHEME_REGEX = /^[A-Za-z][A-Za-z0-9+.-]*:/;
 const WINDOWS_DRIVE_PATH_REGEX = /^[A-Za-z]:[\\/]/;
-<<<<<<< a40d32fdc0
 // Autocomplete emits canonical file links, so ambiguous bare @scope/package text stays a package.
 // Only two-segment lowercase text is ambiguous with an npm scope (`@expo/ui`,
 // `@jane/foo.js`); deeper paths cannot name a package, so they stay mentions.
 const SCOPED_PACKAGE_REFERENCE_REGEX = /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/;
-=======
-const SCOPED_PACKAGE_REFERENCE_REGEX =
-  /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*(?:\/[^\s@"]+)*$/;
->>>>>>> 0bf265e2ba
 
 function collectMentionTokens(text: string): ComposerInlineToken[] {
   const matches: ComposerInlineToken[] = [];

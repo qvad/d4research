@@ -1,21 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Pins `./GitCafeCredentials.ts`, a service module pass 2 creates:
- *
- * - `class GitCafeCredentials extends Context.Service` keyed
- *   `"@d4research/source-control-gitcafe/server/GitCafeCredentials"`, with
- *   `get(host) => Effect<GitCafeCredential, GitCafeCredentialUnavailableError>` and
- *   `invalidate(host) => Effect<void>`.
- * - `interface GitCafeCredential { host; token: Redacted<string>; source: "env" | "cafe" }`.
- * - `Schema.TaggedError`s `GitCafeCliMissingError`, `GitCafeNotSignedInError`,
- *   `GitCafeCliFailedError` (union `GitCafeCredentialUnavailableError`).
- * - `environmentToken(host, env): string | null` — `CAFE_TOKEN` only for the host `CAFE_HOST`
- *   names (git.cafe when unset).
- * - `make` / `layer`, yielding `SourceControlHost` (for `process.run`) and
- *   `HostProcess.Environment` / `HostProcess.WorkingDirectory` from `@d4research/shared/HostProcess`.
- */
-=======
->>>>>>> 0bf265e2ba
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

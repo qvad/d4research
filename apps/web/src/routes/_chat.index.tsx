@@ -1,10 +1,6 @@
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { scopeProjectRef } from "@d4research/client-runtime/environment";
-<<<<<<< a40d32fdc0
 import { createFileRoute, Link, useLocation, useRouter } from "@tanstack/react-router";
-=======
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
->>>>>>> 0bf265e2ba
 import { LinkIcon, PlusIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -59,19 +55,6 @@ function IndexDraftLanding() {
 
   useEffect(() => {
     // Starting a draft after the user has left would replace the page they picked.
-<<<<<<< a40d32fdc0
-    if (!isIndexRoute || mostRecentProject === null || startingRef.current || !isStillOnIndex()) {
-      return;
-    }
-    startingRef.current = true;
-    void handleNewThread(scopeProjectRef(mostRecentProject.environmentId, mostRecentProject.id), {
-      replace: true,
-    }).catch(() => {
-      startingRef.current = false;
-      setStartState((state) => ({ ...state, failed: true }));
-    });
-  }, [handleNewThread, isIndexRoute, mostRecentProject, startState.retryRequest]);
-=======
     if (mostRecentProject === null || startedAttemptRef.current === attempt || !isStillOnIndex()) {
       return;
     }
@@ -90,7 +73,6 @@ function IndexDraftLanding() {
         setStartState((state) => ({ ...state, failed: true }));
       });
   }, [attempt, handleNewThread, mostRecentProject]);
->>>>>>> 0bf265e2ba
 
   if (!bootstrapped) {
     return null;

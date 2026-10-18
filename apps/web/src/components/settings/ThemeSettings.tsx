@@ -1,3 +1,4 @@
+import { singleAppearanceOf } from "../../themePalette";
 import {
   CheckIcon,
   CopyIcon,
@@ -9,13 +10,9 @@ import {
   Trash2Icon,
   UploadIcon,
 } from "lucide-react";
-<<<<<<< a40d32fdc0
-import { useCallback, useEffect, useState, type ReactElement } from "react";
-=======
 import { useState, type ReactElement } from "react";
 import { useEnvironmentThemeDefinitions } from "../../hooks/useEnvironmentTheme";
 import { readThemeHalvesRaw } from "../../hooks/useTheme";
->>>>>>> 0bf265e2ba
 import { cn } from "../../lib/utils";
 import {
   getThemeDefinition,
@@ -522,6 +519,7 @@ export function ThemeLibrary({
   themeHalves: ThemeHalves | null;
   setThemeHalf: (appearance: ThemeAppearance, themeId: string | null) => boolean;
 }) {
+  const environmentThemes = useEnvironmentThemeDefinitions();
   const openThemeEditor = useThemeEditorStore((store) => store.openThemeEditor);
   const [themeRemovalTarget, setThemeRemovalTarget] = useState<{
     theme: ThemeDefinition;
@@ -576,15 +574,10 @@ export function ThemeLibrary({
     const removedIds = new Set(themeIdsToRemove);
     if (removedIds.size === 0) return;
     const removesBase = removedIds.has(getThemeDefinition(theme)?.id ?? "");
-<<<<<<< a40d32fdc0
-    // Keep the themes installed if we cannot move the selection off one of
-    // them; the dialog stays open so the user can retry or cancel.
-=======
     // Captured raw before persistTheme clears the mix: a half naming a
     // published theme whose set has not streamed in yet is pruned from the
     // `themeHalves` prop, and rebuilding from that would drop it.
     const storedHalves = readThemeHalvesRaw();
->>>>>>> 0bf265e2ba
     if (removesBase && !persistTheme(appearanceMode === "system" ? "system" : appearanceMode)) {
       return;
     }
@@ -604,59 +597,12 @@ export function ThemeLibrary({
       return;
     }
     setIsThemeRemovalOpen(false);
-<<<<<<< a40d32fdc0
-  }, [
-    appearanceMode,
-    notifyThemeRemovalFailure,
-    persistTheme,
-    setThemeHalf,
-    theme,
-    themeHalves,
-    themeIdsToRemove,
-    themeRemovalTarget,
-  ]);
-=======
   };
->>>>>>> 0bf265e2ba
 
   const baseCardId = getThemeDefinition(theme)?.id ?? null;
   const lightOwner = themeHalves?.light ?? baseCardId;
   const darkOwner = themeHalves?.dark ?? baseCardId;
 
-<<<<<<< a40d32fdc0
-  const assignHalf = useCallback(
-    (appearance: ThemeAppearance, cardId: string | null) => {
-      const otherAppearance = appearance === "light" ? "dark" : "light";
-      // Picking the default over a themed base cannot be stored as a half:
-      // the base would still own that appearance. Convert the base into an
-      // explicit half on the other side so this side falls back to default.
-      if (cardId === null && baseCardId !== null) {
-        const otherOwner = themeHalves?.[otherAppearance] ?? baseCardId;
-        if (!persistTheme(appearanceMode === "system" ? "system" : appearanceMode)) return;
-        if (!setThemeHalf(otherAppearance, otherOwner)) {
-          // Best-effort rollback: restore the whole-theme selection rather
-          // than leaving the user with no theme at all.
-          setTheme(theme);
-          notifyThemeSaveFailure();
-        }
-        return;
-      }
-      if (!setThemeHalf(appearance, cardId)) {
-        notifyThemeSaveFailure();
-      }
-    },
-    [
-      appearanceMode,
-      baseCardId,
-      notifyThemeSaveFailure,
-      persistTheme,
-      setTheme,
-      setThemeHalf,
-      theme,
-      themeHalves,
-    ],
-  );
-=======
   const assignHalf = (appearance: ThemeAppearance, cardId: string | null) => {
     const otherAppearance = appearance === "light" ? "dark" : "light";
     // Picking the default over a themed base cannot be stored as a half:
@@ -678,7 +624,6 @@ export function ThemeLibrary({
       notifyThemeSaveFailure();
     }
   };
->>>>>>> 0bf265e2ba
 
   const activeThemeForAppearance =
     getThemeDefinition((initialAppearance === "light" ? lightOwner : darkOwner) ?? "") ?? null;
@@ -824,8 +769,6 @@ export function ThemeLibrary({
             />
           );
         })}
-<<<<<<< a40d32fdc0
-=======
         {environmentThemes
           .filter(
             // A saved theme with the same id wins resolution, so its card is
@@ -854,7 +797,6 @@ export function ThemeLibrary({
               theme={getThemeCardDefinition(environmentTheme)}
             />
           ))}
->>>>>>> 0bf265e2ba
         {customThemeCollections.map(([collectionId, themes]) => (
           <CustomThemeCollectionCard
             activeModesFor={pickedModesFor}

@@ -270,10 +270,6 @@ describe("d4research pair", () => {
       );
       assert.include(rendered, "No running T3 Code server found.");
       assert.include(rendered, "npx d4research serve");
-<<<<<<< a40d32fdc0
-=======
-      assert.include(rendered, "npx d4research connect");
->>>>>>> 0bf265e2ba
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 

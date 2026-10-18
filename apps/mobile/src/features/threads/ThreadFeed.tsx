@@ -16,10 +16,7 @@ import * as Haptics from "expo-haptics";
 import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
 import { useViewabilityAmount, type LegendListRef } from "@legendapp/list/react-native";
 import { scopeThreadRef } from "@d4research/client-runtime/environment";
-<<<<<<< a40d32fdc0
-=======
 import type { HandoffEndpoints } from "@d4research/client-runtime/handoff";
->>>>>>> 0bf265e2ba
 import { resolveUserMessagePresentation } from "@d4research/client-runtime/user-message";
 import { canForkProjectedAssistantItem } from "@d4research/client-runtime/state/thread-workflows";
 import {
@@ -50,10 +47,6 @@ import {
   type CodexArtifactTemplate,
 } from "@d4research/shared/codexArtifactTemplates";
 import { resolveAssetUrl } from "@d4research/client-runtime/state/assets";
-<<<<<<< a40d32fdc0
-=======
-import { isMarkdownFileLinkLabel } from "@d4research/shared/markdownLinks";
->>>>>>> 0bf265e2ba
 import { formatAttachmentSize } from "@d4research/client-runtime/state/attachments";
 import { squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
 import {
@@ -65,20 +58,13 @@ import {
   renderCodexInlineDirectivesAsMarkdown,
   splitCodexArtifactTemplateMarkdown,
 } from "@d4research/shared/codexMarkdownDirectives";
-<<<<<<< a40d32fdc0
 import {
   CHAT_LIST_ANCHOR_OFFSET,
   resolveChatListAnchoredEndSpace,
 } from "@d4research/shared/chatList";
 import { imageMimeType } from "@d4research/shared/image";
 import { videoMimeType } from "@d4research/shared/video";
-import { SymbolView, type AppSymbolName } from "../../components/AppSymbol";
-=======
-import { CHAT_LIST_ANCHOR_OFFSET, resolveChatListAnchoredEndSpace } from "@d4research/shared/chatList";
-import { imageMimeType } from "@d4research/shared/image";
-import { videoMimeType } from "@d4research/shared/video";
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
->>>>>>> 0bf265e2ba
 import { HeaderHeightContext } from "@react-navigation/elements";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { useNativeWorkspaceColumnsSupported } from "../../native/NativeWorkspaceColumns";
@@ -98,11 +84,8 @@ import {
   type RefObject,
 } from "react";
 import {
-<<<<<<< a40d32fdc0
   Alert,
-=======
   ActivityIndicator,
->>>>>>> 0bf265e2ba
   Image,
   Platform,
   type LayoutChangeEvent,
@@ -133,10 +116,6 @@ import { scopedThreadKey } from "../../lib/scopedEntities";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { downloadAndShareAttachment } from "../../lib/attachmentDownload";
 import { hasWideMarkdownBlock } from "../../lib/wideMarkdownBlocks";
-<<<<<<< a40d32fdc0
-=======
-import { faviconUrlForOrigin } from "@d4research/shared/favicon";
->>>>>>> 0bf265e2ba
 import {
   SelectableMarkdownText,
   type MarkdownFileContextMenu,
@@ -151,11 +130,6 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { VideoPreviewModal, type VideoPreviewSource } from "../../components/VideoPreviewModal";
 import { VideoAttachmentTile } from "../../components/VideoAttachmentTile";
 import { resolveMarkdownMediaPreview } from "../../lib/markdownMedia";
-<<<<<<< a40d32fdc0
-import { attachmentVideoPreviewSource } from "../../lib/videoPreviewSource";
-import { CopyTextButton } from "../../components/CopyTextButton";
-import { ControlPillMenu } from "../../components/ControlPill";
-=======
 import {
   attachmentVideoPreviewSource,
   mediaVideoPreviewUri,
@@ -164,7 +138,6 @@ import {
 } from "../../lib/videoPreviewSource";
 import { CopyTextButton } from "./CopyTextButton";
 import { Menu } from "../../components/ui/Menu";
->>>>>>> 0bf265e2ba
 import { copyPromptLink } from "../prompt-links/prompt-link-actions";
 import { parseReviewCommentMessageSegments } from "../review/reviewCommentSelection";
 import {
@@ -2437,11 +2410,6 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
     if (hasHtmlRenders) props.listRef.current?.clearCaches({ mode: "sizes" });
   }, [contentWidth, hasHtmlRenders, props.listRef]);
 
-<<<<<<< a40d32fdc0
-  // Disclosures can mount existing offscreen rows as new work rows.
-  // Fade those in after movement; never retain removed rows over replacements.
-=======
->>>>>>> 0bf265e2ba
   const renderItem = useCallback(
     (info: { item: PendingThreadFeedEntry; index: number }) => (
       <Animated.View

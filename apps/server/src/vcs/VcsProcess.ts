@@ -18,11 +18,8 @@ import {
   VcsProcessStdinWriteError,
   VcsProcessTimeoutError,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 import * as HostProcess from "@d4research/shared/HostProcess";
 
->>>>>>> 0bf265e2ba
 import * as ProcessRunner from "../processRunner.ts";
 
 export interface VcsProcessInput {

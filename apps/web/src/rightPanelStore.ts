@@ -46,18 +46,14 @@ export type RightPanelSurface =
       splitDirection?: "horizontal" | "vertical";
     }
   | { id: "diff"; kind: "diff" }
-<<<<<<< a40d32fdc0
-  | { id: "files"; kind: "files" }
-  | { id: "plan"; kind: "plan" }
-  | { id: "system"; kind: "system" }
-=======
   | {
       id: "files";
       kind: "files";
       /** Set when breadcrumbs moved a folder browser up to the workspace root. */
       folderTrail?: string;
     }
->>>>>>> 0bf265e2ba
+  | { id: "plan"; kind: "plan" }
+  | { id: "system"; kind: "system" }
   | {
       id: `file:${string}` | `attachment:${string}`;
       kind: "file";
@@ -88,13 +84,6 @@ export type RightPanelSurface =
   | { id: "pull-requests"; kind: "pull-requests" };
 
 const RIGHT_PANEL_STORAGE_KEY = "t3code:right-panel-state:v2";
-<<<<<<< a40d32fdc0
-// v10 keys pull-request surfaces by reference instead of a singleton tab.
-// v11 stops persisting the pull-request list's shared panel, so a restart opens the page fresh.
-// v12 adds the device surface.
-// v14 removes the agents surface; lineage lives in the thread title bar.
-=======
->>>>>>> 0bf265e2ba
 const RIGHT_PANEL_STORAGE_VERSION = 14;
 
 export const PULL_REQUESTS_PANEL_REF = scopeThreadRef(
@@ -484,10 +473,7 @@ export function migratePersistedRightPanelState(persistedState: unknown): {
               const surfaces = Array.isArray(validThreadState?.surfaces)
                 ? validThreadState.surfaces.flatMap<RightPanelSurface>((surface) => {
                     const kind = (surface as { kind?: string }).kind;
-<<<<<<< a40d32fdc0
                     if (kind === "agents") return [];
-=======
-                    if (kind === "plan" || kind === "agents") return [];
                     if (
                       (surface.kind === "file" || surface.kind === "files") &&
                       "folderTrail" in surface &&
@@ -496,7 +482,6 @@ export function migratePersistedRightPanelState(persistedState: unknown): {
                       const { folderTrail: _invalid, ...rest } = surface;
                       surface = rest;
                     }
->>>>>>> 0bf265e2ba
                     if (surface.kind === "file") {
                       const revealLine =
                         typeof surface.revealLine === "number" &&

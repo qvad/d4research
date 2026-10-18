@@ -1,14 +1,9 @@
 import type { ThreadId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { formatComposerContextReference } from "@d4research/shared/composerContextReferences";
-import { toKindScopedComposerContextId } from "./composerContextReferences";
-import { extractTrailingElementContexts, type ParsedElementContextEntry } from "./elementContext";
-=======
 import {
   formatComposerContextReference,
   toKindScopedComposerContextId,
 } from "@d4research/shared/composerContextReferences";
->>>>>>> 0bf265e2ba
+import { extractTrailingElementContexts, type ParsedElementContextEntry } from "./elementContext";
 
 export interface TerminalContextSelection {
   terminalId: string;

@@ -24,14 +24,10 @@ import {
   type ThreadId,
 } from "@d4research/contracts";
 import * as FileSystem from "effect/FileSystem";
-<<<<<<< a40d32fdc0
 import {
   resolveNodeExecutable,
   nodeRuntimeUnavailableMessage,
 } from "@d4research/shared/nodeRuntime";
-=======
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@d4research/shared/nodeRuntime";
->>>>>>> 0bf265e2ba
 import * as Path from "effect/Path";
 import { ensureAgentDevice, ensureDeviceHub } from "./DeviceToolchain.ts";
 import * as ServerConfig from "../config.ts";

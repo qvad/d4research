@@ -11,14 +11,10 @@ import {
   resolveSubagentMetadata,
   subagentDetailPreview,
 } from "@d4research/client-runtime/state/subagent-display";
-<<<<<<< a40d32fdc0
 import {
   getModelSelectionStringOptionValue,
   resolveSelectableModel,
 } from "@d4research/shared/model";
-=======
-import { getModelSelectionStringOptionValue, resolveSelectableModel } from "@d4research/shared/model";
->>>>>>> 0bf265e2ba
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import type { ReactNode } from "react";
 import {

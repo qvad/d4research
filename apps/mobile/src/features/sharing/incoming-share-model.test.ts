@@ -1,11 +1,17 @@
 import { describe, expect, it, vi } from "@effect/vitest";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
+  PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
 } from "@d4research/contracts";
 import type { ResolvedSharePayload, SharePayload } from "expo-sharing";
 
-import { buildIncomingShareDraft, hasIncomingShareContent } from "./incoming-share-model";
+import {
+  selectIncomingShareAttachments,
+  selectIncomingShareAttachmentsForServer,
+  buildIncomingShareDraft,
+  hasIncomingShareContent,
+} from "./incoming-share-model";
 
 describe("incoming native shares", () => {
   it("converts shared text, URLs, and images into a durable composer draft", async () => {
@@ -96,8 +102,6 @@ describe("incoming native shares", () => {
     expect(hasIncomingShareContent(result)).toBe(false);
   });
 
-<<<<<<< a40d32fdc0
-=======
   it("keeps a shared PDF on disk without converting its contents to base64", async () => {
     const file: SharePayload = {
       shareType: "file",
@@ -547,7 +551,6 @@ describe("incoming native shares", () => {
     ).toMatchObject({ status: "ready", attachments: [file] });
   });
 
->>>>>>> 0bf265e2ba
   it("releases every temporary file when a share exceeds the attachment limit", async () => {
     const payloads = Array.from({ length: PROVIDER_SEND_TURN_MAX_ATTACHMENTS + 1 }, (_, index) => ({
       shareType: "image" as const,

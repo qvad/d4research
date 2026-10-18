@@ -1,25 +1,6 @@
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-<<<<<<< a40d32fdc0
-/**
- * The thread details panel's pull request row: what the thread's pull request is, and the one
- * thing worth doing to it right now.
- *
- * The row itself opens the pull request in the right panel, exactly as it always has. Once the
- * host answers, the title gets the full first line and a second line carries the number, checks,
- * watch, and a single action slot, ranked by what unblocks the merge next: "Resolve" on
- * conflicts, "Ready" on a draft, "Fix" under failing checks, and "Merge" only once the branch is
- * clean and its checks pass. While checks run the slot reports
- * that instead — a merge offered mid-run would race the very runs that gate it. Everything else
- * the host knows (title, state, checks tally, diff size) lives in the row's tooltip, so a hover
- * answers what previously took opening the panel.
- *
- * Until the detail arrives — or where pull requests are not supported at all — the row renders
- * from the linked snapshot or branch summary, or just the link when status is unavailable.
- */
-=======
 import { selectEnvironmentQueryData } from "@d4research/client-runtime/state/runtime";
->>>>>>> 0bf265e2ba
 import type { EnvironmentProject } from "@d4research/client-runtime/state/shell";
 import type { EnvironmentId, ProjectId, PullRequestRef } from "@d4research/contracts";
 import { sourceControlRepositorySelector } from "@d4research/shared/sourceControl";

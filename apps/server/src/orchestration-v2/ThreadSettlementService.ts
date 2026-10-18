@@ -240,13 +240,9 @@ export class ThreadSettlementServiceV2 extends Context.Service<
   }
 >()("d4research/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
 
-<<<<<<< a40d32fdc0
 function autoSettlementConfigured(
   settings: import("@d4research/contracts").ServerSettings,
 ): boolean {
-=======
-function autoSettlementConfigured(settings: import("@d4research/contracts").ServerSettings): boolean {
->>>>>>> 0bf265e2ba
   if (settings.sidebarAutoSettleOnMerge || settings.sidebarAutoSettleAfterDays !== null) {
     return true;
   }

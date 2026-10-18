@@ -2,10 +2,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as ModelManifest from "./ModelManifest.ts";
 import { expect, it } from "@effect/vitest";
 import * as HostProcess from "@d4research/shared/HostProcess";
-<<<<<<< a40d32fdc0
-=======
 import * as Clock from "effect/Clock";
->>>>>>> 0bf265e2ba
 import * as Crypto from "effect/Crypto";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -1,10 +1,5 @@
-<<<<<<< a40d32fdc0
-import { buildNewThreadLink, type LinkedPrompt } from "@d4research/shared/promptLinks";
-import { Alert } from "react-native";
-=======
 import * as Dialog from "../../components/ui/Dialog";
 import { buildNewThreadLink, type LinkedPrompt } from "@d4research/shared/promptLinks";
->>>>>>> 0bf265e2ba
 
 import { tryCopyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import {

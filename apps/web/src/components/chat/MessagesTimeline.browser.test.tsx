@@ -1,3 +1,6 @@
+import { buildProviderHandoffPromptText } from "@d4research/shared/providerHandoffPrompt";
+import { appendProviderHandoffContext } from "@d4research/shared/providerHandoffPrompt";
+import { appendEnabledSkillsContext } from "@d4research/shared/enabledSkillsContext";
 import { RegistryProvider } from "@effect/atom-react";
 import {
   ApprovalRequestId,
@@ -1258,5 +1261,86 @@ describe("MessagesTimeline send anchor", () => {
     });
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     expect(onAnchorReady).not.toHaveBeenCalled();
+  });
+});
+
+describe("d4 handoff and skill rendering", () => {
+  it("folds provider handoff prompts to a compact row", async () => {
+    await renderElement(
+      <MessagesTimeline
+        {...baseProps()}
+        timelineEntries={[
+          message(
+            buildProviderHandoffPromptText({
+              sourceThreadId: "thread-1",
+              sourceThreadTitle: "Ship the fix",
+              summary: "USER: fix it\n\nASSISTANT: fixed.",
+              targetInstanceId: "claude",
+              targetModel: "claude-sonnet-5",
+              targetLabel: "Claude Code",
+            }),
+          ),
+        ]}
+      />,
+    );
+
+    expect(container.querySelector("[data-provider-handoff-fold]")).not.toBeNull();
+    expect(text()).toContain("Handed off to Claude Code / claude-sonnet-5");
+    expect(
+      container.querySelector("[data-provider-handoff-fold] button")?.getAttribute("aria-expanded"),
+    ).toBe("false");
+    // The boilerplate prompt body stays behind the fold until expanded.
+    expect(text()).not.toContain("context synchronization only");
+  });
+  it("keeps the instruction visible and the attached context folded on a combined handoff", async () => {
+    await renderElement(
+      <MessagesTimeline
+        {...baseProps()}
+        timelineEntries={[
+          message(
+            appendProviderHandoffContext("Rerun the failing suite and report what broke.", {
+              sourceThreadId: "thread-1",
+              sourceThreadTitle: "Ship the fix",
+              summary: "USER: fix it\n\nASSISTANT: fixed.",
+              targetInstanceId: "claude",
+              targetModel: "claude-sonnet-5",
+              targetLabel: "Claude Code",
+            }),
+          ),
+        ]}
+      />,
+    );
+
+    expect(container.querySelector("[data-provider-handoff-fold]")).not.toBeNull();
+    expect(text()).toContain("Handed off to Claude Code / claude-sonnet-5");
+    expect(
+      container.querySelector("[data-provider-handoff-fold] button")?.getAttribute("aria-expanded"),
+    ).toBe("false");
+    // The user's instruction keeps its normal bubble; the machine block does not.
+    expect(text()).toContain("Rerun the failing suite and report what broke.");
+    expect(text()).not.toContain("Context summary (reference only)");
+    expect(text()).not.toContain("ASSISTANT: fixed.");
+    expect(text()).not.toContain("handoff_context");
+  });
+  it("renders enabled skills as badges without leaking server transport markup", async () => {
+    const messageText = appendEnabledSkillsContext("Fix the flaky test", [
+      {
+        name: "focus-mode",
+        path: "/home/test/.agents/skills/focus-mode/SKILL.md",
+      },
+      {
+        name: "security-review",
+        path: "/home/test/.agents/skills/security-review/SKILL.md",
+        scope: "session",
+      },
+    ]);
+    await renderElement(
+      <MessagesTimeline {...baseProps()} timelineEntries={[message(messageText)]} />,
+    );
+
+    expect(text()).toContain("Global: focus-mode");
+    expect(text()).toContain("Chat: security-review");
+    expect(text()).not.toContain("<enabled_skills");
+    expect(text()).not.toContain("/home/test/.agents/skills");
   });
 });

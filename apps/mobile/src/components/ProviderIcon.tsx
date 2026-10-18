@@ -1,13 +1,4 @@
 import { Image } from "expo-image";
-<<<<<<< a40d32fdc0
-import { useColorScheme } from "react-native";
-import { Path, Svg } from "react-native-svg";
-import { View } from "react-native";
-import { providerInstanceInitials } from "@d4research/client-runtime/state/provider-instance-display";
-import { useState } from "react";
-import { resolveOfficialAcpRegistryIconUrl } from "@d4research/contracts";
-import { AppText as Text } from "./AppText";
-=======
 import { Defs, LinearGradient, Path, Stop, Svg } from "react-native-svg";
 import { View } from "react-native";
 import { providerInstanceInitials } from "@d4research/client-runtime/state/provider-instance-display";
@@ -15,7 +6,6 @@ import { useId, useState } from "react";
 import { resolveOfficialAcpRegistryIconUrl } from "@d4research/contracts";
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
 import { AppText as Text } from "./ui/AppText";
->>>>>>> 0bf265e2ba
 import { getProviderClient } from "../lib/providerClients";
 
 type ProviderIconProps = {
@@ -74,13 +64,9 @@ function AcpRegistryProviderIcon(props: {
 }
 
 export function ProviderIcon(props: ProviderIconProps) {
-<<<<<<< a40d32fdc0
-  const isDarkMode = useColorScheme() === "dark";
-=======
   const { themeAppearance } = useAppearancePreferences();
   const isDarkMode = themeAppearance === "dark";
   const gradientId = useId();
->>>>>>> 0bf265e2ba
   const size = props.size ?? 16;
   const mono = isDarkMode ? "#e5e5e5" : "#171717";
 

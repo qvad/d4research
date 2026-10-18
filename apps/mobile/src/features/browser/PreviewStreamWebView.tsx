@@ -1,8 +1,5 @@
-<<<<<<< a40d32fdc0
-=======
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import * as Dialog from "../../components/ui/Dialog";
->>>>>>> 0bf265e2ba
 import previewStreamScript from "@d4research/mobile-preview-stream";
 import {
   previewStreamControlLabel,

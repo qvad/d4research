@@ -11,11 +11,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@d4research/client-runtime/state/runtime";
-<<<<<<< a40d32fdc0
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-=======
 import { useEffect, useRef, useState, type ReactNode } from "react";
->>>>>>> 0bf265e2ba
 import type {
   ServerProcessDiagnosticsEntry,
   ServerProcessResourceHistorySummary,
@@ -54,7 +50,6 @@ import { toastManager } from "../ui/toast";
 import { ExpandableText } from "./ExpandableText";
 
 import { ResourceTelemetryDiagnostics } from "./ResourceTelemetryDiagnostics";
-<<<<<<< a40d32fdc0
 
 import { SettingsPageContainer } from "./settingsLayout";
 
@@ -62,9 +57,6 @@ import { SettingsSection } from "./settingsLayout";
 
 import { useRelativeTimeTick } from "./settingsLayout";
 
-=======
-import { SettingsPageContainer, SettingsSection } from "./settingsLayout";
->>>>>>> 0bf265e2ba
 import { useAtomCommand } from "../../state/use-atom-command";
 
 import { useSettingsScope } from "./SettingsScopeContext";

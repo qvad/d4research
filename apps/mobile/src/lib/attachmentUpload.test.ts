@@ -19,12 +19,6 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@d4research/client-runtime/state/runtime", () => ({
-<<<<<<< a40d32fdc0
-  // The client-runtime attachments module resolves the same file through its
-  // relative import, so these fakes also feed runAttachmentUploadCycle and
-  // verifyPersistedAttachmentUpload.
-=======
->>>>>>> 0bf265e2ba
   createEnvironmentRpcCommand: () => Symbol("rpc-command"),
   executeAtomQuery: mocks.executeAtomQuery,
   runAtomCommand: mocks.runAtomCommand,

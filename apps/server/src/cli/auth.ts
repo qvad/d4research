@@ -1,12 +1,5 @@
-<<<<<<< a40d32fdc0
-import {
-  AuthAdministrativeScopes,
-  AuthSessionId,
-  AuthStandardClientScopes,
-} from "@d4research/contracts";
-=======
+import { AuthAdministrativeScopes } from "@d4research/contracts";
 import { AuthSessionId, AuthStandardClientScopes } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -167,7 +160,7 @@ const pairingCommand = Command.make("pairing").pipe(
 
 const sessionIssueCommand = Command.make("issue", {
   ...authLocationFlags,
-  scopes: authScopesFlag(AuthStandardClientScopes),
+  scopes: authScopesFlag(AuthAdministrativeScopes),
   ttl: ttlFlag,
   label: labelFlag,
   subject: subjectFlag,

@@ -9,11 +9,7 @@ import {
   pastedTextDisposition,
   replaceTextSelection,
 } from "@d4research/client-runtime/text-paste";
-<<<<<<< a40d32fdc0
-import { NativeHeaderToolbar, NativeStackScreenOptions } from "../../native/StackHeader";
-=======
 import { NativeStackScreenOptions } from "../../native/StackHeader";
->>>>>>> 0bf265e2ba
 import {
   CommonActions,
   StackActions,
@@ -39,10 +35,6 @@ import {
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
   resolveEnvironmentMachineKind,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
-import { deriveThreadTitleSeed } from "@d4research/client-runtime/operations";
->>>>>>> 0bf265e2ba
 
 import {
   ComposerEditor,
@@ -73,13 +65,8 @@ import {
 import { FilePreviewModal, type FilePreviewSource } from "../../components/FilePreviewModal";
 import { VideoPreviewModal, type VideoPreviewSource } from "../../components/VideoPreviewModal";
 import { ProviderIcon } from "../../components/ProviderIcon";
-<<<<<<< a40d32fdc0
-import { SymbolView } from "../../components/AppSymbol";
-import { AppText as Text } from "../../components/AppText";
-=======
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
->>>>>>> 0bf265e2ba
 import { hasProviderUsageLimits, isUsageLimitsCommand } from "@d4research/shared/usageLimits";
 import { COMPOSER_LAYOUT_TRANSITION, ComposerSurface } from "./ThreadComposer";
 import { ComposerCommandPopover } from "./ComposerCommandPopover";

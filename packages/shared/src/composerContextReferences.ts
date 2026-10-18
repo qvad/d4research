@@ -6,15 +6,6 @@ import {
   type ElementContextDetails,
   type KnownComposerContextRecord,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-
-/**
- * Canonical inline reference: `[label](t3-context://v1/<kind>/<contextId>)`, or the image
- * form `![label](...)`. The link carries position and identity only; the payload lives in the
- * message's context records. Labels are display text and never identity.
- */
-=======
->>>>>>> 0bf265e2ba
 
 const CONTEXT_PROTOCOL = "t3-context:";
 const COMPOSER_CONTEXT_HREF_PREFIX = `${CONTEXT_PROTOCOL}//v1/`;

@@ -9,10 +9,7 @@ import {
   type ProcessExit,
   type SpawnedMspConnection,
 } from "@muse-code/sdk";
-<<<<<<< a40d32fdc0
 import type { MuseSettings } from "../settings.ts";
-=======
->>>>>>> 0bf265e2ba
 import type { RuntimeMode } from "@d4research/contracts";
 import * as HostProcess from "@d4research/shared/HostProcess";
 import { SpawnExecutableResolution } from "@d4research/shared/shell";
@@ -47,13 +44,10 @@ export interface MuseSdkHostOptions {
   readonly cwd?: string;
   readonly environment?: NodeJS.ProcessEnv;
   readonly runtimeMode?: RuntimeMode;
-<<<<<<< a40d32fdc0
   readonly planMode?: boolean;
   readonly disableSandbox?: boolean;
   readonly sandboxNetwork?: string;
   /** Disables shell and filesystem writes and workspace trust. */
-=======
->>>>>>> 0bf265e2ba
   readonly readOnly?: boolean;
   /** Read-only generation needs durable logging for turn/item notifications (verified through 1.1.1). */
   readonly sessionLogging?: boolean;

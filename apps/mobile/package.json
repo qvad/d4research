@@ -1,10 +1,6 @@
 {
   "name": "@d4research/mobile",
-<<<<<<< a40d32fdc0
   "version": "0.2.0",
-=======
-  "version": "0.0.0",
->>>>>>> 0bf265e2ba
   "private": true,
   "main": "index.ts",
   "scripts": {
@@ -51,7 +47,6 @@
     "typecheck": "tsc-rs --noEmit"
   },
   "dependencies": {
-<<<<<<< a40d32fdc0
     "@callstack/liquid-glass": "0.3.0",
     "@d4research/client-runtime": "workspace:*",
     "@d4research/contracts": "workspace:*",
@@ -66,10 +61,6 @@
     "@d4research/provider-opencode": "workspace:*",
     "@d4research/provider-pi": "workspace:*",
     "@d4research/shared": "workspace:*",
-=======
-    "@clerk/expo": "catalog:",
-    "@clerk/expo-native-components": "0.2.0",
->>>>>>> 0bf265e2ba
     "@effect/atom-react": "catalog:",
     "@expo-google-fonts/dm-sans": "^0.4.2",
     "@expo/metro-runtime": "~58.0.14",
@@ -88,22 +79,6 @@
     "@shikijs/engine-javascript": "4.2.0",
     "@shikijs/langs": "4.2.0",
     "@shikijs/themes": "4.2.0",
-<<<<<<< a40d32fdc0
-=======
-    "@d4research/client-runtime": "workspace:*",
-    "@d4research/contracts": "workspace:*",
-    "@d4research/mobile-review-diff-native": "file:./modules/t3-review-diff",
-    "@d4research/mobile-source-text": "file:./modules/t3-source-text",
-    "@d4research/mobile-terminal-native": "file:./modules/t3-terminal",
-    "@d4research/provider-acp-registry": "workspace:*",
-    "@d4research/provider-core": "workspace:*",
-    "@d4research/provider-cursor": "workspace:*",
-    "@d4research/provider-grok": "workspace:*",
-    "@d4research/provider-muse": "workspace:*",
-    "@d4research/provider-opencode": "workspace:*",
-    "@d4research/provider-pi": "workspace:*",
-    "@d4research/shared": "workspace:*",
->>>>>>> 0bf265e2ba
     "@tabler/icons-react-native": "^3.44.0",
     "clsx": "^2.1.1",
     "diff": "8.0.3",
@@ -135,18 +110,6 @@
     "expo-paste-input": "^0.1.15",
     "expo-quick-actions": "^6.0.2",
     "expo-secure-store": "~58.0.2",
-<<<<<<< a40d32fdc0
-    "expo-sensors": "~58.0.1",
-    "expo-sharing": "58.0.13",
-    "expo-splash-screen": "~58.0.4",
-    "expo-sqlite": "~58.0.8",
-    "expo-symbols": "~58.0.3",
-    "expo-updates": "~58.0.13",
-    "expo-video": "~58.0.6",
-    "expo-web-browser": "~58.0.4",
-    "expo-widgets": "58.0.11",
-    "llama.rn": "0.12.9",
-=======
     "expo-sensors": "~58.0.4",
     "expo-sharing": "58.0.19",
     "expo-splash-screen": "~58.0.10",
@@ -156,7 +119,7 @@
     "expo-video": "~58.0.11",
     "expo-web-browser": "~58.0.6",
     "expo-widgets": "58.0.20",
->>>>>>> 0bf265e2ba
+    "llama.rn": "0.12.9",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.0",

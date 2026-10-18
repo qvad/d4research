@@ -26,14 +26,9 @@ const runDatabase = <A, E>(
     : Promise.reject(new Error("Project icon storage is not attached."));
 
 /**
-<<<<<<< a40d32fdc0
- * Rasterizes oversized icons using Expo's native image decoder and encoder.
- * Temporary thumbnails are removed immediately after their bytes are read.
-=======
  * The native decoder writes the downsized frame to expo-image's disk cache,
  * which is the only encode path it exposes; the temporary entry is removed once
  * its bytes are read.
->>>>>>> 0bf265e2ba
  */
 export async function downscaleProjectFavicon(
   image: { readonly url: string },

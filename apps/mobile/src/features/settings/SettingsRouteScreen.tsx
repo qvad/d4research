@@ -1,11 +1,5 @@
-<<<<<<< a40d32fdc0
-import { ScreenScrollView as ScrollView } from "../../components/ScreenScrollView";
-=======
 import { Toolbar } from "../../components/ui/Toolbar";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
-import { useAuth, useUser } from "@clerk/expo";
-import { useNavigation } from "@react-navigation/native";
->>>>>>> 0bf265e2ba
 import { Platform, View } from "react-native";
 import { deriveProjectGroupLabel } from "@d4research/client-runtime/state/project-grouping";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

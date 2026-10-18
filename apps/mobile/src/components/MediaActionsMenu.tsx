@@ -17,14 +17,7 @@ export function MediaActionsMenu(props: {
   const nativeAndroidMenu = props.inModal && Platform.OS === "android";
   const MediaMenu = nativeAndroidMenu ? MenuView : Menu;
   return (
-<<<<<<< a40d32fdc0
-    <Menu
-      accessible
-      accessibilityRole="button"
-      accessibilityLabel="Media actions"
-=======
     <MediaMenu
->>>>>>> 0bf265e2ba
       title={props.media.title}
       style={props.style}
       shouldOpenOnLongPress={props.children !== undefined}

@@ -1212,7 +1212,7 @@ describe("DesktopBackendManager", () => {
               }),
             ),
           ),
-          httpClientLayer: layerHttpClient(() => Effect.never),
+          layerHttpClient: layerHttpClient(() => Effect.never),
           onStateDirOwned: Deferred.succeed(refused, undefined).pipe(Effect.asVoid),
         });
         yield* instance.start;

@@ -12,11 +12,7 @@ import {
   type ProjectCloneSnapshot,
   type ProjectId,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useEffect, useRef } from "react";
-=======
 import { useEffect, useRef } from "react";
->>>>>>> 0bf265e2ba
 
 import { useNewThreadHandler } from "../hooks/useHandleNewThread";
 import { useRemoveClonedProject } from "../hooks/useRemoveClonedProject";

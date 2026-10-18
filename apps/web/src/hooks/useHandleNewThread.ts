@@ -3,7 +3,6 @@ import {
   scopeProjectRef,
   scopeThreadRef,
 } from "@d4research/client-runtime/environment";
-<<<<<<< a40d32fdc0
 import {
   DEFAULT_SERVER_SETTINGS,
   type ScopedProjectRef,
@@ -11,10 +10,6 @@ import {
 } from "@d4research/contracts";
 import { useParams, useRouter } from "@tanstack/react-router";
 import { useCallback, useMemo } from "react";
-=======
-import { DEFAULT_SERVER_SETTINGS, type ScopedProjectRef, type ThreadId } from "@d4research/contracts";
-import { useRouter } from "@tanstack/react-router";
->>>>>>> 0bf265e2ba
 import {
   composerDraftHasUserContent,
   markPromotedDraftThreadByRef,
@@ -30,14 +25,10 @@ import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
 } from "../logicalProject";
-<<<<<<< a40d32fdc0
 import {
   resolveNewThreadEnvMode,
   resolveProjectSettings,
 } from "@d4research/shared/projectSettings";
-=======
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@d4research/shared/projectSettings";
->>>>>>> 0bf265e2ba
 import {
   readProject,
   readProjects,
@@ -58,7 +49,6 @@ import { resolveThreadRouteTarget } from "../threadRoutes";
 import { useThreadRouteTarget } from "./useThreadRouteTarget";
 import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../uiStateStore";
 import { useClientSettings } from "./useSettings";
-import { useThreadRouteTarget } from "./useThreadRouteTarget";
 
 interface NewThreadWorkspaceOptions {
   branch?: string | null;

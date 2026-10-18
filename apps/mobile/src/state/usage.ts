@@ -1,17 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Multi-environment usage state.
- *
- * Every connected environment answers the same typed query; the client merges
- * the results. Raw transcripts never leave the machine that produced them.
- *
- * Mirror of `apps/web/src/state/usage.ts` over mobile's atom wiring; the merge
- * rules themselves live in `@d4research/shared/usageMerge`.
- *
- * @module state/usage
- */
-=======
->>>>>>> 0bf265e2ba
 import { useAtomValue } from "@effect/atom-react";
 import {
   AuthDiagnosticsReadScope,

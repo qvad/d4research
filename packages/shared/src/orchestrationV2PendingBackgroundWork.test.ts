@@ -1,13 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
-<<<<<<< a40d32fdc0
-import type { OrchestrationV2PendingBackgroundTask } from "@d4research/contracts";
-=======
 import {
   type OrchestrationV2PendingBackgroundTask,
   ProviderInstanceId,
   ProviderThreadId,
 } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,

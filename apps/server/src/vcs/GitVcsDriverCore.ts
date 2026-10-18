@@ -28,14 +28,10 @@ import {
   type ReviewDiffPreviewSource,
   type VcsRef,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
 import {
   dedupeRemoteBranchesWithLocalMatches,
   normalizeGitRemoteUrl,
 } from "@d4research/shared/git";
-=======
-import { dedupeRemoteBranchesWithLocalMatches, normalizeGitRemoteUrl } from "@d4research/shared/git";
->>>>>>> 0bf265e2ba
 import * as HostProcess from "@d4research/shared/HostProcess";
 import { compactTraceAttributes } from "@d4research/shared/observability";
 import { decodeJsonResult } from "@d4research/shared/schemaJson";

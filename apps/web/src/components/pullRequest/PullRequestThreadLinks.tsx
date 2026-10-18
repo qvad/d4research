@@ -1,16 +1,12 @@
 import { Tooltip, TooltipTrigger, TooltipPopup } from "../ui/tooltip";
 import { scopeThreadRef } from "@d4research/client-runtime/environment";
-<<<<<<< a40d32fdc0
+import { settlePromise, squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PullRequestRef,
   ScopedThreadRef,
   ThreadId,
 } from "@d4research/contracts";
-=======
-import { settlePromise, squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
-import type { EnvironmentId, PullRequestRef, ScopedThreadRef, ThreadId } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { CheckIcon, MessageSquareIcon } from "lucide-react";
 import { useState } from "react";
 import { threadPullRequestLinkMode } from "@d4research/client-runtime/thread-pull-request-compatibility";

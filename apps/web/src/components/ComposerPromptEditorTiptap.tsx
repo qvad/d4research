@@ -1,7 +1,4 @@
 import { formatProviderSkillDisplayName } from "@d4research/shared/inlineSkills";
-<<<<<<< a40d32fdc0
-import { Extension, InputRule, Node, wrappingInputRule, type JSONContent } from "@tiptap/core";
-=======
 import {
   Extension,
   findChildren,
@@ -10,7 +7,6 @@ import {
   wrappingInputRule,
   type JSONContent,
 } from "@tiptap/core";
->>>>>>> 0bf265e2ba
 import { ReactNodeViewRenderer, NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { type Node as ProseMirrorNode } from "@tiptap/pm/model";

@@ -1,15 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * The source control host definitions web and mobile ship, and the one lookup they use.
- *
- * Adding a host means writing its `@d4research/source-control-<host>` package with a
- * `./client/definition` entry and adding it here; clients then label, list, and check out its
- * change requests without further branches.
- *
- * @module client-runtime/sourceControlClients
- */
-=======
->>>>>>> 0bf265e2ba
 import * as AzureDevOps from "@d4research/source-control-azure-devops/client/definition";
 import * as Bitbucket from "@d4research/source-control-bitbucket/client/definition";
 import {

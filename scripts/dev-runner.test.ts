@@ -102,11 +102,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           "run",
           "--filter=@d4research/contracts",
           "--filter=@d4research/web",
-<<<<<<< a40d32fdc0
           "--filter=d4research",
-=======
-          "--filter=t3",
->>>>>>> 0bf265e2ba
           "--parallel",
           "dev",
         ]);

@@ -1,8 +1,5 @@
 import { type EnvironmentId, type ScopedProjectRef } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
 import type { EnvironmentServerConfig } from "@d4research/client-runtime/connection";
->>>>>>> 0bf265e2ba
 import { ThreadHoverCard, ThreadHoverCardPopup } from "./ThreadHoverCard";
 import { CollapsibleSectionHeader } from "./ui/collapsible-section-header";
 import { ThreadTerminalStatusButton } from "./ThreadStatusIndicators";
@@ -17,11 +14,8 @@ import { requestCustomSnooze } from "./CustomSnoozeDialog";
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import { resolveThreadCurrentPullRequestLink } from "@d4research/shared/threadPullRequests";
 import { useAtomValue } from "@effect/atom-react";
-<<<<<<< a40d32fdc0
-=======
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
->>>>>>> 0bf265e2ba
 import { replaceComposerContextReferences } from "@d4research/shared/composerContextReferences";
 import * as Schema from "effect/Schema";
 import {
@@ -70,10 +64,6 @@ import {
   type ScopedThreadRef,
   type ThreadId,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-=======
-
->>>>>>> 0bf265e2ba
 import type { TimestampFormat } from "@d4research/contracts/settings";
 import {
   AlarmClockIcon,
@@ -4592,13 +4582,6 @@ export default function Sidebar() {
                   </ComboboxTrigger>
                   <ComboboxPopup
                     align="start"
-<<<<<<< a40d32fdc0
-                    // Anchored to the search field, not the 28px trigger: the
-                    // popup opens under the field, is at least as it,
-                    // and grows to fit project names up to a cap, past which
-                    // the rows truncate.
-=======
->>>>>>> 0bf265e2ba
                     anchor={headerSearchRef}
                     className="max-w-[min(18rem,var(--available-width))] overflow-hidden"
                   >

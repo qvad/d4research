@@ -1,3 +1,4 @@
+import { getDesktopUpdateReleaseHistoryUrl } from "./desktopUpdate.logic";
 import { describe, expect, it } from "vite-plus/test";
 import type { DesktopUpdateActionResult, DesktopUpdateState } from "@d4research/contracts";
 
@@ -197,15 +198,12 @@ describe("desktop update UI helpers", () => {
     expect(getDesktopUpdateReleaseUrl("  ")).toBeNull();
   });
 
-<<<<<<< a40d32fdc0
-=======
   it("builds the release history URL", () => {
     expect(getDesktopUpdateReleaseHistoryUrl()).toBe(
       "https://github.com/dimaggi-ai/d4research/releases",
     );
   });
 
->>>>>>> 0bf265e2ba
   it("toasts only for actionable updater errors", () => {
     expect(
       shouldToastDesktopUpdateActionResult({

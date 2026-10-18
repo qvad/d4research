@@ -13,16 +13,12 @@ import type {
   PullRequestListEntry,
   PullRequestRef,
   PullRequestSummary,
-<<<<<<< a40d32fdc0
-} from "@d4research/contracts";
-=======
   ThreadPullRequestLink,
 } from "@d4research/contracts";
 import {
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
 } from "@d4research/shared/threadPullRequests";
->>>>>>> 0bf265e2ba
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useLayoutEffect } from "react";

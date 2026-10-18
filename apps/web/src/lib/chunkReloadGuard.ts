@@ -3,7 +3,6 @@
 // up the fresh index.html.
 const CHUNK_RELOAD_GUARD_KEY = "t3code:chunk-load-reloaded";
 
-<<<<<<< a40d32fdc0
 export function installChunkLoadRecovery(
   target: EventTarget = window,
   getStorage: () => Storage = () => window.sessionStorage,
@@ -21,8 +20,6 @@ export function installChunkLoadRecovery(
  * failure streak and returns whether it did, so the caller knows whether to
  * swallow the event or let the error surface through the normal paths.
  */
-=======
->>>>>>> 0bf265e2ba
 export function reloadOnceForChunkLoadError(
   getStorage: () => Storage = () => window.sessionStorage,
   reload: () => void = () => window.location.reload(),

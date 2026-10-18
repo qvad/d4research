@@ -6,11 +6,7 @@ import type {
 import { Image } from "expo-image";
 import { Linking, Pressable, View } from "react-native";
 import { getQuestionAnswerText } from "@d4research/client-runtime/work-log/user-input";
-<<<<<<< a40d32fdc0
-import { AppText as Text } from "../../components/AppText";
-=======
 import { AppText as Text } from "../../components/ui/AppText";
->>>>>>> 0bf265e2ba
 import { assetImageSource } from "../../lib/assetImageSource";
 import { useAssetUrl } from "../../state/assets";
 

@@ -4,12 +4,9 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
 import { expandHomePath } from "@d4research/provider-core/server/pathExpansion";
-<<<<<<< a40d32fdc0
-=======
 
 import * as ServerConfig from "./config.ts";
 import * as ServerSettings from "./serverSettings.ts";
->>>>>>> 0bf265e2ba
 
 /**
  * Null when the setting is not an absolute path on this machine, such as `D:\worktrees`

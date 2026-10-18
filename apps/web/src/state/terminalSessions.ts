@@ -14,10 +14,6 @@ import {
   type TerminalAttachInput,
   type TerminalSummary,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useMemo } from "react";
-=======
->>>>>>> 0bf265e2ba
 
 import { useEnvironmentQuery } from "./query";
 import { terminalEnvironment } from "./terminal";

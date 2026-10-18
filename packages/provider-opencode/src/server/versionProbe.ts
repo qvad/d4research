@@ -1,7 +1,3 @@
-<<<<<<< a40d32fdc0
-/** Detects whether an OpenCode instance runs 1.x or 2.x, so the driver can pick its runtime. */
-=======
->>>>>>> 0bf265e2ba
 import { parseSemver } from "@d4research/shared/semver";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";

@@ -1,11 +1,5 @@
 import type { ClientConnectionMethod, EnvironmentId } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
 import { dpopFailureMessage } from "../relay/errorPresentation.ts";
-=======
-import type { RelayProtectedError } from "@d4research/contracts/relay";
-import type { ManagedRelayClientError } from "../relay/managedRelay.ts";
-import { dpopFailureMessage, relayProtectedErrorMessage } from "../relay/errorPresentation.ts";
->>>>>>> 0bf265e2ba
 import type { RemoteEnvironmentAuthError } from "../authorization/remote.ts";
 import { NETWORK_BLOCKING_HINT } from "../errors/network.ts";
 import {

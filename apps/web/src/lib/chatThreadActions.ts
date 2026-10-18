@@ -1,24 +1,8 @@
-<<<<<<< a40d32fdc0
 import type { ComposerThreadDraftState } from "../composerDraftStore";
 import type { ModelSelection } from "@d4research/contracts";
 import { scopeProjectRef } from "@d4research/client-runtime/environment";
 import type { EnvironmentId, ProjectId, ScopedProjectRef } from "@d4research/contracts";
 import type { DraftThreadEnvMode } from "../composerDraftStore";
-=======
-import { scopeProjectRef } from "@d4research/client-runtime/environment";
-import type {
-  EnvironmentId,
-  ModelSelection,
-  ProjectId,
-  ScopedProjectRef,
-} from "@d4research/contracts";
-import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
-
-type ComposerModelSelectionState = Pick<
-  ComposerThreadDraftState,
-  "activeProvider" | "modelSelectionByProvider" | "modelSelectionExplicit"
->;
->>>>>>> 0bf265e2ba
 
 interface ThreadContextLike {
   environmentId: EnvironmentId;

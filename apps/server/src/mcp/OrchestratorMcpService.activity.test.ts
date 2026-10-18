@@ -436,15 +436,10 @@ it("readThread and sendToThread reach threads in other projects", async () => {
           getThreadShell: (threadId) =>
             Effect.succeed(
               threadId === foreignThreadId
-<<<<<<< a40d32fdc0
-                ? (foreignProjection(threadId).thread as OrchestrationV2ThreadShell)
-                : null,
-=======
                 ? (foreignProjection(threadId).thread as unknown as OrchestrationV2ThreadShell)
                 : threadId === parentThreadId
                   ? parentShell
                   : null,
->>>>>>> 0bf265e2ba
             ),
           getTimelinePage: (threadId) =>
             Effect.succeed({

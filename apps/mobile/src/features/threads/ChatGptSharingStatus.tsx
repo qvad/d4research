@@ -1,15 +1,8 @@
-<<<<<<< a40d32fdc0
-import type { ServerProvider } from "@d4research/contracts";
-import { CHATGPT_USAGE_URL, usesChatGptSharing } from "@d4research/shared/usageLimits";
-import { Alert, Linking, Pressable, View } from "react-native";
-import { AppText as Text } from "../../components/AppText";
-=======
 import * as Dialog from "../../components/ui/Dialog";
 import type { ServerProvider } from "@d4research/contracts";
 import { CHATGPT_USAGE_URL, usesChatGptSharing } from "@d4research/shared/usageLimits";
 import { Linking, Pressable, View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";
->>>>>>> 0bf265e2ba
 import { ProviderIcon } from "../../components/ProviderIcon";
 
 export function ChatGptSharingStatus({ provider }: { provider: ServerProvider | null }) {

@@ -72,9 +72,6 @@ const codexModelSelection = {
   model: "gpt-5.4",
 };
 
-<<<<<<< a40d32fdc0
-/** A released d4 V1 schema, copied before the V2 server first opens it. */
-=======
 /**
  * Slot 41 carries a site-local `ThreadSummaryTimeline` migration, matching
  * production databases where local builds recorded extra names under the shared
@@ -82,7 +79,6 @@ const codexModelSelection = {
  * id, so the cutover in this test applies 050, 051 and 052 on top of the
  * untouched copy — the same path the real upgrade takes.
  */
->>>>>>> 0bf265e2ba
 const seedV1Database = (fixturePath: string, workspace: string) =>
   Effect.scoped(
     Effect.gen(function* () {
@@ -884,7 +880,6 @@ describe("orchestration v2 legacy v1 cutover", () => {
             ),
           );
 
-<<<<<<< a40d32fdc0
           // The fork's released ledger is preserved while pending migrations
           // fill in the V2 schema. Divergent ledgers are refused by separate tests.
           assert.isFalse(
@@ -893,18 +888,6 @@ describe("orchestration v2 legacy v1 cutover", () => {
           assert.equal(firstBoot.migration41Name, "ProjectionThreadTurnUsage");
           assert.include(firstBoot.authSessionColumnNames, "client_surface");
           assert.include(firstBoot.authSessionColumnNames, "client_app_version");
-=======
-          const divergenceLog = boot1Logs.find((log) =>
-            String(log.message).includes("migration history diverges"),
-          );
-          assert.deepStrictEqual(divergenceLog?.annotations.divergent, [
-            "41:ThreadSummaryTimeline (this build: AuthSessionClientConnection)",
-          ]);
-          assert.equal(firstBoot.migration41Name, "ThreadSummaryTimeline");
-
-          assert.notInclude(firstBoot.authSessionColumnNames, "client_surface");
-          assert.notInclude(firstBoot.authSessionColumnNames, "client_app_version");
->>>>>>> 0bf265e2ba
 
           assert.equal(firstBoot.importRows.length, ALL_THREADS.length);
           const unhydratedRows = firstBoot.importRows.filter(
@@ -996,12 +979,8 @@ describe("orchestration v2 legacy v1 cutover", () => {
             ),
           );
 
-<<<<<<< a40d32fdc0
           // Restart retains the same compatible migration history.
           assert.isFalse(
-=======
-          assert.isTrue(
->>>>>>> 0bf265e2ba
             boot2Logs.some((log) => String(log.message).includes("migration history diverges")),
           );
         }).pipe(Effect.provide(NodeServices.layer)),

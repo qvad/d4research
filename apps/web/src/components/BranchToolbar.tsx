@@ -539,12 +539,6 @@ function useLabelsOverflow(element: HTMLDivElement | null): boolean {
     [],
   );
 
-<<<<<<< a40d32fdc0
-  // Label widths can change without the strip box moving (font family or
-  // size preferences), so re-measure on every render as on resize
-  // and font loads.
-=======
->>>>>>> 0bf265e2ba
   useLayoutEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- The label mode comes from measuring the committed DOM, which render cannot read.
     measure();

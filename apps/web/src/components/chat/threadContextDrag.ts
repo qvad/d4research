@@ -1,18 +1,5 @@
-<<<<<<< a40d32fdc0
-import type { ScopedThreadRef } from "@d4research/contracts";
-import { useSyncExternalStore } from "react";
-
-/**
- * Dragging a sidebar thread past the list edge turns the sort gesture into a context drop.
- * The composer form marks itself as the target; the sidebar hit-tests the pointer against it
- * and hands over the dragged thread refs through a DOM event, so neither side imports the
- * other. Ghost position lives here rather than in Sidebar state so pointer moves only
- * re-render the ghost.
- */
-=======
 import type { EnvironmentId, ScopedThreadRef } from "@d4research/contracts";
 import { type RefObject, useEffect, useEffectEvent, useSyncExternalStore } from "react";
->>>>>>> 0bf265e2ba
 
 export const THREAD_CONTEXT_DROP_EVENT = "t3-thread-context-drop";
 

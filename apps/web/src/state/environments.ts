@@ -4,10 +4,6 @@ import {
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
 } from "@d4research/client-runtime/connection";
-<<<<<<< a40d32fdc0
-=======
-import { Discovery } from "@d4research/client-runtime/relay";
->>>>>>> 0bf265e2ba
 import type { EnvironmentId } from "@d4research/contracts";
 import * as Option from "effect/Option";
 

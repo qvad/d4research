@@ -4,11 +4,7 @@ import { makeTurnCommandMetadata } from "../../lib/commandMetadata";
 import { buildProjectThreadStartTurnInput } from "../../lib/projectThreadStartTurn";
 import { useWorktreeSetup } from "./use-worktree-setup";
 import { worktreeSetupAgentStarted } from "@d4research/client-runtime/worktree-setup";
-<<<<<<< a40d32fdc0
-import { ScreenHeader } from "../../components/ScreenHeader";
-=======
 import { AppBar } from "../../components/ui/AppBar";
->>>>>>> 0bf265e2ba
 import {
   StackActions,
   useFocusEffect,
@@ -31,11 +27,7 @@ import {
   projectScriptRuntimeEnv,
   resolveProjectScripts,
 } from "@d4research/shared/projectScripts";
-<<<<<<< a40d32fdc0
-import { Alert, Platform, ScrollView, View } from "react-native";
-=======
 import { Platform, ScrollView, View } from "react-native";
->>>>>>> 0bf265e2ba
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useConnectionsReady } from "../../state/workspace";
 import { useEnvironmentShellReadiness } from "../../state/shell";

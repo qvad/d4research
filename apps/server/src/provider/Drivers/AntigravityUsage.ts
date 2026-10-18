@@ -1,17 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * AntigravityUsage - Antigravity's usage history as a usage source.
- *
- * Antigravity keeps conversations in SQLite databases under its data
- * directories and each instance's profile. Parsed databases stay in memory
- * while a database and its WAL keep the same `(size, mtime, ctime)`, so a
- * warm scan decodes only what changed.
- *
- * @module provider/Drivers/AntigravityUsage
- */
-
-=======
->>>>>>> 0bf265e2ba
 import { type AntigravitySettings, UsageReadError } from "@d4research/contracts";
 import { expandHomePath } from "@d4research/provider-core/server/pathExpansion";
 import * as ProviderHost from "@d4research/provider-core/server/ProviderHost";

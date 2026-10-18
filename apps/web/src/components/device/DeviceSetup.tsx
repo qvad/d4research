@@ -3,11 +3,7 @@ import type { DevicePlatform, DeviceServiceState, EnvironmentId } from "@d4resea
 import { Check } from "lucide-react";
 import { Check as CheckGlyph, CircleAlert } from "lucide";
 import { AuthSettingsWriteScope } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useState } from "react";
-=======
 import { useEffect, useState } from "react";
->>>>>>> 0bf265e2ba
 
 import { Button } from "~/components/ui/button";
 import { DialogClose } from "~/components/ui/dialog";

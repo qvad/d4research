@@ -13,14 +13,10 @@ import {
   decodeComposerContextFragment,
   encodeComposerContextFragment,
 } from "@d4research/shared/composerContextClipboard";
-<<<<<<< a40d32fdc0
 import {
   executeAtomQuery,
   squashAtomCommandFailure,
 } from "@d4research/client-runtime/state/runtime";
-=======
-import { executeAtomQuery, squashAtomCommandFailure } from "@d4research/client-runtime/state/runtime";
->>>>>>> 0bf265e2ba
 import { resolveAssetUrl } from "@d4research/client-runtime/state/assets";
 import * as Option from "effect/Option";
 import { appAtomRegistry } from "../state/atom-registry";

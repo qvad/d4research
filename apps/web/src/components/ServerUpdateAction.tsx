@@ -350,24 +350,6 @@ export function OutdatedServerUpdateAction({
   const handleUpdate = async () => {
     if (pendingUpdateEnvironmentIds.has(environmentId)) return;
     pendingUpdateEnvironmentIds.add(environmentId);
-<<<<<<< a40d32fdc0
-    try {
-      const result = await update({
-        environmentId,
-        input: { targetVersion },
-        ...(fromVersion === undefined ? {} : { fromVersion }),
-      });
-      if (result._tag === "Failure") {
-        if (isAtomCommandInterrupted(result)) return;
-        throw squashAtomCommandFailure(result);
-      }
-      toastManager.add({
-        type: "success",
-        title: `${serverLabel} updated`,
-        description: `Reconnected on d4research@${result.value.targetVersion}.`,
-      });
-    } catch (error) {
-=======
     const result = await update({
       environmentId,
       input: { targetVersion },
@@ -376,7 +358,6 @@ export function OutdatedServerUpdateAction({
     pendingUpdateEnvironmentIds.delete(environmentId);
     if (result._tag === "Failure") {
       if (isAtomCommandInterrupted(result)) return;
->>>>>>> 0bf265e2ba
       toastManager.add({
         type: "error",
         title: `${serverLabel} update failed`,

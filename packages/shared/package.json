@@ -508,10 +508,6 @@
     "@d4research/contracts": "workspace:*",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
-<<<<<<< a40d32fdc0
-=======
-    "@d4research/contracts": "workspace:*",
->>>>>>> 0bf265e2ba
     "effect": "catalog:",
     "jose": "catalog:",
     "mdast-util-directive": "catalog:",

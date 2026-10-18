@@ -69,9 +69,6 @@ it("context file carries every path the playbook depends on", () => {
   assert.include(context, "/home/u/.t3/userdata/secrets");
   assert.include(context, "/home/u/.t3/source");
   assert.include(context, "npx d4research triage");
-<<<<<<< a40d32fdc0
-  assert.include(context, "v0.0.33");
-=======
 });
 
 it("context file labels the CLI version as the CLI's, not the user's build", () => {
@@ -103,5 +100,4 @@ it("context file labels the CLI version as the CLI's, not the user's build", () 
   assert.notInclude(context, "Release tag");
   assert.include(context, "- Triage CLI version: 0.0.42 (");
   assert.include(context, "version 0.0.43-nightly.20260923.2173");
->>>>>>> 0bf265e2ba
 });

@@ -8,11 +8,7 @@ import type {
 } from "@pierre/diffs";
 import type { CodeViewHandle } from "@pierre/diffs/react";
 import type { ScopedThreadRef } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
-import { useCallback, useMemo, useState, type ReactNode, type Ref } from "react";
-=======
 import { useState, type ReactNode, type Ref } from "react";
->>>>>>> 0bf265e2ba
 
 import { type DraftId, useComposerDraftStore } from "~/composerDraftStore";
 import { fnv1a32, resolveFileDiffPath } from "~/lib/diffRendering";
@@ -81,6 +77,7 @@ interface AnnotatableCodeViewProps {
     fileDiff: FileDiffMetadata;
     filePath: string;
     fileKey: string;
+    fileVersion?: number;
     collapsed: boolean;
   }>;
   sectionId: string;
@@ -136,61 +133,6 @@ export function AnnotatableCodeView({
   } | null>(null);
   const [draftText, setDraftText] = useState("");
 
-<<<<<<< a40d32fdc0
-  const filesByKey = useMemo(() => new Map(files.map((file) => [file.fileKey, file])), [files]);
-  const items = useMemo<CodeViewDiffItem<DiffCommentAnnotationGroup>[]>(
-    () =>
-      files.map(({ fileDiff, filePath, fileKey, collapsed }) => {
-        const persisted = reviewComments
-          .filter(
-            (comment) =>
-              comment.sectionId === sectionId &&
-              comment.filePath === filePath &&
-              (comment.fenceLanguage ?? "diff") === "diff",
-          )
-          .reduce<DiffCommentLineAnnotation[]>((annotations, comment) => {
-            const range = restoreDiffReviewCommentRange(fileDiff, comment);
-            if (!range) return annotations;
-            return appendAnnotationEntry(annotations, range, {
-              id: comment.id,
-              kind: "comment",
-              range,
-              rangeLabel: comment.rangeLabel,
-              text: comment.text,
-            });
-          }, []);
-        const annotations =
-          draft?.fileKey === fileKey ? [...persisted, draft.annotation] : persisted;
-        return {
-          id: fileKey,
-          type: "diff",
-          fileDiff,
-          annotations,
-          collapsed,
-          version: fnv1a32(
-            `${collapsed ? "1" : "0"}:${annotations
-              .flatMap((annotation) =>
-                annotation.metadata.entries.map(
-                  (entry) => `${entry.id}:${entry.rangeLabel}:${entry.text}`,
-                ),
-              )
-              .join(":")}`,
-          ),
-        };
-      }),
-    [draft, files, reviewComments, sectionId],
-  );
-
-  const removeEntry = useCallback(
-    (entryId: string) => {
-      setSelectedLines(null);
-      if (draft?.annotation.metadata.entries.some((entry) => entry.id === entryId)) {
-        setDraft(null);
-        setDraftText("");
-      } else {
-        removeReviewComment(composerDraftTarget, entryId);
-      }
-=======
   const filesByKey = new Map(files.map((file) => [file.fileKey, file]));
   const items: CodeViewDiffItem<DiffCommentAnnotationGroup>[] = files.map(
     ({ fileDiff, filePath, fileKey, fileVersion, collapsed }) => {
@@ -229,7 +171,6 @@ export function AnnotatableCodeView({
             .join(":")}`,
         ),
       };
->>>>>>> 0bf265e2ba
     },
   );
 

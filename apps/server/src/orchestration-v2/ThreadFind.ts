@@ -7,14 +7,10 @@ import {
   ThreadId,
   TurnItemId,
 } from "@d4research/contracts";
-<<<<<<< a40d32fdc0
 import {
   searchableMessageSegments,
   searchablePlanSegments,
 } from "@d4research/shared/threadFindText";
-=======
-import { searchableMessageSegments, searchablePlanSegments } from "@d4research/shared/threadFindText";
->>>>>>> 0bf265e2ba
 import { countThreadSearchOccurrences } from "@d4research/shared/threadSearch";
 import * as Cache from "effect/Cache";
 import * as Data from "effect/Data";

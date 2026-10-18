@@ -41,22 +41,15 @@ export type SettingsSearchScope =
   | "connections";
 
 export interface SettingsSearchItem {
-<<<<<<< a40d32fdc0
-=======
   readonly id: string;
   readonly title: string;
   readonly to: SettingsPath;
   readonly targetId?: string;
   readonly searchTerms?: ReadonlyArray<string>;
->>>>>>> 0bf265e2ba
   readonly scope?: SettingsSearchScope;
   readonly desktopOnly?: boolean;
   readonly macOnly?: boolean;
   readonly windowsOnly?: boolean;
-<<<<<<< a40d32fdc0
-  // The release channel can only change in the desktop app.
-=======
->>>>>>> 0bf265e2ba
   readonly releaseChannelOnly?: boolean;
   readonly cloudOnly?: boolean;
   readonly environmentOnly?: boolean;
@@ -64,21 +57,12 @@ export interface SettingsSearchItem {
   readonly macProviderSettingsOnly?: boolean;
   readonly localBackendManagementOnly?: boolean;
   readonly wslAvailableOnly?: boolean;
-<<<<<<< a40d32fdc0
   /**
    * Sorts after every other match. Keybinding commands mirror rows on other
    * surfaces, so "model" must still lead with Default model, not Model Picker.
    */
-=======
-  readonly managedTunnelOnly?: boolean;
->>>>>>> 0bf265e2ba
   readonly secondary?: boolean;
   readonly requiresThreadAutoSettlement?: boolean;
-  readonly searchTerms?: ReadonlyArray<string>;
-  readonly id: string;
-  readonly title: string;
-  readonly to: SettingsPath;
-  readonly targetId?: string;
 }
 
 export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
@@ -142,15 +126,6 @@ const SOURCE_CONTROL_HOST_SEARCH_ITEMS = sourceControlClients.definitions.flatMa
     : [],
 );
 
-<<<<<<< a40d32fdc0
-/**
- * Every searchable setting, in result order. This catalog is the single
- * source of truth for anchor ids and visible titles: panels render both via
- * `searchableSetting`, so a retitle (or, later, a translation pass) happens
- * here once instead of separately in the panel and the index.
- */
-=======
->>>>>>> 0bf265e2ba
 export const SETTINGS_SEARCH_ITEMS = [
   {
     id: "storage-worktree-keep-when",
@@ -555,29 +530,6 @@ export const SETTINGS_SEARCH_ITEMS = [
     desktopOnly: true,
   },
   {
-<<<<<<< a40d32fdc0
-=======
-    id: "mobile-app",
-    title: "Mobile app",
-    to: "/settings/general",
-    searchTerms: ["phone tablet iPhone iPad iOS Android App Store Google Play QR"],
-  },
-  {
-    id: "privacy-policy",
-    title: "Privacy policy",
-    to: "/settings/general",
-    searchTerms: ["telemetry analytics usage data tracking legal opt out"],
-  },
-  {
-    id: "telemetry-export",
-    title: "OpenTelemetry export",
-    to: "/settings/diagnostics",
-    targetId: "telemetry-export",
-    scope: "environment",
-    searchTerms: ["OTel OTLP telemetry export endpoints logs traces metrics Grafana"],
-  },
-  {
->>>>>>> 0bf265e2ba
     id: "diagnostics",
     title: "Diagnostics",
     to: "/settings/general",

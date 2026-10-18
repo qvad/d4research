@@ -1,7 +1,3 @@
-<<<<<<< a40d32fdc0
-=======
-import type { ScopedThreadRef } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
 import { X } from "lucide-react";
 
 import { isValidHistoryTimestamp, type BrowserHistoryEntry } from "~/browserHistoryStore";

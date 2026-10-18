@@ -1,13 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * A `ProviderHost.ProviderHost` for driver and adapter tests. Its directories live in a
- * scoped temp directory, settings are fixed, and background work always runs
- * unless the test says otherwise.
- *
- * @module provider-testing/TestProviderHost
- */
-=======
->>>>>>> 0bf265e2ba
 import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@d4research/contracts";
 import * as ProviderHost from "@d4research/provider-core/server/ProviderHost";
 import * as Context from "effect/Context";

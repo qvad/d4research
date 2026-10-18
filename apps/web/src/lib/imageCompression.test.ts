@@ -22,16 +22,6 @@ const mocks = vi.hoisted(() => ({
 vi.mock("heic-to/csp", () => ({
   heicTo: mocks.heicTo,
 }));
-<<<<<<< a40d32fdc0
-/**
- * jsdom has no real canvas/codec, so the re-encode path is exercised with
- * stubbed `createImageBitmap` + `OffscreenCanvas`. The encoder stub returns a
- * payload whose size scales with quality, mirroring how a real JPEG encoder
- * shrinks as quality drops — enough to verify the ladder logic and budget
- * enforcement without pulling in a native canvas.
- */
-=======
->>>>>>> 0bf265e2ba
 
 const originalCreateImageBitmap = globalThis.createImageBitmap;
 const originalOffscreenCanvas = globalThis.OffscreenCanvas;
@@ -99,13 +89,6 @@ function makeHeicFile(options?: {
   );
 }
 
-<<<<<<< a40d32fdc0
-/**
- * Installs a fake bitmap + canvas whose encoded size follows `sizeForQuality`.
- * A different blob type for WebP requests models a browser without WebP encoding.
- */
-=======
->>>>>>> 0bf265e2ba
 function stubCanvasPipeline(
   sizeForQuality: (quality: number) => number,
   options?: { supportsWebp?: boolean; htmlCanvas?: boolean },
@@ -330,17 +313,11 @@ describe("compressImageForStash", () => {
 
       const result = await compressImageForStash(makeFile(9_000_000));
 
-<<<<<<< a40d32fdc0
       expect(result).toEqual({ ok: false, reason: "too-large" });
       // The bitmap must still be released on the give-up path.
       expect(close).toHaveBeenCalled();
     },
   );
-=======
-    expect(result).toEqual({ ok: false, reason: "too-large" });
-    expect(close).toHaveBeenCalled();
-  });
->>>>>>> 0bf265e2ba
 
   it("reports too-large for an oversized image when the browser cannot re-encode", async () => {
     vi.stubGlobal("createImageBitmap", undefined);

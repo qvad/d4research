@@ -18,12 +18,7 @@ import {
   shouldBundleCliDependency,
 } from "./cli-external-packages.ts";
 
-<<<<<<< a40d32fdc0
-// Only the field this test cares about; decoding ignores everything else.
-// optionalDependencies matter as dependencies here: every native family
-=======
 // optionalDependencies matter as much as dependencies here: every native family
->>>>>>> 0bf265e2ba
 // in the list declares its actual platform bindings there (ffi-rs -> @yuuang/*,
 // fff-node -> @ff-labs/fff-bin-*), so reading only `dependencies` would check
 // nothing for exactly those packages.

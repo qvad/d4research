@@ -1,9 +1,5 @@
-<<<<<<< a40d32fdc0
 // @ts-nocheck
-import { AuthAdministrativeScopes } from "@d4research/contracts";
-=======
-import { AuthStandardClientScopes } from "@d4research/contracts";
->>>>>>> 0bf265e2ba
+import { AuthAdministrativeScopes, AuthStandardClientScopes } from "@d4research/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -85,11 +81,11 @@ it.layer(NodeServices.layer)("EnvironmentAuth administrative operations", (it) =
       const listedAfterRevoke = yield* environmentAuth.listSessions();
 
       expect(issued.method).toBe("bearer-access-token");
-      expect(issued.scopes).toEqual(AuthStandardClientScopes);
+      expect(issued.scopes).toEqual(AuthAdministrativeScopes);
       expect(issued.client.deviceType).toBe("bot");
       expect(issued.client.label).toBe("deploy-bot");
       expect(verified.sessionId).toBe(issued.sessionId);
-      expect(verified.scopes).toEqual(AuthStandardClientScopes);
+      expect(verified.scopes).toEqual(AuthAdministrativeScopes);
       expect(verified.method).toBe("bearer-access-token");
       expect(listedBeforeRevoke).toHaveLength(1);
       expect(listedBeforeRevoke[0]?.sessionId).toBe(issued.sessionId);

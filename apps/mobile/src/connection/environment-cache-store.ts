@@ -3,10 +3,7 @@ import {
   ORCHESTRATION_THREAD_CACHE_SCHEMA_VERSION,
   StoredOrchestrationThreadSnapshot,
   Persistence,
-<<<<<<< a40d32fdc0
-=======
   makeStoredShellSnapshotEncoder,
->>>>>>> 0bf265e2ba
 } from "@d4research/client-runtime/platform";
 import { type EnvironmentId, ServerConfig, VcsListRefsResult } from "@d4research/contracts";
 import * as Effect from "effect/Effect";

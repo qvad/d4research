@@ -4,11 +4,7 @@ import {
   type SnapShotShortcut,
 } from "@d4research/contracts";
 import { parseKeybindingShortcut } from "@d4research/shared/keybindings";
-<<<<<<< a40d32fdc0
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-=======
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
->>>>>>> 0bf265e2ba
 import { getDesktopSnapShotBridge } from "../../lib/desktopSnapShot";
 import {
   formatSnapShotShortcutLabel,

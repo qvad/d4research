@@ -1,15 +1,3 @@
-<<<<<<< a40d32fdc0
-/**
- * Guide runs this tab is waiting on, so the reader can leave and hear when one is done, and where
- * the reader is in each guide.
- *
- * A run takes minutes and finishes on the server. `PullRequestGuideRunCoordinator` watches every
- * run listed here, wherever the reader is in the app, and says when it ends. Progress is shared so
- * a guide opened beside a new thread picks up at the same stop. Not persisted: a reload forgets
- * both, and the guide is still there when the reader comes back.
- */
-=======
->>>>>>> 0bf265e2ba
 import type { EnvironmentId, PullRequestRef } from "@d4research/contracts";
 import { create } from "zustand";
 

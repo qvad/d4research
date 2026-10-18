@@ -1,13 +1,4 @@
 // @effect-diagnostics preferSchemaOverJson:off - JSON string literals embed paths safely into generated JavaScript.
-<<<<<<< a40d32fdc0
-/**
- * A directory holding an `agent-device` launcher that runs the pinned install
- * with a Node runtime. Prepended to provider subprocess PATHs so the agent
- * types `agent-device …` and gets the version the injected instructions were
- * written for, regardless of what is or is not globally installed.
- */
-=======
->>>>>>> 0bf265e2ba
 import * as HostProcess from "@d4research/shared/HostProcess";
 import { resolveNodeExecutable } from "@d4research/shared/nodeRuntime";
 import * as Effect from "effect/Effect";

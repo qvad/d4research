@@ -1,3 +1,4 @@
+import { MaterialListRow } from "../../components/MaterialListRow";
 import * as Dialog from "../../components/ui/Dialog";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { NavigationRow } from "../../components/ui/NavigationRow";
@@ -8,11 +9,7 @@ import {
   useNavigation,
   type StaticScreenProps,
 } from "@react-navigation/native";
-<<<<<<< a40d32fdc0
-import { SymbolView } from "../../components/AppSymbol";
-=======
 import { SymbolView } from "../../components/ui/AppSymbol";
->>>>>>> 0bf265e2ba
 import { availableScratchWorkspaceRoot } from "@d4research/client-runtime/operations/projects";
 import { isScratchProject } from "@d4research/client-runtime/state/projects";
 import {
@@ -477,7 +474,6 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                 );
                 if (Platform.OS === "android") {
                   return (
-<<<<<<< a40d32fdc0
                     <View key={scope.key}>
                       <MaterialListRow
                         className="bg-grouped-card"
@@ -532,32 +528,6 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                           ))
                         : null}
                     </View>
-=======
-                    <NavigationRow
-                      className="bg-grouped-card"
-                      key={scope.key}
-                      title={scope.title}
-                      subtitle={
-                        hasMultipleProjects
-                          ? `${scope.projects.length} workspaces`
-                          : selectionTarget.workspaceRoot
-                      }
-                      subtitleNumberOfLines={1}
-                      subtitleEllipsizeMode="middle"
-                      disabled={reservedDestinationProject !== null}
-                      onPress={() => void selectProject(selectionTarget)}
-                      leading={
-                        <ProjectFavicon
-                          environmentId={scope.representative.environmentId}
-                          faviconPath={scope.representative.faviconPath}
-                          projectIcon={scope.representative.projectIcon}
-                          size={24}
-                          projectTitle={scope.title}
-                          workspaceRoot={scope.representative.workspaceRoot}
-                        />
-                      }
-                    />
->>>>>>> 0bf265e2ba
                   );
                 }
                 return (

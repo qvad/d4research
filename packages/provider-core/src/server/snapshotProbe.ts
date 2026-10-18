@@ -194,7 +194,6 @@ export function parseGenericCliVersion(output: string): string | null {
   return match?.[1] ?? null;
 }
 
-<<<<<<< a40d32fdc0
 const BRAND_CASING: Record<string, string> = {
   glm: "GLM",
   gpt: "GPT",
@@ -222,8 +221,6 @@ function humanizeModelSlug(slug: string): string {
  * built-in instead (for example `{ "slug": "gpt-5.5", "name": "GPT" }` in
  * `settings.json`); other fields on such an entry are ignored.
  */
-=======
->>>>>>> 0bf265e2ba
 export function providerModelsFromSettings(
   builtInModels: ReadonlyArray<ServerProviderModel>,
   customModels: ReadonlyArray<CustomModelSetting>,
