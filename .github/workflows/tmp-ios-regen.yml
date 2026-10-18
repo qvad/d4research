@@ -1,0 +1,67 @@
+name: Temporary iOS project regeneration
+
+# One-off: regenerate the committed native project after the upstream merge and prove it archives.
+on:
+  push:
+    branches: ["tmp/ios-regen"]
+
+jobs:
+  project:
+    runs-on: macos-26
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      APP_VARIANT: production
+      EXPO_NO_GIT_STATUS: "1"
+      RCT_USE_PREBUILT_RNCORE: "0"
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1
+        with:
+          node-version-file: package.json
+          cache: true
+          run-install: |
+            args:
+              - --filter=@d4research/mobile...
+
+      - name: Regenerate native project
+        working-directory: apps/mobile
+        run: |
+          env -u T3CODE_IOS_BUNDLE_ID -u T3CODE_IOS_PERSONAL_TEAM \
+            node_modules/.bin/expo prebuild --clean --platform ios --no-install
+          git restore ios/ci_scripts
+          cd ios && pod install
+
+      - name: Export generated files
+        run: |
+          git status --short apps/mobile/ios
+          tar -czf ios-project.tgz --exclude=Pods --exclude=build --exclude=.xcode.env.local -C apps/mobile ios
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-project
+          path: ios-project.tgz
+
+      - name: Archive without signing
+        working-directory: apps/mobile/ios
+        run: |
+          log="$RUNNER_TEMP/xcodebuild.log"
+          status=0
+          xcodebuild archive -workspace d4research.xcworkspace -scheme d4research -configuration Release \
+            -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/app.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            > "$log" 2>&1 || status=$?
+          grep -E '(error:|\*\* ARCHIVE)' "$log" | tail -100 || true
+          ls "$RUNNER_TEMP/app.xcarchive/Products/Applications/d4research.app/PlugIns" || true
+          exit "$status"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xcodebuild-log
+          path: ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore
