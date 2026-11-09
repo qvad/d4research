@@ -45,7 +45,7 @@ import { useD4AgentState } from "./useD4AgentState";
 import { buildModelOptions, groupByProvider } from "../../lib/modelOptions";
 import { ModelRow } from "../threads/ThreadSettingsRows";
 import { AppBar } from "../../components/ui/AppBar";
-import { ComposerEditor } from "../../components/ComposerEditor";
+import { ComposerEditor, type ComposerEditorSelection } from "../../components/ComposerEditor";
 import {
   ComposerActionButton,
   ComposerInlineControl,
@@ -53,6 +53,15 @@ import {
   ComposerToolbarScroller,
 } from "../../components/ComposerToolbar";
 import { ComposerSurface } from "../threads/ThreadComposer";
+import {
+  ComposerDictationCancelAction,
+  ComposerDictationPrimaryAction,
+  ComposerDictationStartAction,
+  ComposerDictationStatus,
+  ComposerDictationToolbar,
+} from "../voice-input/ComposerDictationControl";
+import { useVoiceInputController } from "../voice-input/useVoiceInputController";
+import { resolveVoiceComposerPresentation } from "../voice-input/voiceInputPresentation";
 
 const isD4AgentError = Schema.is(D4AgentError);
 
@@ -197,6 +206,16 @@ export function D4AgentChat({
   const allowed = useAtomValue(serverEnvironment.sendD4AgentMessage.permissionAtom(environmentId));
   const linkTo = useLinkTo();
   const [text, setText] = useState("");
+  // Dictation reads and watches the draft outside React's render cycle.
+  const draft = useRef({ text: "", listeners: new Set<() => void>() });
+  const changeText = (next: string) => {
+    const bounded = next.slice(0, 16000);
+    draft.current.text = bounded;
+    setText(bounded);
+    for (const listener of draft.current.listeners) listener();
+    return bounded;
+  };
+  const [selection, setSelection] = useState<ComposerEditorSelection>({ start: 0, end: 0 });
   // undefined follows the saved default; null explicitly means manager-only conversation.
   const [taskSelectionOverride, setTaskSelectionOverride] = useState<
     ModelSelection | null | undefined
@@ -217,6 +236,28 @@ export function D4AgentChat({
   });
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const voiceInput = useVoiceInputController({
+    ownerKey: `nia:${environmentId}`,
+    label: "Nia",
+    readDraftMessage: () => draft.current.text,
+    subscribeToDraftChanges: (onChange) => {
+      draft.current.listeners.add(onChange);
+      return () => {
+        draft.current.listeners.delete(onChange);
+      };
+    },
+    selection,
+    disabled: !enabled || !allowed || sending,
+    onChangeDraftMessage: (value) => {
+      if (changeText(value).trim()) bindDraft();
+    },
+    onChangeSelection: setSelection,
+  });
+  const voicePresentation = resolveVoiceComposerPresentation(
+    voiceInput.state,
+    voiceInput.elapsedSeconds,
+  );
+  const showsDictation = voicePresentation.statusLabel !== null;
   const taskSelection =
     taskSelectionOverride === undefined
       ? (config?.settings.d4Agent.taskModelSelection ?? null)
@@ -225,7 +266,8 @@ export function D4AgentChat({
   const conversation = useRef<ComponentRef<typeof ScrollView>>(null);
   const followConversation = useRef(true);
   const submit = async () => {
-    if (sending || !enabled || !allowed || !text.trim() || moved) return;
+    if (sending || !enabled || !allowed || !text.trim() || moved || voiceInput.blocksSubmission)
+      return;
     const submitted = text;
     const target = origin ?? agentDraftOrigin(state);
     setSending(true);
@@ -253,7 +295,7 @@ export function D4AgentChat({
       // The resend must carry the current context and session, not the ones that went stale.
       if (stale) refresh();
     } else {
-      setText((current) => (current === submitted ? "" : current));
+      if (draft.current.text === submitted) changeText("");
       setTaskSelectionOverride(undefined);
       refresh();
     }
@@ -392,7 +434,7 @@ export function D4AgentChat({
                 accessibilityRole="button"
                 className="px-3 py-3"
                 onPress={() => {
-                  setText((current) => insertAgentMention(current, mention));
+                  changeText(insertAgentMention(draft.current.text, mention));
                   bindDraft();
                 }}
               >
@@ -417,49 +459,82 @@ export function D4AgentChat({
               // The native iOS editor has no intrinsic height; unsized it collapses to zero and cannot be tapped.
               style={{ minHeight: 64 }}
               value={text}
-              editable={enabled && allowed && !sending}
+              editable={enabled && allowed && !sending && !voiceInput.freezesEditor}
               onChangeText={(value) => {
-                const bounded = value.slice(0, 16000);
-                setText(bounded);
-                if (bounded.trim()) bindDraft();
+                if (changeText(value).trim()) bindDraft();
               }}
+              onSelectionChange={setSelection}
               onSubmit={() => void submit()}
             />
           </View>
-          <ComposerToolbarRow paddingBottom={4} paddingTop={2}>
-            <ComposerToolbarScroller>
-              <ComposerInlineControl
-                accessibilityLabel="Nia task model"
-                disabled={sending}
-                emphasized
-                icon="brain"
-                label={
-                  taskSelection
-                    ? `${taskSelection.instanceId} · ${taskSelection.model}`
-                    : "No task model"
-                }
-                onPress={() => setTaskPickerOpen(true)}
-              />
-              {taskSelection ? (
-                <ComposerInlineControl
-                  disabled={sending}
-                  label="No task model"
-                  onPress={() => {
-                    setTaskSelectionOverride(null);
-                    bindDraft();
-                  }}
-                  showChevron={false}
+          {showsDictation ? (
+            <ComposerDictationToolbar showsDictation>
+              <ComposerToolbarRow paddingBottom={4} paddingTop={2} style={{ gap: 0 }}>
+                <ComposerDictationCancelAction
+                  presentation={voicePresentation}
+                  onCancel={voiceInput.cancel}
                 />
-              ) : null}
-            </ComposerToolbarScroller>
-            <ComposerActionButton
-              accessibilityLabel={sending ? "Sending" : "Send"}
-              disabled={!enabled || !allowed || sending || !text.trim() || moved !== null}
-              icon="arrow.up"
-              onPress={() => void submit()}
-              variant="primary"
-            />
-          </ComposerToolbarRow>
+                <ComposerDictationStatus
+                  audioLevels={voiceInput.audioLevels}
+                  elapsedSeconds={voiceInput.elapsedSeconds}
+                  phase={voiceInput.state.phase}
+                  presentation={voicePresentation}
+                  onDismissError={voiceInput.cancel}
+                />
+                <ComposerDictationPrimaryAction
+                  state={voiceInput.state}
+                  presentation={voicePresentation}
+                  isAvailable={voiceInput.isAvailable}
+                  disabled={!enabled || !allowed || sending}
+                  onStart={voiceInput.start}
+                  onConfirm={voiceInput.stop}
+                  onCancel={voiceInput.cancel}
+                />
+              </ComposerToolbarRow>
+            </ComposerDictationToolbar>
+          ) : (
+            <ComposerToolbarRow paddingBottom={4} paddingTop={2}>
+              <ComposerToolbarScroller>
+                <ComposerInlineControl
+                  accessibilityLabel="Nia task model"
+                  disabled={sending}
+                  emphasized
+                  icon="brain"
+                  label={
+                    taskSelection
+                      ? `${taskSelection.instanceId} · ${taskSelection.model}`
+                      : "No task model"
+                  }
+                  onPress={() => setTaskPickerOpen(true)}
+                />
+                {taskSelection ? (
+                  <ComposerInlineControl
+                    disabled={sending}
+                    label="No task model"
+                    onPress={() => {
+                      setTaskSelectionOverride(null);
+                      bindDraft();
+                    }}
+                    showChevron={false}
+                  />
+                ) : null}
+              </ComposerToolbarScroller>
+              <ComposerDictationStartAction
+                state={voiceInput.state}
+                isAvailable={voiceInput.isAvailable}
+                disabled={!enabled || !allowed || sending}
+                onStart={voiceInput.start}
+                onCancel={voiceInput.cancel}
+              />
+              <ComposerActionButton
+                accessibilityLabel={sending ? "Sending" : "Send"}
+                disabled={!enabled || !allowed || sending || !text.trim() || moved !== null}
+                icon="arrow.up"
+                onPress={() => void submit()}
+                variant="primary"
+              />
+            </ComposerToolbarRow>
+          )}
         </ComposerSurface>
         {moved ? (
           <View className="gap-2">

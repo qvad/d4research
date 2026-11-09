@@ -3,8 +3,8 @@ import {
   BUILT_IN_THEME_IDS,
   BUILT_IN_THEMES,
   T3_CHAT_THEME,
+  DIMAGGI_DARK_THEME_COLORS,
   T3_CODE_LIGHT_THEME_COLORS,
-  T3_CODE_DARK_THEME_COLORS,
   MOBILE_THEME_IDS,
   getThemeColorsForAppearance,
 } from "@d4research/shared/themePalettes";
@@ -73,7 +73,7 @@ describe("mobile themes", () => {
       const colors = theme
         ? getThemeColorsForAppearance(theme, appearance)!
         : appearance === "dark"
-          ? T3_CODE_DARK_THEME_COLORS
+          ? DIMAGGI_DARK_THEME_COLORS
           : T3_CODE_LIGHT_THEME_COLORS;
       const variables =
         themeId === DEFAULT_MOBILE_THEME_ID
@@ -200,6 +200,18 @@ describe("mobile themes", () => {
         ).toBeGreaterThanOrEqual(4.5);
       }
     }
+  });
+
+  it("opens a fresh or corrupted install in the DIMAGGI palette", () => {
+    for (const stored of [{}, { themeId: 0 }, { themeId: "removed-theme" }]) {
+      expect(resolveMobileThemeIds(stored)).toEqual({
+        light: DEFAULT_MOBILE_THEME_ID,
+        dark: DEFAULT_MOBILE_THEME_ID,
+      });
+    }
+    expect(getMobileThemeVariables(DEFAULT_MOBILE_THEME_ID, "dark")["--color-screen"]).toBe(
+      DIMAGGI_DARK_THEME_COLORS.canvas,
+    );
   });
 
   it("migrates one theme choice to both appearances and preserves independent choices", () => {

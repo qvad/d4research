@@ -76,6 +76,11 @@ const mocks = vi.hoisted(() => ({
   }>,
   navigate: vi.fn(async () => undefined),
   state: null as D4AgentState | null,
+  voiceStart: vi.fn(),
+  voiceInput: null as null | {
+    ownerKey: string | null;
+    onChangeDraftMessage: (value: string) => void;
+  },
 }));
 vi.mock("@d4research/client-runtime/state/server", async () => {
   const Effect = await import("effect/Effect");
@@ -308,6 +313,43 @@ vi.mock("../../components/ComposerToolbar", () => ({
       {accessibilityLabel}
     </button>
   ),
+}));
+vi.mock("../voice-input/useVoiceInputController", () => ({
+  useVoiceInputController: (input: NonNullable<typeof mocks.voiceInput>) => {
+    mocks.voiceInput = input;
+    return {
+      isAvailable: true,
+      state: { phase: "idle", error: null, errorAction: null },
+      audioLevels: null,
+      elapsedSeconds: 0,
+      isBusy: false,
+      freezesEditor: false,
+      blocksSubmission: false,
+      start: mocks.voiceStart,
+      stop: vi.fn(),
+      cancel: vi.fn(),
+    };
+  },
+}));
+vi.mock("../voice-input/ComposerDictationControl", () => ({
+  ComposerDictationStartAction: ({
+    isAvailable,
+    disabled,
+    onStart,
+  }: {
+    isAvailable: boolean;
+    disabled?: boolean;
+    onStart: () => void;
+  }) =>
+    isAvailable ? (
+      <button disabled={disabled} onClick={onStart}>
+        Start dictation
+      </button>
+    ) : null,
+  ComposerDictationCancelAction: () => null,
+  ComposerDictationPrimaryAction: () => null,
+  ComposerDictationStatus: () => null,
+  ComposerDictationToolbar: () => null,
 }));
 vi.mock("../threads/ThreadComposer", () => ({
   COMPOSER_COLLAPSED_CHROME: 0,
@@ -603,6 +645,8 @@ beforeEach(() => {
   mocks.resolve.mockClear();
   mocks.connectionPhase = "connected";
   mocks.send.mockClear();
+  mocks.voiceStart.mockClear();
+  mocks.voiceInput = null;
   mocks.undo.mockClear();
   mocks.switchContext.mockClear();
   mocks.newSession.mockClear();
@@ -1018,6 +1062,30 @@ it("sends an agent draft only on explicit submit and preserves the single-chat r
   });
   expect(input.value).toBe("");
   expect(mocks.navigate).not.toHaveBeenCalled();
+});
+
+it("offers dictation in the Nia composer and sends the transcribed draft", async () => {
+  await act(() =>
+    root.render(
+      <D4AgentChat environmentId={environmentId} state={mocks.state!} refresh={mocks.refresh} />,
+    ),
+  );
+  const press = (label: string) =>
+    [...container.querySelectorAll("button")].find((item) => item.textContent === label)!;
+  await act(async () => press("Start dictation").click());
+  expect(mocks.voiceStart).toHaveBeenCalledOnce();
+  expect(mocks.voiceInput?.ownerKey).toBe(`nia:${environmentId}`);
+  await act(async () => mocks.voiceInput!.onChangeDraftMessage("Dictated question"));
+  const input = container.querySelector(
+    'textarea[aria-label="Message Nia"]',
+  ) as HTMLTextAreaElement;
+  expect(input.value).toBe("Dictated question");
+  await act(async () => press("Send").click());
+  expect(mocks.send).toHaveBeenCalledWith(
+    expect.objectContaining({
+      input: expect.objectContaining({ text: "Dictated question" }),
+    }),
+  );
 });
 
 it("sends the exact request-local worker selected in native chat", async () => {
