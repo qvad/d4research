@@ -1485,6 +1485,9 @@ export function codexThreadRuntimeParams(input: {
             web_search: "disabled",
           }
         : {}),
+      ...(input.runtimePolicy?.subagents === "disabled"
+        ? { "features.multi_agent": false, "features.multi_agent_v2": false }
+        : {}),
       // One app-server serves many threads, so the id goes in per-thread shell config, not its env.
       ...(input.threadId === null
         ? {}

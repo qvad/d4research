@@ -221,6 +221,23 @@ it("user MCP servers load into Nia's Codex session and survive the inherited den
   });
 });
 
+it("a no-subagents policy switches off Codex multi-agent tools", () => {
+  const { toolPolicy: _, ...chat } = policy;
+  const disabled = codexThreadRuntimeParams({
+    threadId: null,
+    mcpSession: session,
+    runtimePolicy: { ...chat, subagents: "disabled" },
+  }).config;
+  assert.equal(disabled["features.multi_agent"], false);
+  assert.equal(disabled["features.multi_agent_v2"], false);
+  const normal = codexThreadRuntimeParams({
+    threadId: null,
+    mcpSession: session,
+    runtimePolicy: chat,
+  }).config;
+  assert.isUndefined(normal["features.multi_agent"]);
+});
+
 it("user MCP servers load into Nia's Claude session with their tools allowed", () => {
   const mcp = claudeMcpQueryOverrides({
     mcpSession: session,

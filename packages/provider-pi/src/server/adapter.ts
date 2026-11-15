@@ -489,6 +489,7 @@ export const makePiAdapterV2 = Effect.fn("makePiAdapterV2")(function* (
         extensionPath,
         runtimeMode: input.runtimePolicy.runtimeMode,
         d4AgentOnly,
+        subagentsDisabled: input.runtimePolicy.subagents === "disabled",
         ...(input.runtimePolicy.additionalInstructions === undefined
           ? {}
           : { additionalInstructions: input.runtimePolicy.additionalInstructions }),

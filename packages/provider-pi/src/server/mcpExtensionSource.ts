@@ -9,6 +9,7 @@ export const T3_MCP_BEARER_ENV = "T3_MCP_BEARER_TOKEN";
 export const T3_PI_RUNTIME_MODE_ENV = "T3_PI_RUNTIME_MODE";
 export const T3_PI_MCP_EXTENSION_PATH_ENV = "T3_PI_MCP_EXTENSION_PATH";
 export const T3_PI_TOOL_POLICY_ENV = "T3_PI_TOOL_POLICY";
+export const T3_PI_SUBAGENTS_ENV = "T3_PI_SUBAGENTS";
 export const T3_PI_ADDITIONAL_INSTRUCTIONS_ENV = "T3_PI_ADDITIONAL_INSTRUCTIONS";
 export const PI_T3_SERVICE_TIER_COMMAND = "t3-service-tier";
 
@@ -27,6 +28,7 @@ const TOKEN_ENV = ${JSON.stringify(T3_MCP_BEARER_ENV)};
 const RUNTIME_MODE_ENV = ${JSON.stringify(T3_PI_RUNTIME_MODE_ENV)};
 const EXTENSION_PATH_ENV = ${JSON.stringify(T3_PI_MCP_EXTENSION_PATH_ENV)};
 const TOOL_POLICY_ENV = ${JSON.stringify(T3_PI_TOOL_POLICY_ENV)};
+const SUBAGENTS_ENV = ${JSON.stringify(T3_PI_SUBAGENTS_ENV)};
 const ADDITIONAL_INSTRUCTIONS_ENV = ${JSON.stringify(T3_PI_ADDITIONAL_INSTRUCTIONS_ENV)};
 const D4_AGENT_PREFIX = ${JSON.stringify(D4_AGENT_PREFIX)};
 const D4_AGENT_TOOLS = new Set(${JSON.stringify(D4_AGENT_TOOLS)});
@@ -303,6 +305,7 @@ function createMcpClient(endpoint: string, token: string) {
 
 export default async function t3McpExtension(pi: ExtensionAPI) {
   const d4AgentOnly = env(TOOL_POLICY_ENV) === "d4-agent";
+  const subagentsDisabled = env(SUBAGENTS_ENV) === "disabled";
   // RPC has no trust prompt, so Pi skips an untrusted folder's protected resources. Session
   // replacement reruns this factory without project_trust, and T3 drops notices outside a turn,
   // so check each session's first turn. An explicit --no-approve is deliberate and stays quiet.
@@ -425,6 +428,9 @@ export default async function t3McpExtension(pi: ExtensionAPI) {
         { signal: ctx.signal },
       );
       if (!approved) return { block: true, reason: event.toolName + " was declined in Tool Guard review." };
+    }
+    if (subagentsDisabled && event.toolName === "subagent") {
+      return { block: true, reason: "Nia starts threads, not subagents. Use t3_thread_launch." };
     }
     // Server-side Nia action cards own approvals in all three permission modes.
     if (d4AgentOnly) {

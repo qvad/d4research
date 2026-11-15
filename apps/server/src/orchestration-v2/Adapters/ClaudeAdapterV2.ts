@@ -495,6 +495,8 @@ export const ClaudeProviderCapabilitiesV2 = {
   },
 } satisfies OrchestrationV2ProviderCapabilities;
 
+// "Task" is the Agent tool's name in older Claude Code releases.
+const CLAUDE_SUBAGENT_TOOLS = ["Agent", "Task", "Workflow"] as const;
 const CLAUDE_CODE_PRESET_TOOLS = {
   type: "preset",
   preset: "claude_code",
@@ -11084,6 +11086,9 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
             ),
             d4AgentOnly: turnInput.runtimePolicy.toolPolicy === "d4-agent",
             tools: queryPolicy.tools ?? CLAUDE_CODE_PRESET_TOOLS,
+            ...(turnInput.runtimePolicy.subagents === "disabled"
+              ? { disallowedTools: CLAUDE_SUBAGENT_TOOLS }
+              : {}),
             ...(turnInput.runtimePolicy.additionalInstructions === undefined
               ? {}
               : { additionalInstructions: turnInput.runtimePolicy.additionalInstructions }),

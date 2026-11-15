@@ -1,4 +1,4 @@
-import { D4_AGENT_TOOLS } from "@d4research/provider-core/server/d4AgentPolicy";
+import { D4_AGENT_TOOLS, NIA_SUBAGENT_TOOLS } from "@d4research/provider-core/server/d4AgentPolicy";
 import * as DateTime from "effect/DateTime";
 import {
   canStartProviderTurn,
@@ -223,7 +223,8 @@ export function isAllowedAgentMcpRequest(value: unknown, userTurn = false): bool
   const request = value as { method?: unknown; params?: { name?: unknown } };
   if (request.method === "tools/call") {
     const name = request.params?.name;
-    return typeof name === "string" && (userTurn || D4_AGENT_TOOLS.includes(name));
+    if (typeof name !== "string") return false;
+    return userTurn ? !NIA_SUBAGENT_TOOLS.includes(name) : D4_AGENT_TOOLS.includes(name);
   }
   return [
     "initialize",

@@ -2965,6 +2965,13 @@ describe("OpenCodeAdapterV2", () => {
     const fullAccess = openCodePermissionRules(runtimePolicy("full-access"));
     assert.equal(permissionAction(fullAccess, "bash"), "allow");
     assert.equal(permissionAction(fullAccess, "edit"), "allow");
+    assert.equal(permissionAction(fullAccess, "task"), "allow");
+    const noSubagents = openCodePermissionRules({
+      ...runtimePolicy("full-access"),
+      subagents: "disabled",
+    });
+    assert.equal(permissionAction(noSubagents, "task"), "deny");
+    assert.equal(permissionAction(noSubagents, "bash"), "allow");
 
     const granularApproval = openCodePermissionRules(
       runtimePolicy("full-access", {

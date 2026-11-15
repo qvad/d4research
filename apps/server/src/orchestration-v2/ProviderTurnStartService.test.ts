@@ -2062,6 +2062,7 @@ effectIt.effect(
         runtimeMode: "full-access",
         cwd: "/home/nia",
         additionalInstructions: NIA_USER_INSTRUCTIONS,
+        subagents: "disabled",
       });
       expect(harness.nativeStart.mock.calls[0]![0].runtimePolicy.toolPolicy).toBeUndefined();
       expect(harness.nativeStart.mock.calls[0]![0].message.text).toContain("scoped Nia context");

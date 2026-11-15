@@ -629,6 +629,16 @@ export function openCodePermissionRules(
   runtimePolicy: ProviderAdapter.ProviderAdapterV2RuntimePolicy,
 ): PermissionRuleset {
   if (runtimePolicy.toolPolicy === "d4-agent") return niaPermissions();
+  const rules = openCodeBasePermissionRules(runtimePolicy);
+  // The last matching rule wins, so this deny outranks the allow rules before it.
+  return runtimePolicy.subagents === "disabled"
+    ? [...rules, { permission: "task", pattern: "*", action: "deny" }]
+    : rules;
+}
+
+function openCodeBasePermissionRules(
+  runtimePolicy: ProviderAdapter.ProviderAdapterV2RuntimePolicy,
+): PermissionRuleset {
   const sandboxPolicy = recordValue(runtimePolicy, "sandboxPolicy");
   const sandboxType = recordString(sandboxPolicy, "type");
   const rawApprovalPolicy = runtimePolicy.approvalPolicy;

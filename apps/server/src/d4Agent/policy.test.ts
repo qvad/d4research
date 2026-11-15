@@ -324,6 +324,12 @@ describe("d4 Agent policies", () => {
         true,
       ),
     );
+    // Nia is the main agent: a user turn may start threads but never a child agent.
+    for (const name of ["delegate_task", "research_delegate"])
+      assert.isFalse(isAllowedAgentMcpRequest({ method: "tools/call", params: { name } }, true));
+    assert.isTrue(
+      isAllowedAgentMcpRequest({ method: "tools/call", params: { name: "create_threads" } }, true),
+    );
     assert.isFalse(isAllowedAgentMcpRequest({ method: "tools/call" }, true));
   });
   it("skill reads require a name rather than a path parameter", () => {
