@@ -134,6 +134,20 @@ export const layer = McpToolAccess.toLayer(
                 message:
                   "scratch:true picks its own project and folder; omit projectId and workspaceStrategy.",
               });
+            const launchedByNia = caller !== undefined && (yield* ownedByNia(caller.id));
+            // Nia's own project holds its chats and is hidden from the thread list, so work
+            // filed there reads as a child of Nia instead of a thread in the project it changes.
+            if (
+              caller !== undefined &&
+              launchedByNia &&
+              input.scratch !== true &&
+              (input.projectId === undefined || input.projectId === caller.projectId)
+            )
+              return yield* new OrchestratorMcpFailure({
+                code: "target_required",
+                message:
+                  "No thread was created. Pass projectId: call t3_project_list and use the project whose folder holds the work. If no project matches, pass scratch:true.",
+              });
             const projectId =
               input.scratch === true
                 ? (yield* ManagedProjectFolders.ManagedProjectFolders.pipe(
@@ -199,7 +213,6 @@ export const layer = McpToolAccess.toLayer(
               );
             // Nia's supervised mode governs its own actions; launches use project defaults
             // while managed policy and provider capabilities still cap their mode.
-            const launchedByNia = caller !== undefined && (yield* ownedByNia(caller.id));
             const managedRuntimeModeCeiling = launchedByNia
               ? (yield* ServerSettings.ServerSettingsService).managedPolicy?.limits?.maxRuntimeMode
               : undefined;

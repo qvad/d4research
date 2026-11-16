@@ -83,7 +83,8 @@ const clientLaunchHarness = (input: {
       ? undefined
       : ({
           id: callerId,
-          projectId,
+          // Nia lives in its own project, never the one it launches work into.
+          projectId: input.caller.ownedByNia ? ProjectId.make("project:nia") : projectId,
           modelSelection,
           runtimeMode: input.caller.runtimeMode,
           interactionMode: "default",
@@ -375,6 +376,27 @@ it.effect("a thread Nia launches starts at the configured default instead of Nia
     });
     expect(named?.modelSelection).toEqual(NIA_REQUEST_TASK_MODEL);
     expect((yield* launchFrom(nia, "auto"))?.runtimeMode).toBe("auto");
+
+    // Work filed in Nia's own project is hidden from the thread list, so Nia must name the
+    // project that owns the work.
+    const launched: Array<ThreadLaunch.ThreadLaunchInput> = [];
+    const { dependencies } = clientLaunchHarness({
+      runtimeModeCeiling: "full-access",
+      launched,
+      caller: nia,
+    });
+    const toolkit = yield* ProjectToolkit.pipe(
+      Effect.provide(
+        McpToolAccess.HandlersLayer.layer(ProjectHandlers.layer).pipe(Layer.provide(dependencies)),
+      ),
+    );
+    for (const target of [{}, { projectId: ProjectId.make("project:nia") }]) {
+      const refused = yield* toolkit
+        .handle("t3_thread_launch", { ...target, title: "Fix", message: "Fix the bug" })
+        .pipe(Stream.unwrap, Stream.runCollect, Effect.provide(dependencies));
+      expect(JSON.stringify(Array.from(refused))).toContain("t3_project_list");
+    }
+    expect(launched).toHaveLength(0);
 
     // Any other agent thread still hands its own mode down.
     const agent = yield* launchFrom(
