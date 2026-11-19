@@ -64,7 +64,9 @@ export function classifyMarkdownImageSource(
   if (path.startsWith("/") || isWindowsAbsolutePath(path)) {
     return hostFileSource(path, workspaceRoot);
   }
-  if (URI_SCHEME_PATTERN.test(path) || path.startsWith("~/") || path.startsWith("~\\")) {
+  // Only the host knows its home directory; the asset service expands `~` when it signs the URL.
+  if (path.startsWith("~/")) return { _tag: "WorkspaceFile", path };
+  if (URI_SCHEME_PATTERN.test(path) || path.startsWith("~\\")) {
     return { _tag: "Blocked" };
   }
   if (!workspaceRoot) return { _tag: "Blocked" };

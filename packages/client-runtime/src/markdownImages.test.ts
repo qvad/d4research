@@ -12,6 +12,7 @@ describe("classifyMarkdownImageSource", () => {
     ],
     ["file:///workspace/project/image%20one.png", null, "/workspace/project/image one.png"],
     ["file://server/share/image.png", "\\\\server\\share", "\\\\server\\share\\image.png"],
+    ["~/Pictures/room.jpg", null, "~/Pictures/room.jpg"],
   ])("maps %s to a workspace file", (source, workspaceRoot, path) => {
     expect(classifyMarkdownImageSource(source, workspaceRoot)).toEqual({
       _tag: "WorkspaceFile",
